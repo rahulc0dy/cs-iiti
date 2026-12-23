@@ -1,0 +1,94 @@
+{
+ "title": "Cryptography prerequisites",
+ "short": "Cryptography",
+ "key": "crypto",
+ "icon": [
+  "⊕",
+  "#2a459c",
+  "#fff"
+ ],
+ "fonts": "family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;600&family=IBM+Plex+Mono:wght@400;600",
+ "vars": [
+  ":root{color-scheme:light dark;--bg:light-dark(#fff,#10131f);--ink:light-dark(#141827,#e9ebf5);--soft:light-dark(#535a72,#a5abc2);--line:light-dark(#d6d9e4,#2d3348);--tint:light-dark(#f2f3f8,#191d2d);--tint2:light-dark(#e6eafa,#1d2648);--field:light-dark(#2a459c,#1c2e6e);--fink:#fff;",
+  "--a:light-dark(#2a459c,#a8bbff);--on:light-dark(#fff,#0e1536);--b:light-dark(#bd1e33,#ff939b);--onb:light-dark(#fff,#3a060c);--c:light-dark(#7d5a00,#e3bd5e);--onc:light-dark(#fff,#2a1e00);--ok:light-dark(#17705a,#74d3b4);",
+  "--head:'IBM Plex Sans','Segoe UI',sans-serif;--text:'IBM Plex Serif',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}"
+ ],
+ "h1": "Get ready for cryptography",
+ "lead": "Everything CS 617 assumes you already know: number theory, algebra, probability, algorithms and computer networks. Ciphers began with a disk like this one. Turn it, then learn why it takes only 25 guesses to break.",
+ "hero": "disk",
+ "mapTitle": "What each course topic needs",
+ "mapLead": "The left column follows the CS 617 syllabus at IIT Indore. If time is short, read chapters 2, 3, 4, 5 and 8 first.",
+ "mapHead": "CS 617 topic",
+ "map": [
+  [
+   "Classical ciphers and cryptanalysis",
+   [
+    "toolkit",
+    "modular",
+    "secrecy",
+    "linear"
+   ]
+  ],
+  [
+   "Shannon's theory: perfect secrecy and entropy",
+   [
+    "probability",
+    "secrecy"
+   ]
+  ],
+  [
+   "Pseudorandomness, stream ciphers, block ciphers, DES, AES, modes",
+   [
+    "fields",
+    "linear",
+    "complexity",
+    "rounds"
+   ]
+  ],
+  [
+   "Hash functions, Merkle–Damgård, message authentication codes",
+   [
+    "toolkit",
+    "probability",
+    "rounds"
+   ]
+  ],
+  [
+   "Euclidean algorithm, Chinese remainder theorem, primality, factoring",
+   [
+    "euclid",
+    "modular",
+    "primes",
+    "primality"
+   ]
+  ],
+  [
+   "RSA, discrete logarithm, Diffie–Hellman, signatures, PKI",
+   [
+    "primes",
+    "groups",
+    "complexity",
+    "python"
+   ]
+  ],
+  [
+   "Email, IP and web security, TLS",
+   [
+    "networks"
+   ]
+  ],
+  [
+   "Intrusion detection, malware, firewalls, trusted systems",
+   [
+    "probability",
+    "networks",
+    "systems"
+   ]
+  ]
+ ],
+ "use": "Where CS 617 uses this",
+ "how": "- **Compute small cases by hand.** Every idea here works with numbers below 100. Do one example on paper, then check it with the figure.\n- **Open each proof only after trying it for five minutes.** In number theory the first line usually says which earlier result to use.\n- **Do the problems on paper.** Each one has a full solution.\n- **Mark a chapter as understood** when you can do its problems without looking. Your progress is kept in this browser only.\n- **The ciphers here are toys.** Small numbers make them readable and also trivially breakable. Real systems must use a reviewed library.",
+ "extra": [
+  ".hero{background-image:repeating-radial-gradient(circle at 0 0,transparent 0 6px,rgb(255 255 255/.09) 6px 7.5px),repeating-radial-gradient(circle at 100% 100%,transparent 0 6px,rgb(255 255 255/.09) 6px 7.5px)}"
+ ]
+}
