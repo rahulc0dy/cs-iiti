@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Operating Systems prerequisites</title>
+<meta name="description" content="The C, the hardware and the arithmetic that CS 639 takes for granted. Thirty-two switches are a word, a number or an address, depending on who reads them.">
+<meta property="og:title" content="Operating Systems prerequisites"><meta property="og:description" content="The C, the hardware and the arithmetic that CS 639 takes for granted. Thirty-two switches are a word, a number or an address, depending on who reads them."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'6'%20fill%3D'%230f6b4a'%2F%3E%3Ctext%20x%3D'16'%20y%3D'23'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-weight%3D'700'%20font-size%3D'19'%20fill%3D'%23ffffff'%3E01%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1513);--ink:light-dark(#0f1a16,#e6f0eb);--soft:light-dark(#52625b,#a2b4ac);--line:light-dark(#d6e0db,#2e3b36);--tint:light-dark(#f2f6f4,#18211d);--tint2:light-dark(#e6effc,#1a2a42);--field:light-dark(#0f6b4a,#0b4a34);--fink:light-dark(#fff,#dcfff0);
+--a:light-dark(#0b6246,#7fdcae);--on:light-dark(#fff,#06281b);--b:light-dark(#b8361a,#ffa58c);--onb:light-dark(#fff,#380b00);--c:light-dark(#2b57b5,#a3c0ff);--onc:light-dark(#fff,#0a1c44);--ok:light-dark(#27743a,#88d596);
+--head:Archivo,'Segoe UI',sans-serif;--text:'Source Sans 3','Segoe UI',sans-serif;--mono:'Source Code Pro',ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+article[hidden=until-found]{display:block!important}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 var(--text);overflow-x:clip;text-rendering:optimizeLegibility}
+a{color:var(--a);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.12;text-wrap:balance;margin:0}
+pre,.scroll{overflow-x:auto}.scroll,.stage,.out,.M{position:relative}code{font:.9em/1.5 var(--mono);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px max(16px,3vw);background:var(--bg);border-bottom:1px solid var(--line);font:600 15px/1.3 var(--head)}
+.top a{color:var(--ink);text-decoration:none}.top nav{display:flex;gap:8px;white-space:nowrap}.top nav i{color:var(--soft);font-style:normal}.top nav a:first-child{color:var(--a)}.top nav a:hover{text-decoration:underline}.top .sm{display:none}.unoff{color:var(--soft);font-size:15px}.top p{margin:0;color:var(--soft);font-weight:500;text-align:right}
+.hero{background:var(--field);color:var(--fink);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(24px,4vw,56px) max(16px,4vw)}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.02;margin-bottom:16px}
+.hero p{margin:0 0 18px;max-width:46ch;font-size:18px}
+.go{display:inline-block;background:var(--fink);color:var(--field);padding:12px 20px;border-radius:6px;text-decoration:none;font:600 16px/1.3 var(--head)}
+.band{padding:clamp(28px,4vw,56px) max(16px,4vw);max-width:1240px;margin:auto}
+.band h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}.band>p{max-width:68ch;margin:0 0 18px}
+.how{max-width:none;background:var(--tint)}.how>*{max-width:1240px;margin-inline:auto}.how ul{padding-left:20px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:36px}
+.cards a{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;height:100%}
+.cards b{font:600 26px/1 var(--head);color:var(--a);width:34px;flex:none}.cards strong{font:600 18px/1.25 var(--head);display:block}.cards small{font-size:14.5px;color:var(--soft);line-height:1.4;display:block;margin-top:4px}
+.cards a:hover strong{text-decoration:underline}.is-done b::after{content:" ✓";font-size:.7em;color:var(--ok)}
+table{border-collapse:collapse;font-size:15.5px;line-height:1.45;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-family:var(--head);font-weight:600}
+.map td:first-child{width:46%}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,4vw,60px);max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
+.side{position:sticky;top:46px;align-self:start;max-height:calc(100vh - 46px);overflow:auto;padding:28px 0}
+.side ol{list-style:none;margin:0;padding:0}.side a{display:flex;gap:10px;padding:7px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font:500 15px/1.35 var(--head)}
+.side b{color:var(--soft);width:30px;flex:none;font-weight:600;white-space:nowrap}.side a:hover{background:var(--tint)}.side a.on{background:var(--field);color:var(--fink)}.side a.on b{color:inherit}
+main{padding:28px 0 80px;max-width:820px}
+.ch>header{margin-bottom:24px}.ch>header h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05}.n{margin:0 0 6px;color:var(--soft);font:500 15px var(--head)}
+.secs{display:flex;gap:18px;white-space:nowrap;margin-top:16px;padding-bottom:8px;border-bottom:1px solid var(--line);font:500 15px var(--head)}.secs a{flex:none}
+.ch>p,.ch>ul,.ch>ol{max-width:70ch}.ch h2{font-size:clamp(24px,2.6vw,30px);margin:44px 0 12px}.ch li{margin:4px 0}
+.ch blockquote{margin:0 0 20px;font-size:20px;line-height:1.5;max-width:62ch;color:var(--ink)}.ch blockquote p{margin:0}
+.M{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:10px 0}.katex{font-size:1.08em}.M .katex-display{margin:0;text-align:left}.M .katex-display>.katex{text-align:left}
+.box{margin:22px 0;padding:16px 20px;background:var(--tint);border-radius:8px}.box h3{font-size:16px;margin-bottom:8px;color:var(--a)}.box h3 span{color:var(--ink)}.box>:last-child,aside>:last-child,.prob>:last-child{margin-bottom:0}.box p:first-of-type,aside p{margin-top:0}
+.thm,.lem,.cor,.prop{background:var(--tint2)}.ex{background:none;border:1px solid var(--line)}
+.proof{margin:-10px 0 22px;padding:0 20px}.proof summary,.prob summary{cursor:pointer;font:600 16px var(--head);color:var(--a);padding:10px 0}.qed{text-align:right;margin:0}
+aside.use,aside.trap{margin:22px 0;padding:14px 20px;border-radius:8px}aside h3{font-size:16px;margin-bottom:6px}
+.use{background:var(--field);color:var(--fink)}.use a{color:inherit}.trap{border:2px dashed var(--b)}.trap h3{color:var(--b)}
+.code{position:relative;margin:16px 0}.code pre{margin:0;padding:16px;background:var(--tint);border-radius:8px;line-height:1.5;font-size:15px}.copy{position:absolute;right:8px;top:8px;padding:6px 10px!important;min-height:0!important;font-size:13px!important}
+button,select,input{font:500 16px/1.2 var(--head);color:var(--ink)}
+.w button,.copy,.done{background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer}
+.w button:hover,.done:hover,.copy:hover{background:var(--tint)}.w button.p{background:var(--ink);color:var(--bg)}.w button:disabled{opacity:.4;cursor:default}
+.w button.sel{background:var(--a);color:var(--on);border-color:var(--a)}
+.w{margin:28px 0;padding:18px 20px 20px;border:1.5px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+.w h3{font-size:19px}.w figcaption p{margin:6px 0 12px;font-size:15.5px;line-height:1.5;color:var(--soft)}
+.hw{margin:0;border:0;padding:16px}
+.stage{overflow-x:auto}.stage svg,.stage canvas{display:block;width:100%;height:auto;touch-action:pan-y}.stage .drag{cursor:grab;touch-action:none}
+.stage .katex svg{height:inherit}.stage svg text{font-family:var(--head);fill:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:12px}
+.ctl label{display:grid;gap:4px;font:500 14px/1.3 var(--head);color:var(--soft);flex:1 1 150px;max-width:280px}.ctl label b{color:var(--ink);font-weight:600}.ctl label.t{max-width:none;flex-basis:240px}
+.ctl select,.ctl input[type=text],.ctl input[type=number]{min-height:44px;padding:8px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);width:100%}
+input[type=range]{accent-color:var(--a);width:100%;height:32px;margin:0}
+.steps{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}.steps span{font:500 14px var(--head);color:var(--soft);font-variant-numeric:tabular-nums}
+.out{margin-top:12px;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-x:auto}.out p{margin:4px 0}.out:empty{display:none}
+.cells{display:flex;flex-wrap:wrap;gap:4px}.cells>*{min-width:32px;min-height:32px;padding:4px;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;font:500 15px/1 var(--mono);background:var(--bg);color:var(--ink)}
+.cells .h{background:var(--a);color:var(--on);border-color:var(--a)}.cells .g{background:var(--c);color:var(--onc);border-color:var(--c)}.cells .r{background:var(--b);color:var(--onb);border-color:var(--b)}
+.w .cells button{min-height:36px;padding:4px}
+.w table{width:auto;font-size:15px}.w td,.w th{padding:6px 14px 6px 0;font-variant-numeric:tabular-nums}.w tr.on td{background:var(--tint2);font-weight:600}
+.quiz,.prob{margin:26px 0;padding:18px 0;border-top:2px solid var(--ink)}.quiz h3,.prob h3{font-size:18px;margin-bottom:6px}.quiz ul{list-style:none;padding:0;margin:0}
+.quiz button{width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:11px 14px;min-height:44px;cursor:pointer;font:16px/1.45 var(--text)}.quiz button:hover{border-color:var(--ink)}
+.quiz button.y{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.quiz button.x{border-color:var(--b);background:color-mix(in srgb,var(--b) 12%,var(--bg))}.fb{margin:6px 14px 10px;font-size:15.5px}
+.ch>footer{margin-top:48px;padding-top:20px;border-top:2px solid var(--ink)}.ch>footer div{display:flex;justify-content:space-between;gap:20px;margin-top:20px;flex-wrap:wrap}.done.y{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+@media(max-width:920px){.shell{display:block}.side{top:42px;z-index:8;max-height:none;padding:6px 0;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;overflow-x:auto}.side ol{display:flex;padding:0 16px}.side li{flex:none}.side a{padding:9px 10px}.side b{width:auto}.side a:not(.on) span{display:none}main{max-width:none}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top .lg{display:none}.top .sm{display:inline}.stage svg.wide{min-width:540px}body{font-size:16px}table{font-size:14px}.w{padding:14px}.box{padding:14px 16px}.map td:first-child{width:40%}}
+.nw{white-space:nowrap}.ch>h3{font-size:20px;margin:30px 0 8px}.unit{font-size:21px;margin:36px 0 10px}.unit:first-of-type{margin-top:18px}.side .u{padding:20px 10px 6px;font:600 13.5px/1.3 var(--head);color:var(--soft)}.side .u:first-child{padding-top:0}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 14.5px/1.4 var(--head)}.key span{display:inline-flex;align-items:center;gap:7px}.key i{width:22px;height:10px;border-radius:2px;flex:none}.big{font-size:18px}.big b{font-family:var(--head)}
+.ch ol.ask{list-style:none;padding:0;max-width:74ch;counter-reset:q}.ch .ask li{margin:0;padding:14px 0 8px 44px;border-top:1px solid var(--line);position:relative;counter-increment:q}.ask li::before{content:counter(q);position:absolute;left:0;top:13px;font:600 20px/1.4 var(--head);color:var(--a)}.ask .q{font-weight:600}.ask p{margin:0 0 6px}.ask summary{cursor:pointer;font:600 15px var(--head);color:var(--a);padding:9px 0}
+.exam fieldset{border:0;border-top:2px solid var(--ink);margin:24px 0 0;padding:14px 0 0}.exam legend{float:left;width:100%;padding:0;margin:0 0 6px;font:600 18px var(--head)}.exam legend+*{clear:both}.exam fieldset>p{margin:0 0 10px}.exam label{display:flex;gap:12px;align-items:baseline;margin:6px 0;padding:10px 14px;border:1.5px solid var(--line);border-radius:6px;cursor:pointer;font-size:16px;line-height:1.45}.exam label:hover{border-color:var(--ink)}.exam input{accent-color:var(--a);width:17px;height:17px;flex:none;margin:0;translate:0 2px}.exam label.y{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.exam label.x{border-color:var(--b);background:color-mix(in srgb,var(--b) 12%,var(--bg))}.why p{margin:6px 14px}.exam>button{margin-top:22px}.res{margin-top:14px;outline-offset:6px}.res ul{padding-left:20px}
+.card{margin-top:16px;padding-top:14px;border-top:2px solid var(--ink)}.card p{margin:0 0 8px}.card .src{font:500 15px var(--head)}.card .q{font-size:20px;line-height:1.45;font-weight:600;margin-bottom:12px}.card .a{margin-top:14px;padding:14px 18px;background:var(--tint2);border-radius:8px}.card .a>:last-child{margin:0}.mine{display:grid;gap:4px;margin-bottom:12px;font:500 14px var(--head);color:var(--soft)}.mine textarea{font:16px/1.5 var(--text);color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;padding:10px 12px;width:100%;resize:vertical}.rate{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px;font:500 15px var(--head)}
+@media(max-width:920px){.side .u{display:none}}@media(max-width:600px){.card .q{font-size:18px}.ch .ask li{padding-left:34px}}
+h1,h2,.hero h1{font-weight:700;letter-spacing:-.012em}body{font-size:18px}.hw{background:none;padding:0;border-radius:0;color:var(--fink)}.hw .ctl label,.hw .out{color:var(--fink)}@media(max-width:600px){body{font-size:17px}}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px 26px;align-items:start}.duo p{margin:0 0 6px;font:600 15px var(--head)}.src{list-style:none;margin:0;padding:10px 0;background:var(--tint);border-radius:8px;font:14.5px/1.5 var(--mono);overflow-x:auto}.ch .src li{margin:0;padding:3px 14px;white-space:pre}.src .now{background:var(--a);color:var(--on)}.src .was{color:var(--soft)}.ed textarea{width:100%;font:15px/1.5 var(--mono);padding:10px 12px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.bits{display:grid;gap:6px;max-width:560px}.byte{display:grid;grid-template-columns:repeat(8,minmax(0,1fr)) 3.6em;gap:5px;align-items:center}.w .byte button{padding:0;min-height:44px;font:600 18px var(--mono);border-width:1.5px}.byte button.on{background:var(--ink);color:var(--bg)}.byte button.lo{border-color:var(--b);border-bottom-width:5px}.w .byte button.on.lo{background:var(--b);color:var(--onb)}.byte button.hi{border-color:var(--a)}.w .byte button.on.hi{background:var(--a);color:var(--on)}.byte span{font:600 17px var(--mono);white-space:pre;padding-left:8px}.hw .byte button{background:transparent;color:var(--fink);border-color:color-mix(in srgb,var(--fink) 55%,transparent)}.hw .byte button.on{background:var(--fink);color:var(--field)}.means{display:grid;gap:2px 28px;margin-top:16px;max-width:560px}.means p{display:flex;justify-content:space-between;gap:16px;margin:0;padding:6px 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);max-width:none;font-size:17px}.means b{font:600 17px var(--mono);overflow-wrap:anywhere;text-align:right}
+.pipes{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}.pipes>div{flex:1 0 118px}.pipes p{margin:0 0 6px;font:600 14px var(--mono);white-space:nowrap;color:var(--a)}.pipes pre{margin:0;padding:10px 12px;background:var(--tint);border-radius:8px;font:14.5px/1.5 var(--mono);min-height:210px}</style></head><body>
+<header class="top"><nav aria-label="Site"><a href="./" data-dir>All notes</a><i aria-hidden="true">/</i><a href="#start"><span class="lg">Operating Systems prerequisites</span><span class="sm">OS prerequisites</span></a></nav><p id="prog"></p></header>
+<div id="start">
+<section class="hero"><div class="lead"><h1>Get ready for Operating Systems</h1><p>The C, the hardware and the arithmetic that CS 639 takes for granted. Thirty-two switches are a word, a number or an address, depending on who reads them.</p><p><a class="go" href="#units">Start with chapter 1</a></p></div>
+<figure class="w hw" data-w="hero"></figure></section>
+<section class="band"><h2>What each course topic needs</h2><p>The left column follows the CS 639 syllabus at IIT Indore. If time is short, read chapters 1, 3, 6 and 8 first and take the test in chapter 12.</p><div class="scroll"><table class="map"><thead><tr><th>CS 639 topic</th><th>Read these chapters</th></tr></thead><tbody><tr><td>Operating system functions</td><td><a href="#machine">6. How a processor works</a><br><a href="#devices">8. Devices, interrupts and two modes</a><br><a href="#shell">10. Working on the command line</a></td></tr><tr><td>Processes</td><td><a href="#cbasics">2. C in one evening</a><br><a href="#heap">4. Stack and heap</a><br><a href="#asm">9. From C to machine code</a><br><a href="#shell">10. Working on the command line</a></td></tr><tr><td>Scheduling</td><td><a href="#structs">5. The data structures of a kernel</a><br><a href="#averages">11. The calculations of the course</a></td></tr><tr><td>Synchronisation and deadlocks</td><td><a href="#pointers">3. Memory is an array of bytes</a><br><a href="#machine">6. How a processor works</a><br><a href="#asm">9. From C to machine code</a></td></tr><tr><td>Memory management and virtual memory</td><td><a href="#units">1. Bits, sizes and times</a><br><a href="#pointers">3. Memory is an array of bytes</a><br><a href="#heap">4. Stack and heap</a><br><a href="#memory">7. Caches and locality</a><br><a href="#averages">11. The calculations of the course</a></td></tr><tr><td>Secondary storage</td><td><a href="#units">1. Bits, sizes and times</a><br><a href="#devices">8. Devices, interrupts and two modes</a><br><a href="#averages">11. The calculations of the course</a></td></tr><tr><td>The lab</td><td><a href="#cbasics">2. C in one evening</a><br><a href="#pointers">3. Memory is an array of bytes</a><br><a href="#heap">4. Stack and heap</a><br><a href="#shell">10. Working on the command line</a></td></tr></tbody></table></div></section>
+<section class="band"><h2>Chapters</h2><h3 class="unit">Bits and C</h3><ol class="cards"><li><a href="#units" data-c="units"><b>1</b><span><strong>Bits, sizes and times</strong><small>Binary, hexadecimal, powers of two, masks, address arithmetic, latency numbers</small></span></a></li><li><a href="#cbasics" data-c="cbasics"><b>2</b><span><strong>C in one evening</strong><small>Types, control flow, functions, preprocessor, compiling, common errors</small></span></a></li><li><a href="#pointers" data-c="pointers"><b>3</b><span><strong>Memory is an array of bytes</strong><small>Addresses, pointers, arrays, structs, alignment, byte order</small></span></a></li><li><a href="#heap" data-c="heap"><b>4</b><span><strong>Stack and heap</strong><small>Stack frames, recursion, malloc and free, the four classic memory errors, tools</small></span></a></li><li><a href="#structs" data-c="structs"><b>5</b><span><strong>The data structures of a kernel</strong><small>Linked lists, circular queues, hash tables, heaps, search trees, bitmaps</small></span></a></li></ol><h3 class="unit">The machine</h3><ol class="cards"><li><a href="#machine" data-c="machine"><b>6</b><span><strong>How a processor works</strong><small>Registers, instruction cycle, addressing, flags, jumps, a tiny machine to program</small></span></a></li><li><a href="#memory" data-c="memory"><b>7</b><span><strong>Caches and locality</strong><small>Memory hierarchy, average access time, cache lines, locality, write-back</small></span></a></li><li><a href="#devices" data-c="devices"><b>8</b><span><strong>Devices, interrupts and two modes</strong><small>Polling, interrupts, DMA, timer, user mode and kernel mode</small></span></a></li><li><a href="#asm" data-c="asm"><b>9</b><span><strong>From C to machine code</strong><small>Reading assembly, calling convention, the stack in detail, linking and loading</small></span></a></li></ol><h3 class="unit">Tools and calculations</h3><ol class="cards"><li><a href="#shell" data-c="shell"><b>10</b><span><strong>Working on the command line</strong><small>Files and permissions, processes, redirection and pipes, make, gdb, strace</small></span></a></li><li><a href="#averages" data-c="averages"><b>11</b><span><strong>The calculations of the course</strong><small>Weighted averages, utilisation, exponential averages, geometric series, small probabilities</small></span></a></li><li><a href="#ready" data-c="ready"><b>12</b><span><strong>Are you ready?</strong><small>A test over all chapters, a checklist, and what comes first in the course</small></span></a></li></ol></section>
+<section class="band how"><h2>How to study with this</h2><ul>
+<li><strong>Start with the test in chapter 12.</strong> It tells you which chapters to read.</li>
+<li><strong>Type the programs yourself.</strong> Compile them with all warnings, then change something and predict the result.</li>
+<li><strong>Step through the figures slowly.</strong> Say what the next step will do before you press the button.</li>
+<li><strong>Do the problems on paper.</strong> Each one has a full solution.</li>
+<li><strong>Mark a chapter as understood</strong> when its problems are easy. Your progress is kept in this browser only.</li>
+</ul>
+<p class="unoff">These are unofficial study notes. They are not affiliated with or endorsed by IIT Indore. Check the official syllabus. Found a mistake? <a href="https://github.com/rahulc0dy/cs-iiti/issues">Open an issue on GitHub</a>.</p></section>
+</div>
+<div class="shell" hidden><nav class="side" aria-label="Chapters"><ol><li class="u">Bits and C</li><li><a href="#units" data-c="units"><b>1</b><span>Bits, sizes and times</span></a></li><li><a href="#cbasics" data-c="cbasics"><b>2</b><span>C in one evening</span></a></li><li><a href="#pointers" data-c="pointers"><b>3</b><span>Memory is an array of bytes</span></a></li><li><a href="#heap" data-c="heap"><b>4</b><span>Stack and heap</span></a></li><li><a href="#structs" data-c="structs"><b>5</b><span>The data structures of a kernel</span></a></li><li class="u">The machine</li><li><a href="#machine" data-c="machine"><b>6</b><span>How a processor works</span></a></li><li><a href="#memory" data-c="memory"><b>7</b><span>Caches and locality</span></a></li><li><a href="#devices" data-c="devices"><b>8</b><span>Devices, interrupts and two modes</span></a></li><li><a href="#asm" data-c="asm"><b>9</b><span>From C to machine code</span></a></li><li class="u">Tools and calculations</li><li><a href="#shell" data-c="shell"><b>10</b><span>Working on the command line</span></a></li><li><a href="#averages" data-c="averages"><b>11</b><span>The calculations of the course</span></a></li><li><a href="#ready" data-c="ready"><b>12</b><span>Are you ready?</span></a></li></ol></nav><main>
+
+<article id="units" class="ch" hidden>
+<header><p class="n">Chapter 1 of 12</p><h1>Bits, sizes and times</h1>
+<nav class="secs scroll" aria-label="Sections"><a href="#units-1">Binary and hexadecimal</a><a href="#units-2">Powers of two to know by heart</a><a href="#units-3">Negative numbers</a><a href="#units-4">Bit operations</a><a href="#units-5">How long is a nanosecond?</a><a href="#units-6">Problems</a><a href="#units-7">Quiz</a></nav></header>
+<blockquote>
+<p>An operating system counts in powers of two and measures from nanoseconds to days. If these numbers are second nature, half of all exam calculations become easy.</p>
+</blockquote>
+<h2 id="units-1">Binary and hexadecimal</h2>
+<p>A number in base <span class="m">b</span> is a sum of powers of <span class="nw"><span class="m">b</span>:</span> <span class="nw"><span class="m">1011_2=8+2+1=11</span>.</span> With <span class="m">n</span> bits one can write <span class="m">2^n</span> different values, <span class="m">0</span> to <span class="nw"><span class="m">2^n-1</span>.</span></p>
+<p><strong>Hexadecimal</strong> (base <span class="nw"><span class="m">16</span>,</span> digits <span class="m">0</span> to <span class="m">9</span> and <span class="m">a</span> to <span class="nw"><span class="m">f</span>)</span> is shorthand for binary: one hex digit is exactly four bits. C writes it with <code>0x</code>.</p>
+<section class="box ex"><h3>Example 1.1 <span>From one base to the other</span></h3><p><code>0x2f</code> <span class="nw"><span class="m">=2\cdot16+15=47</span>.</span> In binary: <span class="nw"><span class="m">2=0010</span>,</span> <span class="nw"><span class="m">f=1111</span>,</span> so <span class="nw"><span class="m">0010\,1111</span>.</span> Backwards: group the bits by fours, starting from the right: <span class="m">1\,0110\,1101=</span> <code>0x16d</code>.</p>
+</section><figure class="w" data-w="bits"><figcaption><h3>Thirty-two switches</h3><p>Click a bit to change it. The same 32 bits are shown as a hexadecimal number, as an unsigned and a signed integer, and as a page number with an offset.</p>
+</figcaption></figure><h2 id="units-2">Powers of two to know by heart</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Power</th>
+<th>Value</th>
+<th>Name</th>
+<th>Power</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">2^{10}</span></td>
+<td><span class="m">1024</span></td>
+<td>KiB</td>
+<td><span class="m">2^8</span></td>
+<td><span class="m">256</span></td>
+</tr>
+<tr>
+<td><span class="m">2^{20}</span></td>
+<td><span class="m">1\,048\,576</span></td>
+<td>MiB</td>
+<td><span class="m">2^{12}</span></td>
+<td><span class="nw"><span class="m">4096</span>,</span> a page</td>
+</tr>
+<tr>
+<td><span class="m">2^{30}</span></td>
+<td>about <span class="m">1.07\cdot10^9</span></td>
+<td>GiB</td>
+<td><span class="m">2^{16}</span></td>
+<td><span class="m">65\,536</span></td>
+</tr>
+<tr>
+<td><span class="m">2^{40}</span></td>
+<td>about <span class="m">1.10\cdot10^{12}</span></td>
+<td>TiB</td>
+<td><span class="m">2^{32}</span></td>
+<td><span class="nw"><span class="m">4\,294\,967\,296</span>,</span> 4 GiB</td>
+</tr>
+</tbody>
+</table></div>
+<p>To compute with them, add and subtract exponents: <span class="m">16</span> GiB divided into pages of <span class="m">4</span> KiB is <span class="m">2^{34}/2^{12}=2^{22}</span> pages, about four million.</p>
+<aside class="trap"><h3>KB and KiB</h3><p>Disk makers and network people use powers of ten: <span class="m">1</span> TB <span class="m">=10^{12}</span> bytes, <span class="m">1</span> Gbit/s <span class="m">=10^9</span> bits per second. Memory uses powers of two. Textbooks often write KB and mean <span class="m">1024</span> bytes. And note the difference between bits (b) and bytes (B): a factor of <span class="nw"><span class="m">8</span>.</span></p>
+</aside><h2 id="units-3">Negative numbers</h2>
+<p>With <span class="m">n</span> bits in <strong>two's complement</strong> the highest bit counts <span class="nw"><span class="m">-2^{n-1}</span>.</span> So <span class="m">n</span> bits cover <span class="m">-2^{n-1}</span> to <span class="nw"><span class="m">2^{n-1}-1</span>.</span> To negate a number, flip all bits and add <span class="nw"><span class="m">1</span>.</span></p>
+<section class="box prop"><h3>Proposition 1.2</h3><p>Flipping all <span class="m">n</span> bits of <span class="m">x</span> and adding <span class="m">1</span> gives <span class="nw"><span class="m">2^n-x</span>,</span> which stands for <span class="nw"><span class="m">-x</span>.</span></p>
+</section><details class="proof"><summary>Proof</summary><p><span class="m">x</span> plus its flipped copy is <span class="nw"><span class="m">11\dots1=2^n-1</span>.</span> So the flipped copy is <span class="nw"><span class="m">2^n-1-x</span>.</span> Add <span class="nw"><span class="m">1</span>.</span> And modulo <span class="m">2^n</span> the number <span class="m">2^n-x</span> is <span class="nw"><span class="m">-x</span>,</span> so ordinary addition of bit patterns gives the right result.</p>
+<p class="qed" aria-label="End of proof">∎</p></details><h2 id="units-4">Bit operations</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>In C</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>set bit <span class="m">k</span></td>
+<td><code>x |= 1u &lt;&lt; k</code></td>
+<td>mark a frame as used</td>
+</tr>
+<tr>
+<td>clear bit <span class="m">k</span></td>
+<td><code>x &amp;= ~(1u &lt;&lt; k)</code></td>
+<td>mark it as free</td>
+</tr>
+<tr>
+<td>test bit <span class="m">k</span></td>
+<td><code>x &gt;&gt; k &amp; 1</code></td>
+<td>is the page dirty?</td>
+</tr>
+<tr>
+<td>toggle bit <span class="m">k</span></td>
+<td><code>x ^= 1u &lt;&lt; k</code></td>
+<td>switch</td>
+</tr>
+<tr>
+<td>last <span class="m">k</span> bits</td>
+<td><code>x &amp; ((1u &lt;&lt; k) - 1)</code></td>
+<td>offset, remainder modulo <span class="m">2^k</span></td>
+</tr>
+<tr>
+<td>without the last <span class="m">k</span> bits</td>
+<td><code>x &gt;&gt; k</code></td>
+<td>page number, division by <span class="m">2^k</span></td>
+</tr>
+</tbody>
+</table></div>
+<section class="box prop"><h3>Proposition 1.3 <span>Page number and offset</span></h3><p>Let pages have the size <span class="nw"><span class="m">2^k</span>.</span> The address <span class="m">a</span> lies in page <span class="m">\lfloor a/2^k\rfloor</span> at the offset <span class="nw"><span class="m">a\bmod2^k</span>.</span> In binary these are the high bits and the low <span class="m">k</span> bits of <span class="nw"><span class="m">a</span>.</span></p>
+</section><details class="proof"><summary>Proof</summary><p><span class="m">a=\sum_ia_i2^i=2^k\sum_{i\ge k}a_i2^{i-k}+\sum_{i&lt;k}a_i2^i</span>. The second sum is at most <span class="nw"><span class="m">2^k-1</span>,</span> so it is the remainder.</p>
+<p class="qed" aria-label="End of proof">∎</p></details><div class="code"><button class="copy">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+
+int main(void) {
+    uint32_t flags = 0;
+    flags |= 1u &lt;&lt; 3;                 /* set bit 3      */
+    flags |= 1u &lt;&lt; 0;                 /* set bit 0      */
+    printf("%#x\n", flags);
+    printf("bit 3 is %u\n", flags &gt;&gt; 3 &amp; 1);
+    flags &amp;= ~(1u &lt;&lt; 3);              /* clear bit 3    */
+    flags ^= 1u &lt;&lt; 5;                 /* toggle bit 5   */
+    printf("%#x\n", flags);
+
+    uint32_t addr = 0x12345;          /* page size 4096 = 2^12 */
+    printf("page %#x, offset %#x, start of page %#x\n",
+           addr &gt;&gt; 12, addr &amp; 0xfff, addr &amp; ~0xfffu);
+    printf("round 5000 up to a multiple of 4096: %u\n", (5000u + 4095u) &amp; ~4095u);
+    return 0;
+}</code></pre></div>
+<p>Output: <code>0x9</code>, <code>bit 3 is 1</code>, <code>0x21</code>, <code>page 0x12, offset 0x345, start of page 0x12000</code>, and <code>8192</code>.</p>
+<h2 id="units-5">How long is a nanosecond?</h2>
+<p>A processor with <span class="m">3</span> GHz does three cycles per nanosecond. Light travels <span class="m">30</span> cm in this time. The following numbers are typical for a computer of today. Only the orders of magnitude matter.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one simple instruction</td>
+<td><span class="m">0.3</span> ns</td>
+</tr>
+<tr>
+<td>read from the first-level cache</td>
+<td><span class="m">1</span> ns</td>
+</tr>
+<tr>
+<td>read from main memory</td>
+<td><span class="m">100</span> ns</td>
+</tr>
+<tr>
+<td>system call</td>
+<td><span class="m">100</span> ns to <span class="m">1</span> µs</td>
+</tr>
+<tr>
+<td>context switch</td>
+<td><span class="m">1</span> to <span class="m">5</span> µs</td>
+</tr>
+<tr>
+<td>read <span class="m">4</span> KiB from an SSD</td>
+<td><span class="m">50</span> to <span class="m">100</span> µs</td>
+</tr>
+<tr>
+<td>read from a rotating disk</td>
+<td><span class="m">5</span> to <span class="m">10</span> ms</td>
+</tr>
+<tr>
+<td>time slice of a scheduler</td>
+<td><span class="m">1</span> to <span class="m">10</span> ms</td>
+</tr>
+<tr>
+<td>answer that feels immediate to a person</td>
+<td><span class="m">100</span> ms</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="w" data-w="latency"><figcaption><h3>If one instruction took a second</h3><p>All times are stretched by the same factor. Choose what one instruction should cost and see what the other events would feel like.</p>
+</figcaption></figure><aside class="use"><h3>Where CS 639 uses this</h3><p>A disk is <span class="m">10^5</span> times slower than memory. This single fact explains why there are caches, why a process that waits for the disk loses the CPU, and why virtual memory works only if page faults are extremely rare.</p>
+</aside><h2 id="units-6">Problems</h2>
+<div class="prob"><h3>Problem 1.1</h3><p>Write <span class="m">200</span> in binary and hexadecimal. Write <code>0xbeef</code> in decimal.</p>
+<details><summary>Show solution</summary><p><span class="m">200=128+64+8=1100\,1000_2=</span> <code>0xc8</code>. <code>0xbeef</code> <span class="m">=11\cdot4096+14\cdot256+14\cdot16+15=45056+3584+224+15=48879</span>.</p>
+</details></div><div class="prob"><h3>Problem 1.2</h3><p>An address has <span class="m">48</span> bits, a page has <span class="m">4</span> KiB. How many bits has the offset, how many the page number, and how many pages are there?</p>
+<details><summary>Show solution</summary><p><span class="m">4</span> KiB <span class="nw"><span class="m">=2^{12}</span>:</span> <span class="m">12</span> bits offset, <span class="m">36</span> bits page number, <span class="m">2^{36}\approx6.9\cdot10^{10}</span> pages.</p>
+</details></div><div class="prob"><h3>Problem 1.3</h3><p>Copying <span class="m">1</span> GiB at <span class="m">2</span> GB/s: how long does it take? How many instructions could a <span class="m">3</span> GHz processor do in this time (one per cycle)?</p>
+<details><summary>Show solution</summary><p><span class="m">2^{30}/(2\cdot10^9)=0.54</span> s. <span class="m">1.6\cdot10^9</span> instructions.</p>
+</details></div><div class="prob"><h3>Problem 1.4</h3><p>Show that <span class="m">x</span> is a power of two if and only if <span class="m">x\neq0</span> and <code>(x &amp; (x - 1)) == 0</code> (for unsigned <span class="nw"><span class="m">x</span>).</span></p>
+<details><summary>Show solution</summary><p>Let the lowest <span class="m">1</span> of <span class="m">x</span> be at place <span class="nw"><span class="m">k</span>.</span> <span class="m">x-1</span> has zeros at place <span class="nw"><span class="m">k</span>,</span> ones below, and the same bits above. So <code>x &amp; (x - 1)</code> is <span class="m">x</span> without its lowest <span class="nw"><span class="m">1</span>.</span> This is <span class="m">0</span> if and only if <span class="m">x</span> has exactly one <span class="nw"><span class="m">1</span>.</span></p>
+</details></div><h2 id="units-7">Quiz</h2>
+<div class="quiz" data-q="units-1"><h3>Question 1</h3><p>How many bits are needed to give each of <span class="m">1000</span> processes a different number?</p>
+<ul><li><button data-ok="0"><span class="m">1000</span></button><p class="fb" hidden>This would be one bit per process, as in a bitmap.</p></li><li><button data-ok="0"><span class="m">9</span></button><p class="fb" hidden><span class="m">2^9=512</span> is too small.</p></li><li><button data-ok="1"><span class="m">10</span></button><p class="fb" hidden>Correct. <span class="nw"><span class="m">2^{10}=1024\ge1000</span>.</span></p></li></ul></div><div class="quiz" data-q="units-2"><h3>Question 2</h3><p>Pages have <span class="m">8</span> KiB. At which offset in its page does the address <code>0x5123</code> lie?</p>
+<ul><li><button data-ok="0"><code>0x123</code></button><p class="fb" hidden>This would be right for pages of <span class="m">4</span> KiB.</p></li><li><button data-ok="1"><code>0x1123</code></button><p class="fb" hidden>Correct. The offset has <span class="m">13</span> bits: <code>0x5123 &amp; 0x1fff</code>.</p></li><li><button data-ok="0"><code>0x23</code></button><p class="fb" hidden>This would be right for pages of <span class="m">256</span> bytes.</p></li></ul></div><div class="quiz" data-q="units-3"><h3>Question 3</h3><p>A program waits <span class="m">10</span> ms for the disk. How many instructions of <span class="m">0.3</span> ns could have been executed in this time?</p>
+<ul><li><button data-ok="1">about <span class="m">3\cdot10^7</span></button><p class="fb" hidden>Correct. <span class="nw"><span class="m">10^{-2}/(3\cdot10^{-10})</span>.</span></p></li><li><button data-ok="0">about <span class="m">3\cdot10^{10}</span></button><p class="fb" hidden>This would be the number for <span class="m">10</span> seconds.</p></li><li><button data-ok="0">about <span class="m">3\cdot10^4</span></button><p class="fb" hidden>This would be the number for <span class="m">10</span> µs.</p></li></ul></div>
+<footer><button class="done" data-c="units">Mark chapter as understood</button><div><a href="#start">Back to start</a><a class="nx" href="#cbasics">Next: C in one evening</a></div></footer>
+</article>
+
+<article id="cbasics" class="ch" hidden>
+<header><p class="n">Chapter 2 of 12</p><h1>C in one evening</h1>
+<nav class="secs scroll" aria-label="Sections"><a href="#cbasics-1">A complete program</a><a href="#cbasics-2">Types and their sizes</a><a href="#cbasics-3">Expressions that surprise beginners</a><a href="#cbasics-4">Functions get copies</a><a href="#cbasics-5">Where variables live</a><a href="#cbasics-6">How C reports errors</a><a href="#cbasics-7">From source to program</a><a href="#cbasics-8">Problems</a><a href="#cbasics-9">Quiz</a></nav></header>
+<blockquote>
+<p>Unix was rewritten in C in 1973, and Linux, Windows and macOS are still written mostly in C. You do not need to be an expert. You need to read it fluently.</p>
+</blockquote>
+<h2 id="cbasics-1">A complete program</h2>
+<div class="code"><button class="copy">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+int square(int x) {
+    return x * x;
+}
+
+int main(void) {
+    int sum = 0;
+    for (int i = 1; i &lt;= 10; i++) {
+        if (i % 2 == 0)
+            continue;          /* skip even numbers */
+        sum += square(i);
+    }
+    printf("sum = %d\n", sum);
+    return 0;
+}</code></pre></div>
+<p>Compile and run it in a terminal:</p>
+<div class="code"><button class="copy">Copy</button><pre><code>$ gcc -Wall -Wextra -o hello hello.c
+$ ./hello
+sum = 165</code></pre></div>
+<p><code>-Wall -Wextra</code> turns on warnings. Always use them, and always read them. <code>main</code> returns <span class="m">0</span> if everything went well. The shell can ask for this number with <code>echo $?</code>.</p>
+<h2 id="cbasics-2">Types and their sizes</h2>
+<p>On a 64-bit Linux system:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Bytes</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>char</code></td>
+<td><span class="m">1</span></td>
+<td><span class="m">-128</span> to <span class="m">127</span> (on x86), or a character</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td><span class="m">4</span></td>
+<td><span class="m">-2^{31}</span> to <span class="m">2^{31}-1</span></td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td><span class="m">8</span></td>
+<td><span class="m">-2^{63}</span> to <span class="m">2^{63}-1</span></td>
+</tr>
+<tr>
+<td><code>unsigned int</code></td>
+<td><span class="m">4</span></td>
+<td><span class="m">0</span> to <span class="m">2^{32}-1</span></td>
+</tr>
+<tr>
+<td><code>size_t</code></td>
+<td><span class="m">8</span></td>
+<td>sizes, never negative</td>
+</tr>
+<tr>
+<td>any pointer</td>
+<td><span class="m">8</span></td>
+<td>an address</td>
+</tr>
+<tr>
+<td><code>uint8_t</code>, <code>uint32_t</code>, <code>uint64_t</code></td>
+<td><span class="nw"><span class="m">1</span>,</span> <span class="nw"><span class="m">4</span>,</span> <span class="m">8</span></td>
+<td>exact sizes, from <code>&lt;stdint.h&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<aside class="trap"><h3>Overflow</h3><p>Unsigned numbers count modulo <span class="nw"><span class="m">2^n</span>:</span> <code>0u - 1</code> is <span class="nw"><span class="m">4\,294\,967\,295</span>.</span> If a <strong>signed</strong> number overflows, the behaviour is <strong>undefined</strong>: the compiler may assume that it never happens, and the program can do anything.</p>
+</aside><p>There is no type for strings. A string is an array of <code>char</code> that ends with the byte <span class="nw"><span class="m">0</span>,</span> written <code>'\0'</code>. So <code>"cat"</code> needs four bytes.</p>
+<h2 id="cbasics-3">Expressions that surprise beginners</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>7 / 2</code></td>
+<td><span class="nw"><span class="m">3</span>,</span> integer division cuts off</td>
+</tr>
+<tr>
+<td><code>-7 % 3</code></td>
+<td><span class="nw"><span class="m">-1</span>,</span> the sign follows the first number</td>
+</tr>
+<tr>
+<td><code>a = b</code></td>
+<td>assignment. The comparison is <code>a == b</code></td>
+</tr>
+<tr>
+<td><code>i++</code> and <code>++i</code></td>
+<td>both add <span class="nw"><span class="m">1</span>.</span> The value of the expression is the old or the new <span class="m">i</span></td>
+</tr>
+<tr>
+<td><code>a &amp;&amp; b</code></td>
+<td><span class="m">b</span> is evaluated only if <span class="m">a</span> is true</td>
+</tr>
+<tr>
+<td><code>a ? b : c</code></td>
+<td><span class="m">b</span> if <span class="m">a</span> is true, otherwise <span class="m">c</span></td>
+</tr>
+<tr>
+<td><code>x &amp; 1 == 0</code></td>
+<td>wrong: it means <code>x &amp; (1 == 0)</code>. Write <code>(x &amp; 1) == 0</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>False is <span class="nw"><span class="m">0</span>,</span> true is everything else. That is why <code>while (n)</code> runs until <span class="m">n</span> is <span class="nw"><span class="m">0</span>,</span> and why <code>if (p)</code> tests that a pointer is not <code>NULL</code>.</p>
+<h2 id="cbasics-4">Functions get copies</h2>
+<p>C passes all arguments <strong>by value</strong>: the function works with copies. To change a variable of the caller, pass its address (<a href="#pointers">chapter 3</a>).</p>
+<div class="code"><button class="copy">Copy</button><pre><code>#include &lt;stdio.h&gt;
+
+void bad_swap(int a, int b)    { int t = a; a = b; b = t; }
+void good_swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+
+int main(void) {
+    int x = 1, y = 2;
+    bad_swap(x, y);
+    printf("after bad_swap:  %d %d\n", x, y);     /* 1 2 */
+    good_swap(&amp;x, &amp;y);
+    printf("after good_swap: %d %d\n", x, y);     /* 2 1 */
+    return 0;
+}</code></pre></div>
+<h2 id="cbasics-5">Where variables live</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Declared</th>
+<th>Lives</th>
+<th>Until</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inside a function</td>
+<td>on the stack</td>
+<td>the function returns</td>
+</tr>
+<tr>
+<td><code>static</code> inside a function, or outside of all functions</td>
+<td>in the data segment</td>
+<td>the program ends</td>
+</tr>
+<tr>
+<td>with <code>malloc</code></td>
+<td>on the heap</td>
+<td><code>free</code> is called</td>
+</tr>
+</tbody>
+</table></div>
+<p>Local variables are <strong>not</strong> set to zero. Reading one before writing it is an error that the compiler only sometimes finds.</p>
+<h2 id="cbasics-6">How C reports errors</h2>
+<p>There are no exceptions. A function returns a special value, and the reason is in the global variable <code>errno</code>:</p>
+<div class="code"><button class="copy">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;errno.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    FILE *f = fopen("/no/such/file", "r");
+    if (f == NULL) {
+        fprintf(stderr, "fopen: %s\n", strerror(errno));   /* No such file or directory */
+        return 1;
+    }
+    fclose(f);
+    return 0;
+}</code></pre></div>
+<p>In an operating systems course you lose marks and hours if you do not check the return value of <strong>every</strong> system call.</p>
+<h2 id="cbasics-7">From source to program</h2>
+<p>The compiler works in four steps: the <strong>preprocessor</strong> replaces <code>#include</code> and <code>#define</code>, the <strong>compiler</strong> produces assembly code, the <strong>assembler</strong> produces an object file, the <strong>linker</strong> joins object files and libraries into an executable. A larger program has a header file <code>list.h</code> with the declarations and <code>list.c</code> with the definitions. <code>make</code> rebuilds only what has changed:</p>
+<div class="code"><button class="copy">Copy</button><pre><code>prog: main.o list.o
+	gcc -o prog main.o list.o
+%.o: %.c list.h
+	gcc -Wall -Wextra -g -c $&lt;</code></pre></div>
+<p>(The indented lines begin with a tab character.)</p>
+<aside class="use"><h3>Where CS 639 uses this</h3><p>Kernel code uses a few C habits that look strange at first: macros such as <code>container_of</code>, functions that return negative error numbers, <code>goto</code> for cleaning up after an error, and tables of function pointers in place of classes.</p>
+</aside><h2 id="cbasics-8">Problems</h2>
+<div class="prob"><h3>Problem 2.1</h3><p>What does this print? <code>int i = 5; while (i --&gt; 0) printf("%d ", i);</code></p>
+<details><summary>Show solution</summary><p><code>4 3 2 1 0</code>. It is <code>(i--) &gt; 0</code>: compare the old value, then subtract.</p>
+</details></div><div class="prob"><h3>Problem 2.2</h3><p>Find the error: <code>unsigned n = 3; for (unsigned i = n - 1; i &gt;= 0; i--) use(i);</code></p>
+<details><summary>Show solution</summary><p><code>i &gt;= 0</code> is always true for an unsigned number. After <span class="m">0</span> comes <span class="nw"><span class="m">2^{32}-1</span>.</span> Write <code>for (unsigned i = n; i-- &gt; 0; )</code>.</p>
+</details></div><div class="prob"><h3>Problem 2.3</h3><p>Write a function <code>int bits(unsigned x)</code> that counts the ones in <span class="m">x</span> with a loop that runs only once per one.</p>
+<details><summary>Show solution</summary><div class="code"><button class="copy">Copy</button><pre><code>int bits(unsigned x) {
+    int n = 0;
+    while (x) { x &amp;= x - 1; n++; }   /* removes the lowest 1 */
+    return n;
+}</code></pre></div>
+</details></div><h2 id="cbasics-9">Quiz</h2>
+<div class="quiz" data-q="cbasics-1"><h3>Question 1</h3><p>How many bytes does the string <code>"kernel"</code> need in memory?</p>
+<ul><li><button data-ok="0"><span class="m">6</span></button><p class="fb" hidden>The byte <code>'\0'</code> at the end counts too.</p></li><li><button data-ok="0"><span class="m">8</span></button><p class="fb" hidden>This is the size of a pointer to the string.</p></li><li><button data-ok="1"><span class="m">7</span></button><p class="fb" hidden>Correct. Six letters and the final zero byte.</p></li></ul></div><div class="quiz" data-q="cbasics-2"><h3>Question 2</h3><p><code>int f(int x) { x = x + 1; return x; }</code> is called with <code>int a = 3; f(a);</code>. What is <code>a</code> afterwards?</p>
+<ul><li><button data-ok="1"><span class="m">3</span></button><p class="fb" hidden>Correct. The function changed only its copy.</p></li><li><button data-ok="0">undefined</button><p class="fb" hidden>Everything here is well defined.</p></li><li><button data-ok="0"><span class="m">4</span></button><p class="fb" hidden>You would have to write <code>a = f(a);</code>.</p></li></ul></div><div class="quiz" data-q="cbasics-3"><h3>Question 3</h3><p>What is the value of <code>5 / 2 * 2.0</code>?</p>
+<ul><li><button data-ok="0"><span class="m">5.0</span></button><p class="fb" hidden>The division is done first, with integers.</p></li><li><button data-ok="1"><span class="m">4.0</span></button><p class="fb" hidden>Correct. <code>5 / 2</code> is <span class="nw"><span class="m">2</span>,</span> then <span class="nw"><span class="m">2\cdot2.0</span>.</span></p></li><li><button data-ok="0"><span class="nw"><span class="m">4</span>,</span> an integer</button><p class="fb" hidden>The result is a floating-point number.</p></li></ul></div>
+<footer><button class="done" data-c="cbasics">Mark chapter as understood</button><div><a href="#units">Previous: Bits, sizes and times</a><a class="nx" href="#pointers">Next: Memory is an array of bytes</a></div></footer>
+</article>
+
+<article id="pointers" class="ch" hidden>
+<header><p class="n">Chapter 3 of 12</p><h1>Memory is an array of bytes</h1>
+<nav class="secs scroll" aria-label="Sections"><a href="#pointers-1">Addresses</a><a href="#pointers-2">Pointer arithmetic and arrays</a><a href="#pointers-3">Structs, padding, alignment</a><a href="#pointers-4">Finding the struct around a field</a><a href="#pointers-5">What an operating system adds</a><a href="#pointers-6">Problems</a><a href="#pointers-7">Quiz</a></nav></header>
+<blockquote>
+<p>A pointer is a number: the index of a byte in memory. Page tables, process lists and file buffers are nothing but clever collections of such numbers.</p>
+</blockquote>
+<h2 id="pointers-1">Addresses</h2>
+<p>Memory is one long array of bytes. The index of a byte is its <strong>address</strong>. An <code>int</code> occupies four neighbouring bytes, and its address is that of the first one.</p>
+<section class="box def"><h3>Definition 3.1 <span>Pointer</span></h3><p>A <strong>pointer</strong> of type <code>T *</code> is a variable that contains the address of a value of type <code>T</code>. <code>&amp;x</code> is the address of <code>x</code>. <code>*p</code> is the value at the address in <code>p</code>. <code>NULL</code> is a pointer that points nowhere.</p>
+</section><figure class="w" data-w="memview"><figcaption><h3>Watch the bytes</h3><p>Step through a small program. Left the code, right the memory with addresses. Arrows show where pointers point.</p>
+</figcaption></figure><section class="box ex"><h3>Example 3.2 <span>Reading declarations</span></h3><p><code>int *p</code>: <code>*p</code> is an <code>int</code>, so <code>p</code> is a pointer to <code>int</code>. <code>int **q</code>: <code>*q</code> is a pointer to <code>int</code>. <code>int *a[3]</code>: an array of three pointers. <code>int (*f)(int)</code>: a pointer to a function that takes an <code>int</code> and returns an <code>int</code>.</p>
+</section><h2 id="pointers-2">Pointer arithmetic and arrays</h2>
+<p><code>p + 1</code> is the address of the <strong>next element</strong>, not of the next byte: the compiler multiplies by the size of the type. So for <code>int *p</code> the address grows by <span class="nw"><span class="m">4</span>.</span></p>
+<section class="box prop"><h3>Proposition 3.3</h3><p><code>a[i]</code> is by definition <code>*(a + i)</code>. In an expression the name of an array becomes a pointer to its first element.</p>
+</section><div class="code"><button class="copy">Copy</button><pre><code>int a[5] = {10, 20, 30, 40, 50};
+int *p = a + 1;                                /* points to a[1] */
+printf("%d %d %d %ld\n", *p, p[2], *(a + 4), (long)(&amp;a[4] - p));
+/* prints: 20 40 50 3 */</code></pre></div>
+<p>The difference of two pointers is a number of elements. There is no check of the bounds: <code>a[7]</code> reads whatever lies there. This is the origin of countless security holes.</p>
+<aside class="trap"><h3><code>sizeof</code> an array</h3><p>For <code>int a[5]</code> the value of <code>sizeof a</code> is <span class="nw"><span class="m">20</span>.</span> But if you pass <code>a</code> to a function, the function gets only a pointer, and there <code>sizeof a</code> is <span class="nw"><span class="m">8</span>.</span> So always pass the length as well.</p>
+</aside><h2 id="pointers-3">Structs, padding, alignment</h2>
+<section class="box def"><h3>Definition 3.4 <span>Alignment</span></h3><p>A value of size <span class="m">s</span> (a power of two up to <span class="nw"><span class="m">8</span>)</span> should have an address that is a multiple of <span class="nw"><span class="m">s</span>.</span> The compiler inserts unused bytes, <strong>padding</strong>, to achieve this. The size of a struct is a multiple of its largest alignment.</p>
+</section><div class="code"><button class="copy">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stddef.h&gt;
+#include &lt;stdint.h&gt;
+
+struct pcb {
+    char     state;       /* 1 byte  */
+    int32_t  pid;         /* 4 bytes */
+    char     prio;        /* 1 byte  */
+    uint64_t runtime;     /* 8 bytes */
+};
+
+int main(void) {
+    printf("struct pcb: %zu bytes, offsets %zu %zu %zu %zu\n",
+           sizeof(struct pcb),
+           offsetof(struct pcb, state), offsetof(struct pcb, pid),
+           offsetof(struct pcb, prio), offsetof(struct pcb, runtime));
+
+    int32_t x = 0x01020304;
+    unsigned char *p = (unsigned char *)&amp;x;
+    printf("bytes of 0x01020304 in memory: %02x %02x %02x %02x\n",
+           p[0], p[1], p[2], p[3]);
+    return 0;
+}</code></pre></div>
+<p>It prints <code>struct pcb: 24 bytes, offsets 0 4 8 16</code> and <code>bytes of 0x01020304 in memory: 04 03 02 01</code>. The four fields need only <span class="m">14</span> bytes. If they are sorted by size, the struct has <span class="m">16</span> bytes.</p>
+<p>The second line shows the <strong>byte order</strong>. x86 and most ARM systems are <strong>little endian</strong>: the lowest byte comes first. Network protocols are big endian.</p>
+<p>For a pointer <code>p</code> to a struct, <code>p-&gt;pid</code> means <code>(*p).pid</code>.</p>
+<h2 id="pointers-4">Finding the struct around a field</h2>
+<p>Kernels often store a list node inside of a larger struct. Given the address of the node, how do you find the struct? Subtract the offset of the field:</p>
+<div class="code"><button class="copy">Copy</button><pre><code>#define container_of(ptr, type, member) \
+    ((type *)((char *)(ptr) - offsetof(type, member)))</code></pre></div>
+<p>This one macro makes it possible to put the same process into several lists at the same time.</p>
+<h2 id="pointers-5">What an operating system adds</h2>
+<p>In a normal program the addresses you print are not positions in the memory chips. They are <strong>virtual</strong> addresses. The hardware translates each of them with tables that the operating system maintains. Two processes can use the same address for different data. This is the most important idea of the memory chapters of the course.</p>
+<h2 id="pointers-6">Problems</h2>
+<div class="prob"><h3>Problem 3.1</h3><p><code>int a[4] = {1,2,3,4}; int *p = a; *p++ = 7; *p += 5; p[1] = 0;</code> What is in <code>a</code>?</p>
+<details><summary>Show solution</summary><p><code>*p++ = 7</code> writes <span class="m">a[0]=7</span> and then moves <code>p</code> to <code>a[1]</code>. <code>*p += 5</code>: <span class="nw"><span class="m">a[1]=7</span>.</span> <code>p[1] = 0</code>: <span class="nw"><span class="m">a[2]=0</span>.</span> Result: <span class="nw"><span class="m">7,7,0,4</span>.</span></p>
+</details></div><div class="prob"><h3>Problem 3.2</h3><p>Reorder the fields of <code>struct { char a; double b; char c; int d; short e; }</code> to get the smallest size. Give both sizes.</p>
+<details><summary>Show solution</summary><p>In the given order: <code>a</code> at <span class="nw"><span class="m">0</span>,</span> <code>b</code> at <span class="nw"><span class="m">8</span>,</span> <code>c</code> at <span class="nw"><span class="m">16</span>,</span> <code>d</code> at <span class="nw"><span class="m">20</span>,</span> <code>e</code> at <span class="nw"><span class="m">24</span>,</span> total <span class="nw"><span class="m">32</span>.</span> Sorted <code>b, d, e, a, c</code>: offsets <span class="nw"><span class="m">0,8,12,14,15</span>,</span> total <span class="nw"><span class="m">16</span>.</span></p>
+</details></div><div class="prob"><h3>Problem 3.3</h3><p>Why does <code>char *s; scanf("%s", s);</code> crash, and what does <code>char s[20]; scanf("%s", s);</code> still do wrong?</p>
+<details><summary>Show solution</summary><p>In the first case <code>s</code> contains an arbitrary address, nobody has reserved memory. In the second case input with more than <span class="m">19</span> characters is written beyond the array: a buffer overflow. Use <code>scanf("%19s", s)</code> or <code>fgets(s, sizeof s, stdin)</code>.</p>
+</details></div><h2 id="pointers-7">Quiz</h2>
+<div class="quiz" data-q="pointers-1"><h3>Question 1</h3><p><code>int a[10]; int *p = &amp;a[2];</code> Which expression is <strong>not</strong> <code>a[5]</code>?</p>
+<ul><li><button data-ok="0"><code>*(p + 3)</code></button><p class="fb" hidden><span class="nw"><span class="m">2+3=5</span>.</span></p></li><li><button data-ok="0"><code>p[3]</code></button><p class="fb" hidden>This is <code>*(p + 3)</code>.</p></li><li><button data-ok="1"><code>*p + 3</code></button><p class="fb" hidden>Correct. This is the value <code>a[2]</code> plus <span class="nw"><span class="m">3</span>.</span></p></li></ul></div><div class="quiz" data-q="pointers-2"><h3>Question 2</h3><p><code>long *q</code> contains the address <span class="nw"><span class="m">1000</span>.</span> What is <code>q + 2</code>?</p>
+<ul><li><button data-ok="1"><span class="m">1016</span></button><p class="fb" hidden>Correct. A <code>long</code> has <span class="m">8</span> bytes.</p></li><li><button data-ok="0"><span class="m">1008</span></button><p class="fb" hidden>This is <code>q + 1</code>.</p></li><li><button data-ok="0"><span class="m">1002</span></button><p class="fb" hidden>The compiler counts elements, not bytes.</p></li></ul></div><div class="quiz" data-q="pointers-3"><h3>Question 3</h3><p>On a little endian machine the bytes <code>2a 00 00 00</code> stand at the address of an <code>int</code>. What is its value?</p>
+<ul><li><button data-ok="0"><span class="m">704\,643\,072</span></button><p class="fb" hidden>This is the big endian value <code>0x2a000000</code>.</p></li><li><button data-ok="1"><span class="m">42</span></button><p class="fb" hidden>Correct. The first byte is the lowest one, and <code>0x2a</code> is <span class="nw"><span class="m">42</span>.</span></p></li><li><button data-ok="0"><span class="m">-42</span></button><p class="fb" hidden>The highest bit is <span class="nw"><span class="m">0</span>,</span> so the number is positive.</p></li></ul></div>
+<footer><button class="done" data-c="pointers">Mark chapter as understood</button><div><a href="#cbasics">Previous: C in one evening</a><a class="nx" href="#heap">Next: Stack and heap</a></div></footer>
+</article>
+
+<article id="heap" class="ch" hidden>
+<header><p class="n">Chapter 4 of 12</p><h1>Stack and heap</h1>
+<nav class="secs scroll" aria-label="Sections"><a href="#heap-1">The address space of a process</a><a href="#heap-2">The stack</a><a href="#heap-3">The heap</a><a href="#heap-4">Who gives memory to <code>malloc</code>?</a><a href="#heap-5">Problems</a><a href="#heap-6">Quiz</a></nav></header>
+<blockquote>
+<p>A running program has two places for its data. One of them cleans up after itself, the other does not.</p>
+</blockquote>
+<h2 id="heap-1">The address space of a process</h2>
+<p>From low to high addresses a process typically looks like this:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Contains</th>
+<th>Grows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>text</td>
+<td>the machine code, read-only</td>
+<td>no</td>
+</tr>
+<tr>
+<td>data</td>
+<td>global variables with a start value</td>
+<td>no</td>
+</tr>
+<tr>
+<td>bss</td>
+<td>global variables that start as <span class="m">0</span></td>
+<td>no</td>
+</tr>
+<tr>
+<td>heap</td>
+<td>memory from <code>malloc</code></td>
+<td>upwards</td>
+</tr>
+<tr>
+<td>(large gap)</td>
+<td>shared libraries, mapped files</td>
+<td></td>
+</tr>
+<tr>
+<td>stack</td>
+<td>local variables, return addresses</td>
+<td>downwards</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="w" data-w="frames"><figcaption><h3>The stack at work</h3><p>Step through a recursive function. Each call gets its own frame. When it returns, the frame disappears.</p>
+</figcaption></figure><h2 id="heap-2">The stack</h2>
+<section class="box def"><h3>Definition 4.1 <span>Stack frame</span></h3><p>At each function call a <strong>stack frame</strong> is created. It contains the return address, saved registers and the local variables that do not fit into registers. When the function returns, the frame is released by moving the stack pointer. This costs one instruction.</p>
+</section><p>The last frame created is the first one released. That is why a stack is the right structure for function calls. Its size is limited, on Linux usually to <span class="m">8</span> MiB. Endless recursion exceeds it, and the program is stopped with a <strong>segmentation fault</strong>.</p>
+<aside class="trap"><h3>Never return the address of a local variable</h3><div class="code"><button class="copy">Copy</button><pre><code>int *f(void) { int x = 42; return &amp;x; }   /* wrong */</code></pre></div>
+<p>After the return the frame belongs to nobody. The next function call overwrites it.</p>
+</aside><h2 id="heap-3">The heap</h2>
+<p><code>malloc(n)</code> returns the address of <span class="m">n</span> free bytes or <code>NULL</code>. The memory stays reserved until <code>free</code> is called with the same address.</p>
+<div class="code"><button class="copy">Copy</button><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+char *join(const char *a, const char *b) {
+    size_t n = strlen(a) + strlen(b) + 1;       /* +1 for the final zero byte */
+    char *s = malloc(n);
+    if (s == NULL) return NULL;
+    snprintf(s, n, "%s%s", a, b);
+    return s;                                    /* the caller must free it */
+}
+
+int main(void) {
+    char *s = join("oper", "ating");
+    if (s == NULL) return 1;
+    printf("%s\n", s);                           /* operating */
+    free(s);
+    return 0;
+}</code></pre></div>
+<p><code>calloc(k, s)</code> reserves <span class="m">k\cdot s</span> bytes and sets them to zero. <code>realloc</code> changes the size and may move the data.</p>
+<section class="box def"><h3>Definition 4.2 <span>The four classic errors</span></h3><p><strong>Leak</strong>: memory is never freed. <strong>Use after free</strong>: memory is used although it has been freed. <strong>Double free</strong>: <code>free</code> is called twice for the same address. <strong>Overflow</strong>: writing beyond the end of a block.</p>
+</section><p>The compiler does not find these errors. Tools do:</p>
+<div class="code"><button class="copy">Copy</button><pre><code>$ gcc -g -fsanitize=address,undefined prog.c -o prog &amp;&amp; ./prog
+$ valgrind --leak-check=full ./prog</code></pre></div>
+<h2 id="heap-4">Who gives memory to <code>malloc</code>?</h2>
+<p><code>malloc</code> is an ordinary library function. It gets large pieces of memory from the operating system with the system calls <code>brk</code> or <code>mmap</code> and divides them. So there are two levels of memory management: the kernel hands out pages of <span class="m">4</span> KiB, the library cuts them into small blocks. Both have to fight <strong>fragmentation</strong>: free memory that lies in pieces which are too small.</p>
+<section class="box ex"><h3>Example 4.3 <span>Ownership</span></h3><p>In C every block needs an <strong>owner</strong> who frees it. Write down in a comment who this is. In the kernel the same question is often solved by <strong>reference counting</strong>: a counter in the object says how many users there are, and the last one frees it.</p>
+</section><h2 id="heap-5">Problems</h2>
+<div class="prob"><h3>Problem 4.1</h3><p>How deep can a recursion with <span class="m">48</span> bytes per frame become with a stack of <span class="m">8</span> MiB?</p>
+<details><summary>Show solution</summary><p><span class="m">2^{23}/48\approx175\,000</span> calls.</p>
+</details></div><div class="prob"><h3>Problem 4.2</h3><p>What is wrong?</p>
+<div class="code"><button class="copy">Copy</button><pre><code>char *copy(const char *s) { char *t = malloc(strlen(s)); strcpy(t, s); return t; }</code></pre></div>
+<details><summary>Show solution</summary><p>The final zero byte does not fit: <code>strlen(s) + 1</code> bytes are needed. The return value of <code>malloc</code> is not checked either.</p>
+</details></div><div class="prob"><h3>Problem 4.3</h3><p>A program calls <code>free(p);</code> and then <code>if (p != NULL) p-&gt;next = q;</code>. Why does the test not help?</p>
+<details><summary>Show solution</summary><p><code>free</code> gets a copy of the pointer and cannot change <code>p</code>. It still contains the old address. Write <code>p = NULL;</code> after <code>free(p);</code>.</p>
+</details></div><h2 id="heap-6">Quiz</h2>
+<div class="quiz" data-q="heap-1"><h3>Question 1</h3><p><code>static int n;</code> inside of a function: where does it live?</p>
+<ul><li><button data-ok="0">on the stack, in the frame of the function</button><p class="fb" hidden>Then it would lose its value at each return.</p></li><li><button data-ok="0">on the heap, until somebody calls <code>free</code></button><p class="fb" hidden>The heap is used only by <code>malloc</code> and its relatives.</p></li><li><button data-ok="1">in the data area, for the whole run of the program</button><p class="fb" hidden>Correct. It starts with the value <span class="nw"><span class="m">0</span>.</span></p></li></ul></div><div class="quiz" data-q="heap-2"><h3>Question 2</h3><p>What is released by <code>free(list)</code> if <code>list</code> is the first node of a linked list?</p>
+<ul><li><button data-ok="0">the whole list</button><p class="fb" hidden><code>free</code> knows nothing about the links.</p></li><li><button data-ok="0">nothing, because there are other nodes</button><p class="fb" hidden>The block of the first node is released.</p></li><li><button data-ok="1">only the first node</button><p class="fb" hidden>Correct. You have to walk through the list and save each <code>next</code> before freeing.</p></li></ul></div><div class="quiz" data-q="heap-3"><h3>Question 3</h3><p>Why is allocation on the stack faster than <code>malloc</code>?</p>
+<ul><li><button data-ok="0">The stack lies in the processor</button><p class="fb" hidden>The stack is ordinary memory, although it is usually in the cache.</p></li><li><button data-ok="0">The stack is set to zero automatically</button><p class="fb" hidden>It is not. Local variables contain arbitrary values.</p></li><li><button data-ok="1">It only moves the stack pointer</button><p class="fb" hidden>Correct. <code>malloc</code> has to search for a free block and do bookkeeping.</p></li></ul></div>
+<footer><button class="done" data-c="heap">Mark chapter as understood</button><div><a href="#pointers">Previous: Memory is an array of bytes</a><a class="nx" href="#structs">Next: The data structures of a kernel</a></div></footer>
+</article>
+
+<article id="structs" class="ch" hidden>
+<header><p class="n">Chapter 5 of 12</p><h1>The data structures of a kernel</h1>
+<nav class="secs scroll" aria-label="Sections"><a href="#structs-1">Overview</a><a href="#structs-2">Doubly linked lists</a><a href="#structs-3">Ring buffers</a><a href="#structs-4">Hash tables</a><a href="#structs-5">Binary heaps</a><a href="#structs-6">Trees and bitmaps</a><a href="#structs-7">Problems</a><a href="#structs-8">Quiz</a></nav></header>
+<blockquote>
+<p>Look into a kernel and you find the same six data structures again and again. Here is each of them, with the operation it is used for.</p>
+</blockquote>
+<h2 id="structs-1">Overview</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Good at</th>
+<th>In an operating system</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doubly linked list</td>
+<td>insert and remove in <span class="m">O(1)</span> at a known place</td>
+<td>list of processes, LRU lists</td>
+</tr>
+<tr>
+<td>queue</td>
+<td>first in, first out</td>
+<td>ready queue, waiting requests</td>
+</tr>
+<tr>
+<td>ring buffer</td>
+<td>queue of fixed size without <code>malloc</code></td>
+<td>pipes, keyboard input, network cards</td>
+</tr>
+<tr>
+<td>hash table</td>
+<td>find by key in <span class="m">O(1)</span> on average</td>
+<td>page cache, open files</td>
+</tr>
+<tr>
+<td>binary heap</td>
+<td>smallest element in <span class="m">O(\log n)</span></td>
+<td>timers, deadlines</td>
+</tr>
+<tr>
+<td>balanced search tree</td>
+<td>sorted order, all operations <span class="m">O(\log n)</span></td>
+<td>memory regions, fair scheduler</td>
+</tr>
+<tr>
+<td>bitmap</td>
+<td>one bit per object</td>
+<td>free disk blocks, free frames</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="structs-2">Doubly linked lists</h2>
+<p>Each node has a pointer to the next and to the previous one. If the head is a node of the same kind and the list is closed to a circle, inserting and removing need no special cases:</p>
+<div class="code"><button class="copy">Copy</button><pre><code>struct node { struct node *prev, *next; };
+
+void list_init(struct node *h)                      { h-&gt;prev = h-&gt;next = h; }
+void insert_after(struct node *p, struct node *n)   { n-&gt;next = p-&gt;next; n-&gt;prev = p;
+                                                      p-&gt;next-&gt;prev = n; p-&gt;next = n; }
+void unlink_node(struct node *n)                    { n-&gt;prev-&gt;next = n-&gt;next;
+                                                      n-&gt;next-&gt;prev = n-&gt;prev; }
+int  is_empty(const struct node *h)                 { return h-&gt;next == h; }</code></pre></div>
+<p>To move an element to the front of the list one needs only its address: <code>unlink_node</code> and <code>insert_after</code>. This is how <strong>LRU</strong> lists work: the most recently used element is in front, and at the end is the victim.</p>
+<h2 id="structs-3">Ring buffers</h2>
+<section class="box def"><h3>Definition 5.1 <span>Ring buffer</span></h3><p>An array of <span class="m">N</span> places with two counters: <code>tail</code> counts all elements ever inserted, <code>head</code> all elements ever removed. Element number <span class="m">i</span> is at place <span class="nw"><span class="m">i\bmod N</span>.</span> The buffer is empty if <code>tail == head</code>, and full if <code>tail - head == N</code>.</p>
+</section><figure class="w" data-w="ring"><figcaption><h3>Put and get</h3><p>The counters only go up. The place in the array is the remainder. Watch what happens when the buffer is full or empty.</p>
+</figcaption></figure><div class="code"><button class="copy">Copy</button><pre><code>#define CAP 4                      /* must be a power of two */
+struct ring { int buf[CAP]; unsigned head, tail; };
+
+bool put(struct ring *r, int x) {
+    if (r-&gt;tail - r-&gt;head == CAP) return false;    /* full */
+    r-&gt;buf[r-&gt;tail++ % CAP] = x;
+    return true;
+}
+bool get(struct ring *r, int *x) {
+    if (r-&gt;tail == r-&gt;head) return false;          /* empty */
+    *x = r-&gt;buf[r-&gt;head++ % CAP];
+    return true;
+}</code></pre></div>
+<section class="box prop"><h3>Proposition 5.2</h3><p>The test <code>tail - head == CAP</code> stays correct when the unsigned counters overflow, if <code>CAP</code> is a power of two.</p>
+</section><details class="proof"><summary>Proof</summary><p>Unsigned subtraction is exact modulo <span class="nw"><span class="m">2^{32}</span>,</span> and the true difference lies between <span class="m">0</span> and <code>CAP</code>. The place <code>tail % CAP</code> is also right after an overflow, because <code>CAP</code> divides <span class="nw"><span class="m">2^{32}</span>.</span></p>
+<p class="qed" aria-label="End of proof">∎</p></details><h2 id="structs-4">Hash tables</h2>
+<p>An array of <span class="m">m</span> lists. The key <span class="m">k</span> belongs into list number <span class="nw"><span class="m">h(k)</span>.</span> If the hash function spreads <span class="m">n</span> keys evenly, a list has <span class="m">n/m</span> elements on average. So the search takes constant time as long as <span class="m">m</span> grows with <span class="nw"><span class="m">n</span>.</span></p>
+<h2 id="structs-5">Binary heaps</h2>
+<section class="box def"><h3>Definition 5.3 <span>Binary heap</span></h3><p>A <strong>min-heap</strong> is an array in which the element at place <span class="m">i\geq1</span> is not smaller than the element at place <span class="nw"><span class="m">\lfloor(i-1)/2\rfloor</span>,</span> its <strong>parent</strong>. The children of place <span class="m">i</span> are the places <span class="m">2i+1</span> and <span class="nw"><span class="m">2i+2</span>.</span></p>
+</section><p>The smallest element is at place <span class="nw"><span class="m">0</span>.</span> <strong>Insert</strong>: append at the end and exchange with the parent as long as it is larger. <strong>Remove the smallest</strong>: move the last element to place <span class="m">0</span> and exchange with the smaller child as long as this is smaller. Both follow one path in a tree of height <span class="nw"><span class="m">\lfloor\log_2n\rfloor</span>.</span></p>
+<figure class="w" data-w="bheap"><figcaption><h3>A heap of timers</h3><p>Insert times and remove the smallest one. The array and the tree show the same data.</p>
+</figcaption></figure><h2 id="structs-6">Trees and bitmaps</h2>
+<p>A balanced search tree (red-black tree) keeps its elements sorted with <span class="m">O(\log n)</span> operations. The fair scheduler of Linux kept the runnable processes in such a tree, sorted by the time they have already used.</p>
+<p>A <strong>bitmap</strong> stores one bit for each object. For a disk with <span class="m">1</span> TiB and blocks of <span class="m">4</span> KiB it has <span class="m">2^{40}/2^{12}=2^{28}</span> bits, that is <span class="m">32</span> MiB. The processor finds the first <span class="m">1</span> in a word of <span class="m">64</span> bits with a single instruction.</p>
+<h2 id="structs-7">Problems</h2>
+<div class="prob"><h3>Problem 5.1</h3><p>What happens if you call <code>unlink_node(n)</code> twice for the same node of the circular list?</p>
+<details><summary>Show solution</summary><p>The second call uses the old neighbours of <code>n</code>. If the list has changed in the meantime, it destroys the links. Kernels set the pointers of a removed node to special values, so that such errors are noticed at once.</p>
+</details></div><div class="prob"><h3>Problem 5.2</h3><p>Insert <span class="m">5,3,8,1</span> into an empty min-heap. Give the array after each step. Then remove the smallest element.</p>
+<details><summary>Show solution</summary><p><span class="nw"><span class="m">[5]</span>;</span> <span class="nw"><span class="m">[3,5]</span>;</span> <span class="nw"><span class="m">[3,5,8]</span>;</span> <span class="m">1</span> is appended: <span class="nw"><span class="m">[3,5,8,1]\to[3,1,8,5]\to[1,3,8,5]</span>.</span> Remove <span class="nw"><span class="m">1</span>:</span> <span class="nw"><span class="m">[5,3,8]\to[3,5,8]</span>.</span></p>
+</details></div><div class="prob"><h3>Problem 5.3</h3><p>Another version of the ring buffer stores <code>head</code> and <code>tail</code> already reduced modulo <span class="nw"><span class="m">N</span>.</span> Why can it hold only <span class="m">N-1</span> elements?</p>
+<details><summary>Show solution</summary><p><code>head == tail</code> must mean &quot;empty&quot;. A buffer with <span class="m">N</span> elements would also have <code>head == tail</code>. So one place must stay free, or one needs an additional counter.</p>
+</details></div><h2 id="structs-8">Quiz</h2>
+<div class="quiz" data-q="structs-1"><h3>Question 1</h3><p>Which structure finds the next timer that expires fastest, if timers are often added?</p>
+<ul><li><button data-ok="1">a binary heap</button><p class="fb" hidden>Correct. The smallest element is at place <span class="nw"><span class="m">0</span>,</span> and inserting takes <span class="nw"><span class="m">O(\log n)</span>.</span></p></li><li><button data-ok="0">a hash table</button><p class="fb" hidden>It finds a given key, not the smallest one.</p></li><li><button data-ok="0">an unsorted list</button><p class="fb" hidden>Finding the smallest element needs a walk through the whole list.</p></li></ul></div><div class="quiz" data-q="structs-2"><h3>Question 2</h3><p>A ring buffer with <span class="m">8</span> places has <code>head = 13</code>, <code>tail = 19</code>. How many elements does it contain, and where is the oldest?</p>
+<ul><li><button data-ok="0"><span class="m">6</span> elements, the oldest at place <span class="m">3</span></button><p class="fb" hidden><span class="m">19\bmod8=3</span> is the place of the next insertion.</p></li><li><button data-ok="1"><span class="m">6</span> elements, the oldest at place <span class="m">5</span></button><p class="fb" hidden>Correct. <span class="m">19-13=6</span> and <span class="nw"><span class="m">13\bmod8=5</span>.</span></p></li><li><button data-ok="0"><span class="m">2</span> elements, the oldest at place <span class="m">5</span></button><p class="fb" hidden>These are the free places.</p></li></ul></div><div class="quiz" data-q="structs-3"><h3>Question 3</h3><p>Why does the list with a head node need no special case for an empty list?</p>
+<ul><li><button data-ok="0">because an empty list is forbidden</button><p class="fb" hidden>It is allowed, and <code>is_empty</code> recognises it.</p></li><li><button data-ok="0">because the head contains the number of elements</button><p class="fb" hidden>It contains only the two pointers.</p></li><li><button data-ok="1">because every node always has two neighbours</button><p class="fb" hidden>Correct. In an empty list the head is its own neighbour, so no pointer is ever <code>NULL</code>.</p></li></ul></div>
+<footer><button class="done" data-c="structs">Mark chapter as understood</button><div><a href="#heap">Previous: Stack and heap</a><a class="nx" href="#machine">Next: How a processor works</a></div></footer>
+</article>
+
+<article id="machine" class="ch" hidden>
+<header><p class="n">Chapter 6 of 12</p><h1>How a processor works</h1>
+<nav class="secs scroll" aria-label="Sections"><a href="#machine-1">The parts</a><a href="#machine-2">The state of a computation</a><a href="#machine-3">Kinds of instructions</a><a href="#machine-4">Fast processors cheat</a><a href="#machine-5">Problems</a><a href="#machine-6">Quiz</a></nav></header>
+<blockquote>
+<p>A processor does one thing for ever: fetch an instruction, execute it, go on to the next one. An operating system is the art of making this look like many programs at the same time.</p>
+</blockquote>
+<h2 id="machine-1">The parts</h2>
+<section class="box def"><h3>Definition 6.1</h3><p>The <strong>program counter</strong> (PC) contains the address of the next instruction. <strong>Registers</strong> are a few very fast storage places inside of the processor. The <strong>arithmetic unit</strong> (ALU) computes. The <strong>stack pointer</strong> (SP) contains the address of the top of the stack. The <strong>status register</strong> contains flags such as &quot;the last result was zero&quot;, and the mode of the processor.</p>
+</section><section class="box alg"><h3>Algorithm 6.2 <span>The instruction cycle</span></h3><p>Repeat for ever:<br>
+(1) <strong>Fetch</strong> the instruction at the address in PC and increase PC.<br>
+(2) <strong>Decode</strong> it: which operation, which operands?<br>
+(3) <strong>Execute</strong> it: compute, read or write memory, or change PC (a jump).<br>
+(4) If an <strong>interrupt</strong> is waiting, save PC and jump to the kernel (<a href="#devices">chapter 8</a>).</p>
+</section><p>Step (4) is the entry of the operating system. Without it a program with an endless loop could never be stopped.</p>
+<figure class="w" data-w="cpu"><figcaption><h3>A processor with eight instructions</h3><p>Choose a program or write your own. Step through it and watch registers, flags and memory.</p>
+</figcaption></figure><h2 id="machine-2">The state of a computation</h2>
+<p>What do you have to save in order to stop a program and continue it later, so that it does not notice? Its memory stays where it is. So it is enough to save the <strong>registers</strong>, including PC, SP and the flags.</p>
+<section class="box prop"><h3>Proposition 6.3</h3><p>If all registers and the memory of a program have the same contents as before, the program continues exactly as if nothing had happened.</p>
+</section><details class="proof"><summary>Proof</summary><p>The next step of the processor depends only on PC, the registers and the contents of the memory. By induction on the number of steps the whole continuation is the same.</p>
+<p class="qed" aria-label="End of proof">∎</p></details><p>This is why a <strong>context switch</strong> is possible: save the registers of one process, load those of another one.</p>
+<h2 id="machine-3">Kinds of instructions</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Example (x86-64)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>move</td>
+<td><code>mov rax, [rbx]</code></td>
+<td>load <span class="m">8</span> bytes from the address in <code>rbx</code></td>
+</tr>
+<tr>
+<td>arithmetic</td>
+<td><code>add rax, 5</code></td>
+<td><span class="nw"><span class="m">rax\leftarrow rax+5</span>,</span> sets the flags</td>
+</tr>
+<tr>
+<td>compare</td>
+<td><code>cmp rax, rbx</code></td>
+<td>computes the difference, sets only the flags</td>
+</tr>
+<tr>
+<td>jump</td>
+<td><code>jle label</code></td>
+<td>changes PC if the flags say &quot;less or equal&quot;</td>
+</tr>
+<tr>
+<td>stack</td>
+<td><code>push rax</code></td>
+<td><span class="nw"><span class="m">SP\leftarrow SP-8</span>,</span> store <code>rax</code> there</td>
+</tr>
+<tr>
+<td>call</td>
+<td><code>call f</code></td>
+<td>push the return address, jump to <code>f</code></td>
+</tr>
+<tr>
+<td>system call</td>
+<td><code>syscall</code></td>
+<td>enter the kernel</td>
+</tr>
+<tr>
+<td>privileged</td>
+<td><code>hlt</code>, <code>mov cr3, rax</code></td>
+<td>allowed only in kernel mode</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row is the basis of protection. If a normal program could execute these instructions, there would be no security.</p>
+<h2 id="machine-4">Fast processors cheat</h2>
+<p>A modern processor works on many instructions at the same time (<strong>pipelining</strong>), executes them in a different order when they do not depend on each other, and guesses the outcome of jumps. A single program on a single core does not notice any of this. Several cores that share memory do: this is the reason for the chapter on atomic operations in the course.</p>
+<section class="box ex"><h3>Example 6.4 <span>Cycles per instruction</span></h3><p>A processor with <span class="m">3</span> GHz executes a program with <span class="m">6\cdot10^9</span> instructions and needs <span class="m">1.5</span> cycles per instruction on average. Time: <span class="m">6\cdot10^9\cdot1.5/(3\cdot10^9)=3</span> s. If one percent of the instructions had to wait <span class="m">300</span> cycles for the memory, there would be <span class="m">3</span> more cycles per instruction, and the time would be <span class="m">9</span> s.</p>
+</section><h2 id="machine-5">Problems</h2>
+<div class="prob"><h3>Problem 6.1</h3><p>Which registers have to be saved when a function is called, and which when a process is interrupted? Why is there a difference?</p>
+<details><summary>Show solution</summary><p>A function call is expected by the compiler. By convention some registers may be destroyed by the called function, and the caller saves them only if it still needs them. An interrupt can come between any two instructions. The program is not prepared, so all registers must be saved.</p>
+</details></div><div class="prob"><h3>Problem 6.2</h3><p>Write a program for the machine in the figure that adds the numbers in the memory cells <span class="m">10</span> and <span class="m">11</span> and stores the result in cell <span class="nw"><span class="m">12</span>.</span></p>
+<details><summary>Show solution</summary><p><code>LOAD 10</code>, <code>ADD 11</code>, <code>STORE 12</code>, <code>HALT</code>.</p>
+</details></div><div class="prob"><h3>Problem 6.3</h3><p>Why does the processor increase PC already in step (1) and not at the end?</p>
+<details><summary>Show solution</summary><p>A jump in step (3) can then simply overwrite PC. And a <code>call</code> finds the right return address already in PC.</p>
+</details></div><h2 id="machine-6">Quiz</h2>
+<div class="quiz" data-q="machine-1"><h3>Question 1</h3><p>What does a conditional jump do if the condition is not satisfied?</p>
+<ul><li><button data-ok="0">it waits until the condition is satisfied</button><p class="fb" hidden>The processor never waits in this way. A program would have to jump back and test again.</p></li><li><button data-ok="1">nothing, the next instruction follows</button><p class="fb" hidden>Correct. PC has already been increased.</p></li><li><button data-ok="0">it causes an interrupt</button><p class="fb" hidden>A jump that is not taken is completely normal.</p></li></ul></div><div class="quiz" data-q="machine-2"><h3>Question 2</h3><p>A program is interrupted and continued later. What must have been saved?</p>
+<ul><li><button data-ok="0">only the program counter and the flags</button><p class="fb" hidden>The other registers also contain intermediate results.</p></li><li><button data-ok="0">all the memory of the program</button><p class="fb" hidden>It can stay where it is, if nobody else writes there.</p></li><li><button data-ok="1">all registers, including program counter and flags</button><p class="fb" hidden>Correct. The next steps depend on nothing else but the memory.</p></li></ul></div><div class="quiz" data-q="machine-3"><h3>Question 3</h3><p>Why are some instructions privileged?</p>
+<ul><li><button data-ok="1">because with them a program could take over the machine</button><p class="fb" hidden>Correct. For example it could switch off interrupts or change the page tables.</p></li><li><button data-ok="0">because they are too slow for normal programs</button><p class="fb" hidden>Speed is not the reason.</p></li><li><button data-ok="0">because they work only once after switching on</button><p class="fb" hidden>They are executed all the time, by the kernel.</p></li></ul></div>
+<footer><button class="done" data-c="machine">Mark chapter as understood</button><div><a href="#structs">Previous: The data structures of a kernel</a><a class="nx" href="#memory">Next: Caches and locality</a></div></footer>
+</article>
+
+<article id="memory" class="ch" hidden>
+<header><p class="n">Chapter 7 of 12</p><h1>Caches and locality</h1>
+<nav class="secs scroll" aria-label="Sections"><a href="#memory-1">The hierarchy</a><a href="#memory-2">Average access time</a><a href="#memory-3">Why it works: locality</a><a href="#memory-4">What to replace, when to write</a><a href="#memory-5">Problems</a><a href="#memory-6">Quiz</a></nav></header>
+<blockquote>
+<p>Memory is either fast or large, never both. A small fast memory in front of a large slow one gives almost the best of both, because programs are predictable.</p>
+</blockquote>
+<h2 id="memory-1">The hierarchy</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Size</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>registers</td>
+<td><span class="m">1</span> KB</td>
+<td><span class="m">0.3</span> ns</td>
+</tr>
+<tr>
+<td>L1 cache</td>
+<td><span class="m">32</span> to <span class="m">64</span> KB per core</td>
+<td><span class="m">1</span> ns</td>
+</tr>
+<tr>
+<td>L2 cache</td>
+<td><span class="m">1</span> to <span class="m">2</span> MB per core</td>
+<td><span class="m">4</span> ns</td>
+</tr>
+<tr>
+<td>L3 cache</td>
+<td>tens of MB, shared</td>
+<td><span class="m">15</span> to <span class="m">40</span> ns</td>
+</tr>
+<tr>
+<td>main memory</td>
+<td>GBs</td>
+<td><span class="m">100</span> ns</td>
+</tr>
+<tr>
+<td>SSD</td>
+<td>TBs</td>
+<td><span class="m">50</span> to <span class="m">100</span> µs</td>
+</tr>
+<tr>
+<td>rotating disk</td>
+<td>TBs</td>
+<td><span class="m">5</span> to <span class="m">10</span> ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each level is a <strong>cache</strong> for the one below: it keeps copies of the data that were used last. The hardware manages the first levels. Between main memory and disk the operating system does it, and this is called virtual memory and page cache.</p>
+<h2 id="memory-2">Average access time</h2>
+<section class="box def"><h3>Definition 7.1 <span>Hit and miss</span></h3><p>A <strong>hit</strong> is an access that finds the data in the cache. The <strong>hit rate</strong> <span class="m">h</span> is the share of hits. If the data are not there, it is a <strong>miss</strong>.</p>
+</section><section class="box prop"><h3>Proposition 7.2 <span>Effective access time</span></h3><p>Let <span class="m">t_c</span> be the time of the cache and <span class="m">t_m</span> the additional time of a miss. Then the average time is <span class="nw"><span class="m">t=t_c+(1-h)\,t_m</span>.</span></p>
+</section><details class="proof"><summary>Proof</summary><p>Every access costs <span class="m">t_c</span> for looking into the cache. A share <span class="m">1-h</span> of them costs <span class="m">t_m</span> in addition. Weighted average: <span class="nw"><span class="m">h\,t_c+(1-h)(t_c+t_m)</span>.</span></p>
+<p class="qed" aria-label="End of proof">∎</p></details><section class="box ex"><h3>Example 7.3</h3><p><span class="m">t_c=1</span> ns, <span class="m">t_m=100</span> ns. With <span class="nw"><span class="m">h=0.99</span>:</span> <span class="m">t=2</span> ns. With <span class="nw"><span class="m">h=0.95</span>:</span> <span class="m">t=6</span> ns. Four percent fewer hits make the program three times slower. So one should always look at the <strong>miss</strong> rate.</p>
+</section><h2 id="memory-3">Why it works: locality</h2>
+<section class="box def"><h3>Definition 7.4 <span>Locality</span></h3><p><strong>Temporal locality</strong>: what was used just now will probably be used again soon. <strong>Spatial locality</strong>: after an address its neighbours will probably be used.</p>
+</section><p>Loops repeat instructions, and arrays are read in order. To profit from spatial locality, caches do not load single bytes but <strong>cache lines</strong> of <span class="m">64</span> bytes. In the same way an operating system does not load single bytes from the disk but pages of <span class="m">4096</span> bytes.</p>
+<figure class="w" data-w="cache"><figcaption><h3>The same sum in two orders</h3><p>A matrix is stored row by row. Go through it by rows or by columns and count the misses of a small cache.</p>
+</figcaption></figure><div class="code"><button class="copy">Copy</button><pre><code>/* a is a 4096 x 4096 array of int */
+for (int i = 0; i &lt; N; i++) for (int j = 0; j &lt; N; j++) s += a[i][j];   /* 14 ms  */
+for (int j = 0; j &lt; N; j++) for (int i = 0; i &lt; N; i++) s += a[i][j];   /* 140 ms */</code></pre></div>
+<p>The times are measurements on one machine. The result is the same, the number of additions is the same, and one loop is ten times slower.</p>
+<h2 id="memory-4">What to replace, when to write</h2>
+<p>If the cache is full, a new line has to replace an old one. A good rule is <strong>LRU</strong>: replace the line that has not been used for the longest time. The same question for pages in memory is a whole chapter of the course.</p>
+<p>When the processor writes, there are two strategies. <strong>Write-through</strong>: write to the cache and to the memory at once. <strong>Write-back</strong>: write only to the cache, mark the line as <strong>dirty</strong>, and write it to memory when it is replaced. Write-back is faster, but for a while the memory contains old data. For disks this becomes dangerous: if the power fails, the changes are lost.</p>
+<h2 id="memory-5">Problems</h2>
+<div class="prob"><h3>Problem 7.1</h3><p>L1: <span class="m">1</span> ns, hit rate <span class="nw"><span class="m">95\%</span>.</span> L2: <span class="m">5</span> ns more, hits <span class="m">80\%</span> of the remaining accesses. Memory: <span class="m">100</span> ns more. Find the average time.</p>
+<details><summary>Show solution</summary><p><span class="m">1+0.05\cdot(5+0.2\cdot100)=1+0.05\cdot25=2.25</span> ns.</p>
+</details></div><div class="prob"><h3>Problem 7.2</h3><p>An array of <span class="m">1</span> million <code>int</code> is read from beginning to end. How many cache misses are there at least, with lines of <span class="m">64</span> bytes? And if only every <span class="m">16</span>th element is read?</p>
+<details><summary>Show solution</summary><p><span class="m">16</span> numbers per line: <span class="m">62\,500</span> misses in both cases. Reading only one sixteenth of the numbers saves almost nothing.</p>
+</details></div><div class="prob"><h3>Problem 7.3</h3><p>A linked list and an array contain the same million numbers. Why is walking through the list usually much slower, although both are <span class="nw"><span class="m">O(n)</span>?</span></p>
+<details><summary>Show solution</summary><p>The nodes of the list are scattered in memory. Almost every step is a cache miss of <span class="m">100</span> ns, and the processor cannot load the next node in advance, because it does not know its address before the current one has arrived.</p>
+</details></div><h2 id="memory-6">Quiz</h2>
+<div class="quiz" data-q="memory-1"><h3>Question 1</h3><p>The hit rate rises from <span class="m">98\%</span> to <span class="nw"><span class="m">99\%</span>.</span> The misses cost <span class="m">100</span> ns, the cache <span class="m">1</span> ns. The average access time</p>
+<ul><li><button data-ok="0">falls by about <span class="m">1\%</span></button><p class="fb" hidden>Look at the miss rate: it is halved.</p></li><li><button data-ok="1">falls from <span class="m">3</span> ns to <span class="m">2</span> ns</button><p class="fb" hidden>Correct. <span class="m">1+0.02\cdot100</span> and <span class="nw"><span class="m">1+0.01\cdot100</span>.</span></p></li><li><button data-ok="0">falls from <span class="m">100</span> ns to <span class="m">1</span> ns</button><p class="fb" hidden>Only a perfect hit rate would give <span class="m">1</span> ns.</p></li></ul></div><div class="quiz" data-q="memory-2"><h3>Question 2</h3><p>Which program has good spatial, but poor temporal locality?</p>
+<ul><li><button data-ok="0">a search in a large hash table</button><p class="fb" hidden>Its accesses jump around, so neither is good.</p></li><li><button data-ok="0">a loop that adds to the same counter a million times</button><p class="fb" hidden>The counter has perfect temporal locality.</p></li><li><button data-ok="1">copying a large file once from beginning to end</button><p class="fb" hidden>Correct. Neighbours follow each other, but nothing is used twice.</p></li></ul></div><div class="quiz" data-q="memory-3"><h3>Question 3</h3><p>What is a dirty cache line?</p>
+<ul><li><button data-ok="0">one that has a hardware error</button><p class="fb" hidden>This has nothing to do with it.</p></li><li><button data-ok="0">one that has not been used for a long time</button><p class="fb" hidden>This would be the victim of LRU.</p></li><li><button data-ok="1">one that has been changed but not yet written back</button><p class="fb" hidden>Correct. It must be written before it is replaced.</p></li></ul></div>
+<footer><button class="done" data-c="memory">Mark chapter as understood</button><div><a href="#machine">Previous: How a processor works</a><a class="nx" href="#devices">Next: Devices, interrupts and two modes</a></div></footer>
+</article>
+
+<article id="devices" class="ch" hidden>
+<header><p class="n">Chapter 8 of 12</p><h1>Devices, interrupts and two modes</h1>
+<nav class="secs scroll" aria-label="Sections"><a href="#devices-1">Talking to a device</a><a href="#devices-2">Interrupts</a><a href="#devices-3">Direct memory access</a><a href="#devices-4">The timer</a><a href="#devices-5">User mode and kernel mode</a><a href="#devices-6">Problems</a><a href="#devices-7">Quiz</a></nav></header>
+<blockquote>
+<p>The disk is slow, the keyboard is slower, and the processor must not wait for either of them. The solution, the interrupt, is also what gives the operating system its power.</p>
+</blockquote>
+<h2 id="devices-1">Talking to a device</h2>
+<p>A device has a <strong>controller</strong> with a few registers: a <strong>status</strong> register (busy? error?), a <strong>command</strong> register and a <strong>data</strong> register. The processor reads and writes them like memory (<strong>memory-mapped I/O</strong>) or with special instructions.</p>
+<section class="box alg"><h3>Algorithm 8.1 <span>Polling</span></h3><p>Write the command. Then read the status register again and again until the device is ready. Then fetch the data.</p>
+</section><p>This is simple, and for very fast devices it is the best method. But a disk needs <span class="m">5</span> ms. In this time the processor could have executed fifteen million instructions, and it spends them on asking &quot;ready?&quot;.</p>
+<h2 id="devices-2">Interrupts</h2>
+<section class="box def"><h3>Definition 8.2 <span>Interrupt</span></h3><p>An <strong>interrupt</strong> is a signal of a device to the processor. After the current instruction the processor saves PC and the flags, switches to kernel mode, and jumps to an address that it finds in the <strong>interrupt vector table</strong>. The function there, the <strong>interrupt handler</strong>, serves the device. Then the interrupted program continues.</p>
+</section><figure class="w" data-w="irq"><figcaption><h3>Waiting or working</h3><p>Compare polling with interrupts. Change the time that the device needs and the cost of an interrupt.</p>
+</figcaption></figure><section class="box ex"><h3>Example 8.3 <span>When does polling win?</span></h3><p>An interrupt costs about <span class="m">2</span> µs for saving, switching and the disturbed cache. A network card with ten million packets per second would need <span class="m">20</span> seconds of interrupt handling per second. So fast network drivers switch interrupts off under high load and poll.</p>
+</section><h2 id="devices-3">Direct memory access</h2>
+<p>If the processor had to copy every word from the controller to memory, a block of <span class="m">4</span> KiB would cost hundreds of instructions. With <strong>DMA</strong> the processor only tells the controller the memory address and the length. The device writes directly to memory and sends one interrupt when everything is done.</p>
+<h2 id="devices-4">The timer</h2>
+<p>One device is special: the <strong>timer</strong> sends an interrupt at regular intervals or at a given time. So the kernel gets control even if a program is in an endless loop. <strong>Without a timer interrupt there is no preemptive multitasking.</strong></p>
+<h2 id="devices-5">User mode and kernel mode</h2>
+<section class="box def"><h3>Definition 8.4 <span>Mode bit</span></h3><p>The processor has at least two modes. In <strong>user mode</strong> privileged instructions and accesses to foreign memory are forbidden. In <strong>kernel mode</strong> everything is allowed.</p>
+</section><p>There are exactly three ways from user mode to kernel mode:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Cause</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>interrupt</td>
+<td>a device, independent of the program</td>
+<td>key pressed, timer</td>
+</tr>
+<tr>
+<td>exception (fault)</td>
+<td>the program did something special or forbidden</td>
+<td>division by zero, page fault</td>
+</tr>
+<tr>
+<td>system call (trap)</td>
+<td>the program asks for a service</td>
+<td><code>read</code>, <code>fork</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>In each case the processor itself decides where the kernel is entered. The program cannot jump to a kernel address of its choice. This is the heart of protection.</p>
+<section class="box ex"><h3>Example 8.5 <span>Reading a key</span></h3><p>A program calls <code>read</code>. The trap leads into the kernel. No key has been pressed, so the kernel marks the process as waiting and starts another one. Seconds later the keyboard sends an interrupt. The handler puts the character into a buffer and marks the first process as ready. Soon it is chosen again, and <code>read</code> returns.</p>
+</section><h2 id="devices-6">Problems</h2>
+<div class="prob"><h3>Problem 8.1</h3><p>A disk delivers a block of <span class="m">4</span> KiB in <span class="m">8</span> ms. Starting the operation costs <span class="m">5</span> µs, the interrupt <span class="m">5</span> µs. What share of the processor time is lost with polling and with interrupts, if blocks are read all the time?</p>
+<details><summary>Show solution</summary><p>Polling: <span class="nw"><span class="m">100\%</span>.</span> Interrupts: <span class="m">10</span> µs of <span class="m">8000</span> µs, <span class="nw"><span class="m">0.125\%</span>.</span></p>
+</details></div><div class="prob"><h3>Problem 8.2</h3><p>The timer interrupts <span class="m">1000</span> times per second, and each interrupt costs <span class="m">2</span> µs. What share of the time is this? What are the advantages and disadvantages of a higher frequency?</p>
+<details><summary>Show solution</summary><p><span class="nw"><span class="m">0.2\%</span>.</span> Higher: faster reaction and finer time slices, but more overhead and more disturbed caches.</p>
+</details></div><div class="prob"><h3>Problem 8.3</h3><p>Why must a user program not be allowed to change the interrupt vector table?</p>
+<details><summary>Show solution</summary><p>It could enter the address of its own code. The next interrupt would execute this code in kernel mode. The table lies in memory that is accessible only in kernel mode.</p>
+</details></div><h2 id="devices-7">Quiz</h2>
+<div class="quiz" data-q="devices-1"><h3>Question 1</h3><p>A program divides by zero. What happens?</p>
+<ul><li><button data-ok="1">the processor raises an exception and enters the kernel</button><p class="fb" hidden>Correct. The kernel usually ends the program with a signal.</p></li><li><button data-ok="0">the program jumps to the kernel by itself</button><p class="fb" hidden>The processor does it. The program has no choice.</p></li><li><button data-ok="0">a device sends an interrupt</button><p class="fb" hidden>No device is involved.</p></li></ul></div><div class="quiz" data-q="devices-2"><h3>Question 2</h3><p>What does DMA save?</p>
+<ul><li><button data-ok="0">the interrupt at the end</button><p class="fb" hidden>The processor still has to learn that the data have arrived.</p></li><li><button data-ok="1">copying the data by the processor</button><p class="fb" hidden>Correct. The controller writes directly to memory.</p></li><li><button data-ok="0">the waiting time of the disk</button><p class="fb" hidden>The mechanics do not become faster.</p></li></ul></div><div class="quiz" data-q="devices-3"><h3>Question 3</h3><p>Which event does <strong>not</strong> lead from user mode to kernel mode?</p>
+<ul><li><button data-ok="0">access to a page that is not in memory</button><p class="fb" hidden>This is a page fault, an exception.</p></li><li><button data-ok="1">calling the library function <code>strlen</code></button><p class="fb" hidden>Correct. This is an ordinary function call within the program.</p></li><li><button data-ok="0">a timer interrupt</button><p class="fb" hidden>Every interrupt enters the kernel.</p></li></ul></div>
+<footer><button class="done" data-c="devices">Mark chapter as understood</button><div><a href="#memory">Previous: Caches and locality</a><a class="nx" href="#asm">Next: From C to machine code</a></div></footer>
+</article>
+
+<article id="asm" class="ch" hidden>
+<header><p class="n">Chapter 9 of 12</p><h1>From C to machine code</h1>
+<nav class="secs scroll" aria-label="Sections"><a href="#asm-1">The registers of x86-64</a><a href="#asm-2">A function, translated</a><a href="#asm-3">A system call</a><a href="#asm-4">Linking and loading</a><a href="#asm-5">Problems</a><a href="#asm-6">Quiz</a></nav></header>
+<blockquote>
+<p>You will rarely write assembly. But context switches, system calls and stack overflows can only be understood if you can read a few lines of it.</p>
+</blockquote>
+<h2 id="asm-1">The registers of x86-64</h2>
+<p>There are <span class="m">16</span> general registers of <span class="m">64</span> bits: <code>rax, rbx, rcx, rdx, rsi, rdi, rbp, rsp, r8</code> to <code>r15</code>. <code>rsp</code> is the stack pointer, <code>rip</code> the program counter. <code>eax</code> is the lower half of <code>rax</code>.</p>
+<section class="box def"><h3>Definition 9.1 <span>Calling convention (Linux, x86-64)</span></h3><p>The first six arguments are passed in <code>rdi, rsi, rdx, rcx, r8, r9</code>, further ones on the stack. The result is returned in <code>rax</code>. A function must leave <code>rbx, rbp, r12</code> to <code>r15</code> and <code>rsp</code> as it found them (<strong>callee-saved</strong>). All others it may destroy (<strong>caller-saved</strong>).</p>
+</section><h2 id="asm-2">A function, translated</h2>
+<div class="code"><button class="copy">Copy</button><pre><code>long fact(long n) {
+    if (n &lt;= 1) return 1;
+    return n * fact(n - 1);
+}</code></pre></div>
+<p><code>gcc -O1 -S -masm=intel</code> produces (without the directives):</p>
+<div class="code"><button class="copy">Copy</button><pre><code>fact:
+	mov	eax, 1          ; result 1
+	cmp	rdi, 1          ; compare n with 1
+	jle	.L5             ; n &lt;= 1: done
+	push	rbx             ; save rbx, it belongs to the caller
+	mov	rbx, rdi        ; keep n in rbx
+	lea	rdi, -1[rdi]    ; argument n - 1
+	call	fact
+	imul	rax, rbx        ; result * n
+	pop	rbx             ; restore rbx
+	ret
+.L5:
+	ret</code></pre></div>
+<p><code>call</code> pushes the address of the next instruction and jumps. <code>ret</code> pops this address and jumps to it. So the way back is stored on the stack.</p>
+<figure class="w" data-w="callstack"><figcaption><h3>Follow the stack pointer</h3><p>Step through <code>fact(3)</code>. The stack grows downwards. Each call stores a return address and the saved <code>rbx</code>.</p>
+</figcaption></figure><aside class="trap"><h3>Return addresses are data</h3><p>They lie next to local arrays. If a program writes beyond the end of an array on the stack, it can overwrite a return address, and <code>ret</code> jumps to a wrong place. Operating systems and compilers defend themselves with stack canaries, stacks that are not executable, and random addresses.</p>
+</aside><h2 id="asm-3">A system call</h2>
+<p>A system call looks similar to a function call, but uses the instruction <code>syscall</code>. On Linux the number of the call is in <code>rax</code>, the arguments in <code>rdi, rsi, rdx, r10, r8, r9</code>. For example <code>write(1, msg, 6)</code>:</p>
+<div class="code"><button class="copy">Copy</button><pre><code>	mov	eax, 1          ; number of write
+	mov	edi, 1          ; file descriptor 1: standard output
+	lea	rsi, msg[rip]   ; address of the text
+	mov	edx, 6          ; number of bytes
+	syscall                 ; enter the kernel; result in rax</code></pre></div>
+<p><code>syscall</code> saves <code>rip</code> in <code>rcx</code>, switches to kernel mode and jumps to a fixed address that the kernel has set at boot time. The functions <code>read</code>, <code>write</code> and <code>fork</code> in the C library are thin wrappers around this instruction.</p>
+<h2 id="asm-4">Linking and loading</h2>
+<p>An object file contains machine code in which the addresses of foreign functions are still missing. The <strong>linker</strong> collects all object files, decides where everything goes, and fills in the addresses. With <strong>dynamic linking</strong> the C library is joined only when the program starts, so that all programs share one copy of its code in memory.</p>
+<p>An executable in the ELF format has a header that says which part of the file belongs to which virtual address, with which permissions. The <strong>loader</strong> of the kernel reads it when <code>exec</code> is called, creates the memory regions, and starts at the entry point.</p>
+<div class="code"><button class="copy">Copy</button><pre><code>$ size /bin/ls          # sizes of text, data and bss
+$ readelf -l prog       # segments with their permissions
+$ objdump -d prog       # machine code as assembly
+$ strace ./prog         # all system calls of a program</code></pre></div>
+<h2 id="asm-5">Problems</h2>
+<div class="prob"><h3>Problem 9.1</h3><p>How many bytes of stack does <code>fact(10)</code> use with the code above?</p>
+<details><summary>Show solution</summary><p>The calls with <span class="m">n=10,\dots,2</span> each push <code>rbx</code> and, by <code>call</code>, a return address: <span class="m">9\cdot16=144</span> bytes. With the return address of the first call, <span class="m">152</span> bytes.</p>
+</details></div><div class="prob"><h3>Problem 9.2</h3><p>Translate back to C:</p>
+<div class="code"><button class="copy">Copy</button><pre><code>f:	mov	eax, 0
+.L2:	cmp	rdi, 0
+	je	.L3
+	add	rax, rdi
+	sub	rdi, 1
+	jmp	.L2
+.L3:	ret</code></pre></div>
+<details><summary>Show solution</summary><p><code>long f(long n) { long s = 0; while (n != 0) { s += n; n--; } return s; }</code></p>
+</details></div><div class="prob"><h3>Problem 9.3</h3><p>A context switch between two threads in the kernel is itself a function call <code>switch_to(old, new)</code>. Which registers does it have to save, and where is the PC of the old thread?</p>
+<details><summary>Show solution</summary><p>Only the callee-saved registers and <code>rsp</code>, because the compiler has already saved the others if they are needed. The PC is the return address that <code>call</code> has pushed on the kernel stack of the old thread. After <code>rsp</code> has been exchanged, <code>ret</code> returns into the <strong>new</strong> thread.</p>
+</details></div><h2 id="asm-6">Quiz</h2>
+<div class="quiz" data-q="asm-1"><h3>Question 1</h3><p>Where does a function find the address to which it has to return?</p>
+<ul><li><button data-ok="1">on the stack, where <code>call</code> has put it</button><p class="fb" hidden>Correct. <code>ret</code> takes it from there.</p></li><li><button data-ok="0">in the register <code>rax</code></button><p class="fb" hidden>This holds the result.</p></li><li><button data-ok="0">in the header of the executable</button><p class="fb" hidden>It depends on the caller, so it cannot be fixed in the file.</p></li></ul></div><div class="quiz" data-q="asm-2"><h3>Question 2</h3><p>Why does <code>fact</code> save <code>rbx</code> on the stack?</p>
+<ul><li><button data-ok="0">because <code>rbx</code> is slower than the stack</button><p class="fb" hidden>Registers are much faster.</p></li><li><button data-ok="0">because every function must save all registers</button><p class="fb" hidden>The convention divides the registers into two groups.</p></li><li><button data-ok="1">because it uses <code>rbx</code>, and the caller expects it unchanged</button><p class="fb" hidden>Correct. <code>rbx</code> is callee-saved.</p></li></ul></div><div class="quiz" data-q="asm-3"><h3>Question 3</h3><p>What does the kernel use from an executable file when a program starts?</p>
+<ul><li><button data-ok="0">the source code, which it translates while loading</button><p class="fb" hidden>It is usually not contained in the file.</p></li><li><button data-ok="0">the names and types of all variables of the program</button><p class="fb" hidden>They are only in the debug information and are not needed.</p></li><li><button data-ok="1">the list of segments with their addresses and permissions</button><p class="fb" hidden>Correct. This is what the ELF header describes, together with the entry point.</p></li></ul></div>
+<footer><button class="done" data-c="asm">Mark chapter as understood</button><div><a href="#devices">Previous: Devices, interrupts and two modes</a><a class="nx" href="#shell">Next: Working on the command line</a></div></footer>
+</article>
+
+<article id="shell" class="ch" hidden>
+<header><p class="n">Chapter 10 of 12</p><h1>Working on the command line</h1>
+<nav class="secs scroll" aria-label="Sections"><a href="#shell-1">Files</a><a href="#shell-2">Permissions</a><a href="#shell-3">Processes</a><a href="#shell-4">Redirection and pipes</a><a href="#shell-5">Debugging</a><a href="#shell-6">Problems</a><a href="#shell-7">Quiz</a></nav></header>
+<blockquote>
+<p>The labs of the course take place in a terminal. Half an hour of practice here saves many hours later.</p>
+</blockquote>
+<h2 id="shell-1">Files</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code>, <code>cd dir</code>, <code>ls -l</code></td>
+<td>where am I, go there, list with details</td>
+</tr>
+<tr>
+<td><code>cat f</code>, <code>less f</code>, <code>head -n 5 f</code>, <code>tail -f log</code></td>
+<td>show files</td>
+</tr>
+<tr>
+<td><code>cp a b</code>, <code>mv a b</code>, <code>rm f</code>, <code>mkdir d</code></td>
+<td>copy, move or rename, delete, new directory</td>
+</tr>
+<tr>
+<td><code>grep -rn word dir</code></td>
+<td>search for a word in all files</td>
+</tr>
+<tr>
+<td><code>find . -name '*.c'</code></td>
+<td>search for files by name</td>
+</tr>
+<tr>
+<td><code>man 2 read</code></td>
+<td>manual page. Section <span class="nw"><span class="m">2</span>:</span> system calls, <span class="nw"><span class="m">3</span>:</span> C library</td>
+</tr>
+<tr>
+<td><code>du -sh d</code>, <code>df -h</code></td>
+<td>size of a directory, free space</td>
+</tr>
+</tbody>
+</table></div>
+<p>A path is <strong>absolute</strong> if it starts with <code>/</code>, otherwise it is relative to the current directory. <code>.</code> is the current directory, <code>..</code> the one above, <code>~</code> your home directory.</p>
+<h2 id="shell-2">Permissions</h2>
+<p><code>ls -l</code> shows something like <code>-rwxr-x---  1 asha staff 8120 prog</code>. After the type of the file there are three groups of <code>rwx</code>: for the <strong>owner</strong>, for the <strong>group</strong>, and for all <strong>others</strong>.</p>
+<section class="box ex"><h3>Example 10.1 <span>Octal numbers</span></h3><p>Each group is a number of three bits: <span class="nw"><span class="m">r=4</span>,</span> <span class="nw"><span class="m">w=2</span>,</span> <span class="nw"><span class="m">x=1</span>.</span> <code>rwxr-x---</code> is <span class="nw"><span class="m">7,5,0</span>.</span> So <code>chmod 750 prog</code> sets exactly this. For a directory, <code>x</code> means permission to go through it.</p>
+</section><h2 id="shell-3">Processes</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prog &amp;</code></td>
+<td>start in the background</td>
+</tr>
+<tr>
+<td><code>jobs</code>, <code>fg</code>, <code>bg</code></td>
+<td>list background jobs, bring to the front, continue in the background</td>
+</tr>
+<tr>
+<td>Ctrl-C, Ctrl-Z</td>
+<td>end the program in front, stop it for a while</td>
+</tr>
+<tr>
+<td><code>ps aux</code>, <code>top</code></td>
+<td>list processes, watch them</td>
+</tr>
+<tr>
+<td><code>kill 1234</code>, <code>kill -9 1234</code></td>
+<td>ask process <span class="m">1234</span> to end, end it by force</td>
+</tr>
+<tr>
+<td><code>time prog</code></td>
+<td>real time, processor time in user mode, processor time in the kernel</td>
+</tr>
+<tr>
+<td><code>echo $?</code></td>
+<td>return value of the last command</td>
+</tr>
+</tbody>
+</table></div>
+<section class="box ex"><h3>Example 10.2 <span>Reading the output of <code>time</code></span></h3><p><code>real 2.0s, user 0.3s, sys 0.1s</code>: the program took two seconds, but the processor worked for it only <span class="m">0.4</span> s. The rest of the time it waited, for the disk, the network or a person. If <code>user</code> is larger than <code>real</code>, several cores were working.</p>
+</section><h2 id="shell-4">Redirection and pipes</h2>
+<p>Every process starts with three open files: standard input (<span class="nw"><span class="m">0</span>),</span> standard output (<span class="nw"><span class="m">1</span>)</span> and standard error (<span class="nw"><span class="m">2</span>).</span></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmd &gt; f</code>, <code>cmd &gt;&gt; f</code></td>
+<td>write the output to <code>f</code>, append it to <code>f</code></td>
+</tr>
+<tr>
+<td><code>cmd &lt; f</code></td>
+<td>take the input from <code>f</code></td>
+</tr>
+<tr>
+<td><code>cmd 2&gt; err</code></td>
+<td>write the error messages to <code>err</code></td>
+</tr>
+<tr>
+<td><code>a | b</code></td>
+<td>the output of <code>a</code> is the input of <code>b</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="w" data-w="pipe"><figcaption><h3>Build a pipeline</h3><p>Put small programs together and see what flows through each pipe.</p>
+</figcaption></figure><p>This is the Unix philosophy: small programs that do one thing, joined by pipes. How a shell does this with <code>fork</code>, <code>dup2</code> and <code>exec</code> is one of the labs of the course.</p>
+<h2 id="shell-5">Debugging</h2>
+<div class="code"><button class="copy">Copy</button><pre><code>$ gcc -g -O0 -o prog prog.c
+$ gdb ./prog
+(gdb) break main          stop at the beginning of main
+(gdb) run arg1            start
+(gdb) next                next line, step over function calls
+(gdb) step                next line, go into functions
+(gdb) print x             show a variable
+(gdb) x/8xb &amp;x            show 8 bytes in memory
+(gdb) backtrace           which functions have been called?
+(gdb) continue            go on
+(gdb) quit</code></pre></div>
+<p>After a crash with &quot;segmentation fault&quot; <code>backtrace</code> is the first thing to do. <code>strace -f ./prog</code> shows every system call with its arguments and results, also of child processes.</p>
+<h2 id="shell-6">Problems</h2>
+<div class="prob"><h3>Problem 10.1</h3><p>Which command counts how many lines with the word <code>error</code> are in all <code>.log</code> files of the current directory?</p>
+<details><summary>Show solution</summary><p><code>cat *.log | grep -c error</code>, or <code>grep -h error *.log | wc -l</code>.</p>
+</details></div><div class="prob"><h3>Problem 10.2</h3><p>A file has the permissions <code>640</code>. Who may read it, who may write it? How do you allow everybody to read it?</p>
+<details><summary>Show solution</summary><p>The owner may read and write, the group may read, others nothing. <code>chmod 644 f</code> or <code>chmod o+r f</code>.</p>
+</details></div><div class="prob"><h3>Problem 10.3</h3><p>What is the difference between <code>prog &gt; out 2&gt;&amp;1</code> and <code>prog 2&gt;&amp;1 &gt; out</code>?</p>
+<details><summary>Show solution</summary><p>Redirections are done from left to right. In the first command standard output goes to the file, then standard error goes to the same place. In the second one standard error goes to where standard output points at this moment, the terminal, and only then standard output goes to the file.</p>
+</details></div><h2 id="shell-7">Quiz</h2>
+<div class="quiz" data-q="shell-1"><h3>Question 1</h3><p>What does <code>sort &lt; names | head -n 3 &gt; first</code> do?</p>
+<ul><li><button data-ok="0">It sorts the file <code>names</code> and changes it</button><p class="fb" hidden><code>&lt;</code> only reads. The result goes to <code>first</code>.</p></li><li><button data-ok="1">It writes three names in sorted order to <code>first</code></button><p class="fb" hidden>Correct. <code>sort</code> reads the whole file, <code>head</code> lets three lines through.</p></li><li><button data-ok="0">It sorts the first three lines of <code>names</code> only</button><p class="fb" hidden>The sorting comes before <code>head</code>.</p></li></ul></div><div class="quiz" data-q="shell-2"><h3>Question 2</h3><p><code>time</code> reports <code>real 1.0s, user 3.8s, sys 0.1s</code>. What does this mean?</p>
+<ul><li><button data-ok="0">The clock is wrong</button><p class="fb" hidden>Processor time can exceed the real time if several cores work.</p></li><li><button data-ok="0">The program waited for almost four seconds</button><p class="fb" hidden>Waiting does not count as <code>user</code>.</p></li><li><button data-ok="1">The program used about four cores at the same time</button><p class="fb" hidden>Correct. <span class="m">3.9</span> s of processor time in one second.</p></li></ul></div><div class="quiz" data-q="shell-3"><h3>Question 3</h3><p>What does the permission <code>x</code> mean for a directory?</p>
+<ul><li><button data-ok="0">One may list the names of the files in it</button><p class="fb" hidden>This is <code>r</code>.</p></li><li><button data-ok="0">One may execute all the files that lie in it</button><p class="fb" hidden>This depends on the permissions of the files.</p></li><li><button data-ok="1">One may go through it to files with known names</button><p class="fb" hidden>Correct. Without <code>x</code> no file in it can be opened.</p></li></ul></div>
+<footer><button class="done" data-c="shell">Mark chapter as understood</button><div><a href="#asm">Previous: From C to machine code</a><a class="nx" href="#averages">Next: The calculations of the course</a></div></footer>
+</article>
+
+<article id="averages" class="ch" hidden>
+<header><p class="n">Chapter 11 of 12</p><h1>The calculations of the course</h1>
+<nav class="secs scroll" aria-label="Sections"><a href="#averages-1">Weighted averages</a><a href="#averages-2">Waiting time and turnaround time</a><a href="#averages-3">Utilisation</a><a href="#averages-4">Exponential averages</a><a href="#averages-5">Two formulas with probabilities</a><a href="#averages-6">Ceiling, floor, remainder</a><a href="#averages-7">Problems</a><a href="#averages-8">Quiz</a></nav></header>
+<blockquote>
+<p>The numerical problems of an operating systems exam use five small pieces of mathematics. Here they are, all of them.</p>
+</blockquote>
+<h2 id="averages-1">Weighted averages</h2>
+<section class="box def"><h3>Definition 11.1</h3><p>If event <span class="m">i</span> happens with probability (or share) <span class="m">p_i</span> and costs <span class="nw"><span class="m">t_i</span>,</span> the <strong>average cost</strong> is <span class="nw"><span class="m">\sum_ip_it_i</span>.</span></p>
+</section><section class="box ex"><h3>Example 11.2 <span>Page faults</span></h3><p>A memory access takes <span class="m">100</span> ns. With probability <span class="m">p</span> there is a page fault that costs <span class="m">8</span> ms. Average: <span class="m">(1-p)\cdot100+p\cdot8\,000\,000</span> ns <span class="m">\approx100+8\cdot10^6p</span> ns. For a slowdown of at most <span class="m">10\%</span> we need <span class="nw"><span class="m">8\cdot10^6p\le10</span>,</span> so <span class="nw"><span class="m">p\le1.25\cdot10^{-6}</span>:</span> at most one fault in <span class="m">800\,000</span> accesses.</p>
+</section><p>Watch out for averages of <strong>rates</strong>. If you drive one half of the way at <span class="m">30</span> km/h and the other half at <span class="m">60</span> km/h, the average speed is <span class="nw"><span class="m">40</span>,</span> not <span class="nw"><span class="m">45</span>:</span> average the times, not the speeds.</p>
+<h2 id="averages-2">Waiting time and turnaround time</h2>
+<p>A process arrives at time <span class="nw"><span class="m">a</span>,</span> needs the processor for <span class="m">b</span> and is finished at time <span class="nw"><span class="m">c</span>.</span></p>
+<section class="box def"><h3>Definition 11.3</h3><p><strong>Turnaround time</strong> <span class="nw"><span class="m">=c-a</span>.</span> <strong>Waiting time</strong> <span class="nw"><span class="m">=c-a-b</span>.</span> <strong>Response time</strong>: from the arrival until it runs for the first time.</p>
+</section><section class="box ex"><h3>Example 11.4</h3><p>Three processes arrive at time <span class="m">0</span> and need <span class="nw"><span class="m">24</span>,</span> <span class="m">3</span> and <span class="m">3</span> ms. In this order they wait <span class="nw"><span class="m">0,24,27</span>,</span> on average <span class="m">17</span> ms. In the order <span class="m">3,3,24</span> they wait <span class="nw"><span class="m">0,3,6</span>,</span> on average <span class="m">3</span> ms.</p>
+</section><h2 id="averages-3">Utilisation</h2>
+<section class="box def"><h3>Definition 11.5</h3><p><strong>Utilisation</strong> is the share of the time in which a resource is busy. <strong>Throughput</strong> is the number of finished jobs per unit of time.</p>
+</section><section class="box prop"><h3>Proposition 11.6 <span>Overhead of switching</span></h3><p>If each time slice of length <span class="m">q</span> is followed by a switch of length <span class="nw"><span class="m">s</span>,</span> the share of useful time is <span class="nw"><span class="m">\dfrac q{q+s}</span>.</span></p>
+</section><p>With <span class="m">q=10</span> ms and <span class="m">s=5</span> µs this is <span class="nw"><span class="m">99.95\%</span>.</span> With <span class="m">q=10</span> µs it is only <span class="nw"><span class="m">67\%</span>.</span></p>
+<h2 id="averages-4">Exponential averages</h2>
+<p>A scheduler must guess how long a process will compute next. It uses the measured times <span class="m">t_1,t_2,\dots</span> of the past:</p>
+<div class="M">\tau_{n+1}=\alpha\,t_n+(1-\alpha)\,\tau_n,\qquad0\le\alpha\le1 .</div>
+<section class="box prop"><h3>Proposition 11.7</h3><p><span class="m">\tau_{n+1}=\alpha\big(t_n+(1-\alpha)t_{n-1}+(1-\alpha)^2t_{n-2}+\dots+(1-\alpha)^{n-1}t_1\big)+(1-\alpha)^n\tau_1</span>. For <span class="m">0&lt;\alpha\leq1</span> the weights add up to <span class="nw"><span class="m">1</span>.</span></p>
+</section><details class="proof"><summary>Proof</summary><p>Put the formula for <span class="m">\tau_n</span> into itself again and again. The sum of the weights is <span class="m">\alpha\sum_{k&lt;n}(1-\alpha)^k+(1-\alpha)^n=\alpha\cdot\frac{1-(1-\alpha)^n}{\alpha}+(1-\alpha)^n=1</span>.</p>
+<p class="qed" aria-label="End of proof">∎</p></details><p>So old measurements are forgotten at a geometric rate. With <span class="m">\alpha=\frac12</span> a value that is five steps old has the weight <span class="nw"><span class="m">\frac1{64}</span>.</span></p>
+<figure class="w" data-w="expavg"><figcaption><h3>Predicting the next burst</h3><p>Measured times are the bars, the prediction is the line. Change <span class="m">\alpha</span> and see how fast it follows.</p>
+</figcaption></figure><h2 id="averages-5">Two formulas with probabilities</h2>
+<section class="box prop"><h3>Proposition 11.8 <span>At least one</span></h3><p>If <span class="m">n</span> independent parts each fail with probability <span class="nw"><span class="m">p</span>,</span> at least one fails with probability <span class="m">1-(1-p)^n\approx np</span> for small <span class="nw"><span class="m">np</span>.</span></p>
+</section><section class="box prop"><h3>Proposition 11.9 <span>Waiting for success</span></h3><p>If each attempt succeeds with probability <span class="nw"><span class="m">p</span>,</span> one needs <span class="m">\frac1p</span> attempts on average.</p>
+</section><details class="proof"><summary>Proof</summary><p>Let <span class="m">m</span> be the average number. After a failure everything starts again: <span class="nw"><span class="m">m=1+(1-p)m</span>,</span> so <span class="nw"><span class="m">m=\frac1p</span>.</span></p>
+<p class="qed" aria-label="End of proof">∎</p></details><section class="box ex"><h3>Example 11.10 <span>Multiprogramming</span></h3><p>Each process waits for input and output during a share <span class="m">p=0.8</span> of its time. With <span class="m">n</span> independent processes in memory the processor is idle only if all of them wait: <span class="nw"><span class="m">p^n</span>.</span> So its utilisation is <span class="nw"><span class="m">1-0.8^n</span>:</span> <span class="m">20\%</span> for one process, <span class="m">67\%</span> for five, <span class="m">89\%</span> for ten. This is why one keeps many processes in memory.</p>
+</section><h2 id="averages-6">Ceiling, floor, remainder</h2>
+<p>A file of <span class="m">n</span> bytes needs <span class="m">\lceil n/B\rceil</span> blocks of <span class="m">B</span> bytes. In integers this is <code>(n + B - 1) / B</code>. The last block is partly empty, on average half of it. This waste is called <strong>internal fragmentation</strong>.</p>
+<section class="box ex"><h3>Example 11.11</h3><p>A file with <span class="m">10\,000</span> bytes and blocks of <span class="m">4096</span> bytes: <span class="m">3</span> blocks, <span class="m">12\,288</span> bytes, <span class="m">2288</span> bytes are wasted.</p>
+</section><h2 id="averages-7">Problems</h2>
+<div class="prob"><h3>Problem 11.1</h3><p>A translation cache is hit in <span class="m">98\%</span> of the cases. A hit costs <span class="m">1+100</span> ns, a miss <span class="m">1+100+100</span> ns. Average?</p>
+<details><summary>Show solution</summary><p><span class="m">101+0.02\cdot100=103</span> ns.</p>
+</details></div><div class="prob"><h3>Problem 11.2</h3><p><span class="nw"><span class="m">\tau_1=10</span>,</span> <span class="nw"><span class="m">\alpha=\frac12</span>,</span> measured <span class="nw"><span class="m">6,4,6,4</span>.</span> Compute the predictions.</p>
+<details><summary>Show solution</summary><p><span class="nw"><span class="m">8,\,6,\,6,\,5</span>.</span></p>
+</details></div><div class="prob"><h3>Problem 11.3</h3><p>A disk fails with probability <span class="m">2\%</span> per year. How likely is it that in a server with <span class="m">24</span> independent disks at least one fails within a year? How long does it take on average until the first one fails?</p>
+<details><summary>Show solution</summary><p><span class="nw"><span class="m">1-0.98^{24}=0.384</span>.</span> About <span class="m">\frac1{24\cdot0.02}\approx2.1</span> years.</p>
+</details></div><div class="prob"><h3>Problem 11.4</h3><p>How many processes must be in memory so that the processor is busy at least <span class="m">90\%</span> of the time, if each one waits <span class="m">75\%</span> of its time?</p>
+<details><summary>Show solution</summary><p><span class="nw"><span class="m">0.75^n\le0.1</span>:</span> <span class="nw"><span class="m">n\ge\frac{\ln0.1}{\ln0.75}=8.004</span>,</span> so <span class="nw"><span class="m">9</span>.</span></p>
+</details></div><h2 id="averages-8">Quiz</h2>
+<div class="quiz" data-q="averages-1"><h3>Question 1</h3><p>A process arrives at <span class="nw"><span class="m">5</span>,</span> needs <span class="m">8</span> ms of processor time and is finished at <span class="nw"><span class="m">30</span>.</span> Its waiting time is</p>
+<ul><li><button data-ok="0"><span class="m">25</span></button><p class="fb" hidden>This is the turnaround time.</p></li><li><button data-ok="0"><span class="m">22</span></button><p class="fb" hidden>Subtract the arrival time as well.</p></li><li><button data-ok="1"><span class="m">17</span></button><p class="fb" hidden>Correct. <span class="nw"><span class="m">30-5-8</span>.</span></p></li></ul></div><div class="quiz" data-q="averages-2"><h3>Question 2</h3><p>With <span class="m">\alpha=1</span> the exponential average predicts</p>
+<ul><li><button data-ok="1">the last measured value</button><p class="fb" hidden>Correct. The past has the weight <span class="nw"><span class="m">0</span>.</span></p></li><li><button data-ok="0">the average of all values</button><p class="fb" hidden>This is not possible with one stored number and fixed <span class="nw"><span class="m">\alpha</span>.</span></p></li><li><button data-ok="0">always the first guess</button><p class="fb" hidden>This is the case <span class="nw"><span class="m">\alpha=0</span>.</span></p></li></ul></div><div class="quiz" data-q="averages-3"><h3>Question 3</h3><p>Time slice <span class="m">4</span> ms, switch <span class="m">1</span> ms. Which share of the time is lost?</p>
+<ul><li><button data-ok="0"><span class="m">25\%</span></button><p class="fb" hidden>This is the switch divided by the slice. Divide by the whole cycle.</p></li><li><button data-ok="1"><span class="m">20\%</span></button><p class="fb" hidden>Correct. <span class="nw"><span class="m">\frac1{4+1}</span>.</span></p></li><li><button data-ok="0"><span class="m">1\%</span></button><p class="fb" hidden>One millisecond is not one percent here.</p></li></ul></div>
+<footer><button class="done" data-c="averages">Mark chapter as understood</button><div><a href="#shell">Previous: Working on the command line</a><a class="nx" href="#ready">Next: Are you ready?</a></div></footer>
+</article>
+
+<article id="ready" class="ch" hidden>
+<header><p class="n">Chapter 12 of 12</p><h1>Are you ready?</h1>
+<nav class="secs scroll" aria-label="Sections"><a href="#ready-1">The readiness test</a><a href="#ready-2">Checklist</a><a href="#ready-3">What comes first in the course</a><a href="#ready-4">Last problems</a></nav></header>
+<blockquote>
+<p>Take the test. For each wrong answer you get a link to the chapter that explains it.</p>
+</blockquote>
+<h2 id="ready-1">The readiness test</h2>
+<figure class="w" data-w="exam"><figcaption><h3>Test yourself</h3><p>The questions come from the quizzes of all chapters, in a new order every time.</p>
+</figcaption></figure><p>With <span class="m">85\%</span> or more you can start with the full notes.</p>
+<h2 id="ready-2">Checklist</h2>
+<p>You should be able to do each of these without looking anything up:</p>
+<ul>
+<li>convert between binary, hexadecimal and decimal, and split an address into page number and offset</li>
+<li>read a C program with pointers, structs and <code>malloc</code>, and draw its memory</li>
+<li>say where a local variable, a static variable and a <code>malloc</code> block live, and until when</li>
+<li>write a ring buffer and a circular doubly linked list</li>
+<li>explain the instruction cycle, and what must be saved to interrupt a program</li>
+<li>compute an average access time from a hit rate</li>
+<li>name the three ways into the kernel, and give an example for each</li>
+<li>follow <code>call</code> and <code>ret</code> on the stack</li>
+<li>compile, run and debug a program in the terminal, and join programs with a pipe</li>
+<li>compute waiting times, utilisation and an exponential average</li>
+</ul>
+<h2 id="ready-3">What comes first in the course</h2>
+<p>The first two chapters of the full notes explain what a kernel does and how a system call works. They use chapters 6, 8 and 9 of this page. Processes and threads need C (chapters 2 to 4) and the terminal (chapter 10). Scheduling needs chapter 11, and the memory chapters need chapters 1 and 7.</p>
+<h2 id="ready-4">Last problems</h2>
+<div class="prob"><h3>Problem 12.1</h3><p>A machine has virtual addresses of <span class="m">32</span> bits, pages of <span class="m">4</span> KiB, and <span class="m">4</span> bytes per entry of the page table. How large is a table with one entry for each page?</p>
+<details><summary>Show solution</summary><p><span class="m">2^{20}</span> entries, <span class="m">4</span> MiB. For each process! The course shows how to avoid this.</p>
+</details></div><div class="prob"><h3>Problem 12.2</h3><p>Two threads execute <code>counter++</code> on the same variable. In assembly this is load, add, store. The counter is <span class="m">0</span> at first. Which values can it have in the end?</p>
+<details><summary>Show solution</summary><p><span class="nw"><span class="m">2</span>,</span> if one is finished before the other loads. <span class="nw"><span class="m">1</span>,</span> if both load <span class="m">0</span> before one of them stores. This is a <strong>race condition</strong>, the starting point of the synchronisation chapters.</p>
+</details></div><div class="prob"><h3>Problem 12.3</h3><p>A program reads a file byte by byte with a system call of <span class="m">200</span> ns for each byte. How long does it take for <span class="m">1</span> MiB? And with a buffer of <span class="m">4096</span> bytes?</p>
+<details><summary>Show solution</summary><p><span class="m">2^{20}\cdot200</span> ns <span class="m">=0.21</span> s. With the buffer: <span class="m">256</span> calls, <span class="m">51</span> µs, plus copying. This is why the C library has <code>fread</code> and <code>getc</code> with a buffer.</p>
+</details></div>
+<footer><button class="done" data-c="ready">Mark chapter as understood</button><div><a href="#averages">Previous: The calculations of the course</a><a class="nx" href="#start">Back to start</a></div></footer>
+</article>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>window.katex||document.write('<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"><\/script>')</script>
+<script>
+// Shared engine: element helpers, widget kit, chapter routing, quizzes, progress.
+const W = {}, redraws = new Set(), NS = 'http://www.w3.org/2000/svg';
+function put(e, a, k) { for (const n in a || {}) { const v = a[n]; if (n.startsWith('on')) e.addEventListener(n.slice(2), v); else if (n === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(n, v) } e.append(...k.flat(3).filter(x => x != null && x !== false).map(x => x.nodeType ? x : String(x))); return e }
+const H = (t, a, ...k) => put(document.createElement(t), a, k);
+const G = (t, a, ...k) => put(document.createElementNS(NS, t), a, k);
+const T = (s, d = false) => { try { return katex.renderToString(s, { throwOnError: false, displayMode: d }) } catch { return `<code>${s}</code>` } };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), fx = (x, d = 2) => (Object.is(x, -0) || Math.abs(x) < .5 * 10 ** -d ? 0 : x).toFixed(d);
+const probe = H('span', { hidden: '' }); document.body.append(probe);
+const col = n => { probe.style.color = `var(--${n})`; return getComputedStyle(probe).color };
+const rgb = n => (col(n).match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function rng(seed) { let s = seed >>> 0; const r = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }; r.n = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r()); return r }
+
+function kit(root) {
+  const stage = H('div', { class: 'stage' }), ctl = H('div', { class: 'ctl' }), out = H('div', { class: 'out', 'aria-live': 'polite' });
+  root.append(stage, ctl, out); let id = 0; const name = root.dataset.w + (root.classList.contains('hw') ? '-hero' : ''), nid = () => `${name}-${++id}`;
+  const u = {
+    root, stage, ctl, out, say(h) { out.innerHTML = h },
+    slider(label, min, max, step, value, fn, fmt = x => x) {
+      const b = H('b'), i = H('input', { type: 'range', id: nid(), min, max, step, value }); const o = { get v() { return +i.value }, set v(x) { i.value = x; b.textContent = fmt(+i.value) }, set max(m) { i.max = m; b.textContent = fmt(+i.value) }, el: i };
+      b.textContent = fmt(+value); i.addEventListener('input', () => { b.textContent = fmt(+i.value); fn && fn(+i.value) }); ctl.append(H('label', {}, H('span', {}, label + ' ', b), i)); return o
+    },
+    btn(label, fn, cls) { const b = H('button', { type: 'button', class: cls, onclick: () => fn(b) }, label); ctl.append(b); return b },
+    select(label, opts, fn) { const s = H('select', { id: nid(), onchange: () => fn(s.value) }, opts.map(([v, t]) => H('option', { value: v }, t))); ctl.append(H('label', {}, label, s)); return s },
+    text(label, value, fn, type = 'text') { const i = H('input', { type, id: nid(), value, autocomplete: 'off', spellcheck: 'false', oninput: () => fn(i.value) }); ctl.append(H('label', { class: type === 'text' ? 't' : '' }, label, i)); return i },
+    svg(w, h) { const s = G('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', class: w >= 640 ? 'wide' : '' }); if (root.querySelector('figcaption h3')) s.setAttribute('aria-label', root.querySelector('figcaption h3').textContent); stage.append(s); return s },
+    canvas(w, h, draw) {
+      const c = H('canvas'); c.style.aspectRatio = w + '/' + h; stage.append(c); const g = c.getContext('2d'); const o = { c, g, w, h };
+      o.draw = () => { const cw = c.clientWidth || w, d = Math.min(devicePixelRatio || 1, 2), W2 = Math.round(cw * d); if (c.width !== W2) { c.width = W2; c.height = Math.round(W2 * h / w) } g.setTransform(c.width / w, 0, 0, c.width / w, 0, 0); g.clearRect(0, 0, w, h); draw(g, w, h) };
+      const ro = new ResizeObserver(() => o.draw()); ro.observe(c); redraws.add(o.draw); return o
+    },
+    loop(fn) { let on = false, vis = false, raf = 0, last = 0; const tick = t => { raf = 0; if (!on || !vis) return; fn(Math.min(50, t - (last || t)), t); last = t; raf = requestAnimationFrame(tick) }; const kick = () => { if (on && vis && !raf) { last = 0; raf = requestAnimationFrame(tick) } }; new IntersectionObserver(e => { vis = e[e.length - 1].isIntersecting; kick() }).observe(root); return { get on() { return on }, start() { on = true; kick() }, stop() { on = false } } },
+    steps(list, draw, ms = 1000, end = true) { // opens on the finished state; Play restarts from step 1
+      let L = list, i = 0, t = 0; const cnt = H('span'), bp = H('button', { type: 'button', class: 'p', onclick: () => t ? stop() : play() }, 'Play'), bb = H('button', { type: 'button', onclick: () => { stop(); go(i - 1) } }, 'Back'), bn = H('button', { type: 'button', onclick: () => { stop(); go(i + 1) } }, 'Next'), br = H('button', { type: 'button', onclick: () => { stop(); go(0) } }, 'Reset');
+      const stop = () => { clearInterval(t); t = 0; bp.textContent = 'Play' }, go = k => { i = clamp(k, 0, L.length - 1); draw(L[i], i, L); cnt.textContent = `Step ${i + 1} of ${L.length}`; bb.disabled = !i; bn.disabled = i === L.length - 1 };
+      const play = () => { if (i === L.length - 1) go(0); bp.textContent = 'Pause'; t = setInterval(() => { if (!root.offsetParent) return stop(); if (i >= L.length - 1) return stop(); go(i + 1) }, o.ms) };
+      const o = { ms, load(l) { stop(); L = l; go(end ? L.length - 1 : 0) }, go, stop, get i() { return i } }; ctl.append(H('div', { class: 'steps' }, bp, bb, bn, br, cnt)); go(end ? L.length - 1 : 0); return o
+    },
+    // Cartesian plane on an svg
+    plane(w, h, [x0, x1], [y0, y1], opt = {}) {
+      const s = u.svg(w, h); s.classList.remove('wide'); const X = x => (x - x0) / (x1 - x0) * w, Y = y => h - (y - y0) / (y1 - y0) * h, bg = G('g'), fg = G('g'); s.append(bg, fg);
+      if (opt.grid !== false) { const st = opt.step || 1; for (let x = Math.ceil(x0 / st) * st; x <= x1 + 1e-9; x += st) bg.append(G('line', { x1: X(x), x2: X(x), y1: 0, y2: h, stroke: 'var(--line)' })); for (let y = Math.ceil(y0 / st) * st; y <= y1 + 1e-9; y += st) bg.append(G('line', { y1: Y(y), y2: Y(y), x1: 0, x2: w, stroke: 'var(--line)' })) }
+      if (opt.axes !== false) bg.append(G('line', { x1: X(0), x2: X(0), y1: 0, y2: h, stroke: 'var(--soft)' }), G('line', { y1: Y(0), y2: Y(0), x1: 0, x2: w, stroke: 'var(--soft)' }));
+      const p = { s, X, Y, bg, fg, clear() { fg.replaceChildren() }, add(...e) { fg.append(...e); return e[0] }, path(pts, a) { return p.add(G('path', { fill: 'none', 'stroke-width': 2.5, d: pts.map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(2) + ' ' + Y(q[1]).toFixed(2)).join(''), ...a })) }, fn(f, a, n = 160) { const q = []; for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = f(x); if (isFinite(y)) q.push([x, clamp(y, y0 - 9 * (y1 - y0), y1 + 9 * (y1 - y0))]) } return p.path(q, a) }, dot(x, y, a) { return p.add(G('circle', { cx: X(x), cy: Y(y), r: 5, ...a })) }, text(x, y, t, a) { return p.add(G('text', { x: X(x), y: Y(y), 'font-size': 15, ...a }, t)) }, arrow(a, b, c, wd = 3) { return p.add(arrow(X(a[0]), Y(a[1]), X(b[0]), Y(b[1]), c, wd)) }, inv(e) { const r = s.getBoundingClientRect(); return [x0 + (e.clientX - r.left) / r.width * (x1 - x0), y1 - (e.clientY - r.top) / r.height * (y1 - y0)] } }; return p
+    }
+  }; return u
+}
+function arrow(x1, y1, x2, y2, c = 'var(--ink)', w = 3) { const L = Math.hypot(x2 - x1, y2 - y1); if (L < 1) return G('g'); const ux = (x2 - x1) / L, uy = (y2 - y1) / L, k = Math.min(5 + w * 2, L), bx = x2 - ux * k, by = y2 - uy * k, q = k * .45; return G('g', {}, G('line', { x1, y1, x2: bx, y2: by, stroke: c, 'stroke-width': w }), G('path', { d: `M${x2} ${y2}L${bx - uy * q} ${by + ux * q}L${bx + uy * q} ${by - ux * q}Z`, fill: c })) }
+function dragOn(el, fn, end) { el.classList.add('drag'); let on = false; el.addEventListener('pointerdown', e => { on = true; el.setPointerCapture(e.pointerId); fn(e, true); e.preventDefault() }); el.addEventListener('pointermove', e => on && fn(e, false)); for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, () => { if (on) { on = false; end && end() } }) }
+const tbl = (head, rows, on = -1) => `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => `<tr class="${i === on ? 'on' : ''}">${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+function boot(site) {
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)], key = 'notes-' + site, start = document.getElementById('start'), shell = document.querySelector('.shell'), arts = $$('article.ch');
+  let done = {}; try { done = JSON.parse(localStorage.getItem(key)) || {} } catch { }
+  const paint = () => { const n = arts.filter(a => done[a.id]).length; document.getElementById('prog').textContent = n ? `${n} of ${arts.length} chapters understood` : `${arts.length} chapters`; $$('a[data-c]').forEach(a => a.classList.toggle('is-done', !!done[a.dataset.c])); $$('.done').forEach(b => { const y = !!done[b.dataset.c]; b.classList.toggle('y', y); b.textContent = y ? 'Understood. Click to undo' : 'Mark chapter as understood' }) };
+  const wake = r => { if (r.dataset.ready) return; r.dataset.ready = 1; for (const e of $$('.m,.M', r)) try { katex.render(e.textContent, e, { displayMode: e.className === 'M', throwOnError: false }) } catch { } for (const f of $$('figure.w', r)) if (!f.dataset.on) { f.dataset.on = 1; try { W[f.dataset.w](kit(f)) } catch (e) { console.error('widget ' + f.dataset.w, e) } } };
+  const hide = a => { a.hidden = true; if ('onbeforematch' in a) a.setAttribute('hidden', 'until-found') };
+  const show = first => {
+    const h = decodeURIComponent(location.hash.slice(1)), t = h && document.getElementById(h), ch = t && t.closest('article.ch');
+    start.hidden = !!ch; shell.hidden = !ch; if (!ch) { wake(start); if (!first) scrollTo(0, 0); return }
+    for (const a of arts) a === ch ? a.removeAttribute('hidden') : hide(a); wake(ch); $$('.side a').forEach(a => { const on = a.dataset.c === ch.id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (on && a.closest('.side').scrollWidth > a.closest('.side').clientWidth) a.closest('.side').scrollLeft = a.parentNode.offsetLeft - 60 });
+    t === ch ? scrollTo(0, 0) : t.scrollIntoView()
+  };
+  for (const a of arts) { hide(a); a.addEventListener('beforematch', () => { location.hash = a.id }) }
+  addEventListener('hashchange', () => show()); show(true); paint();
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('done')) { done[b.dataset.c] = !done[b.dataset.c]; try { localStorage.setItem(key, JSON.stringify(done)) } catch { } paint() }
+    else if (b.classList.contains('copy')) navigator.clipboard.writeText(b.nextElementSibling.textContent).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500) }, () => b.textContent = 'Select and copy');
+    else if (b.closest('.quiz')) { const y = b.dataset.ok === '1'; b.className = y ? 'y' : 'x'; b.nextElementSibling.hidden = !b.nextElementSibling.textContent }
+  });
+  const re = () => redraws.forEach(f => f()); new MutationObserver(re).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', re)
+}
+
+</script>
+<script>{
+const KEY = "ospre";
+const txt = (x, y, t, a = {}) => G('text', { x, y, 'text-anchor': 'middle', 'font-size': 16, ...a }, t), PI = Math.PI, pol = (cx, cy, r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)], minus = s => String(s).replace(/-/g, '−');
+
+// phones: narrow drawings, and scrolling wide ones to the active spot
+const nr = u => (u.stage.clientWidth || 700) < 520, see = (u, s, x, w) => { const t = u.stage; if (t.scrollWidth > t.clientWidth + 4) t.scrollLeft = x / w * s.clientWidth - t.clientWidth / 2 };
+// ---------- practice ----------
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+const copy = nodes => nodes.map(n => { const c = n.cloneNode(true); const L = c.matches?.('.m,.M') ? [c] : [...(c.querySelectorAll?.('.m,.M') || [])]; for (const e of L) if (!e.querySelector('.katex')) try { katex.render(e.textContent, e, { displayMode: e.className === 'M', throwOnError: false }) } catch { } return c });
+const chap = e => { const a = e.closest('article.ch'); return [a.id, a.querySelector('h1').textContent, a.querySelector('.n').textContent.match(/\d+/)[0]] };
+W.exam = u => {
+  u.root.insertBefore(u.ctl, u.stage); const all = [...document.querySelectorAll('.quiz[data-q]')], US = window.UNITS, inU = (q, k) => k === 'all' || US[+k][1].includes(q.closest('article.ch').id), box = H('div', { class: 'exam' }), res = H('div', { class: 'res', tabindex: -1, 'aria-live': 'polite' }); u.stage.append(res, box); let Q = [];
+  const start = () => { const pool = all.filter(q => inU(q, UU.value)); Q = shuffle(pool).slice(0, +NN.value).map(q => ({ q, o: shuffle([...q.querySelectorAll('li')]), pick: -1 })); res.replaceChildren(H('p', {}, `${Q.length} questions from a pool of ${pool.length}.`)); box.replaceChildren(...Q.map((t, i) => H('fieldset', {}, H('legend', {}, 'Question ' + (i + 1)), copy([...t.q.children].filter(e => !e.matches('h3,ul'))), t.o.map((li, j) => H('label', {}, H('input', { type: 'radio', name: 'ex' + i, value: j, onchange: () => { t.pick = j } }), H('span', {}, copy([...li.querySelector('button').childNodes])))), H('div', { class: 'why', hidden: '' }))), H('button', { type: 'button', class: 'p', onclick: hand }, 'Hand in')) };
+  const hand = () => { let ok = 0; const miss = new Map(); [...box.querySelectorAll('fieldset')].forEach((f, i) => { const t = Q[i], right = t.o.findIndex(li => li.querySelector('button').dataset.ok === '1'), good = t.pick === right, c = chap(t.q); if (good) ok++; else miss.set(c[0], [...(miss.get(c[0]) || [c]), 1]); f.querySelectorAll('label').forEach((l, j) => { l.querySelector('input').disabled = true; if (j === right) l.classList.add('y'); else if (j === t.pick) l.classList.add('x') }); const w = f.querySelector('.why'), say = li => copy([...li.querySelector('.fb').childNodes]); w.hidden = false; w.replaceChildren(H('p', {}, H('b', {}, good ? 'Right. ' : t.pick < 0 ? 'Not answered. ' : 'Not right. '), ...(good || t.pick < 0 ? say(t.o[right]) : say(t.o[t.pick]))), ...(good ? [] : [H('p', {}, H('a', { href: '#' + c[0] }, `Read again: chapter ${c[2]}, ${c[1]}`))])) }); box.querySelector('button.p')?.remove(); const pc = Math.round(100 * ok / Q.length); res.replaceChildren(H('p', { class: 'big' }, H('b', {}, `${ok} of ${Q.length} right, ${pc}%.`), pc >= 85 ? ' Ready for the next unit.' : pc >= 60 ? ' Solid. Look at the chapters below.' : ' Go back to the chapters below first.'), ...(miss.size ? [H('ul', {}, [...miss.values()].sort((a, b) => b.length - a.length).map(([c, ...n]) => H('li', {}, H('a', { href: '#' + c[0] }, `${c[2]}. ${c[1]}`), `: ${n.length} missed`)))] : []), H('button', { type: 'button', class: 'p', onclick: start }, 'New test')); res.scrollIntoView({ block: 'center' }); res.focus({ preventScroll: true }) };
+  const UU = u.select('Unit', [['all', 'All units'], ...US.map((x, i) => [i, x[0]])], start), NN = u.select('Questions', [[5, '5'], [10, '10'], [20, '20'], [40, '40']], start); NN.value = 10; u.btn('New test', start); start()
+};
+W.cards = u => {
+  u.root.insertBefore(u.ctl, u.stage); const all = [...document.querySelectorAll('.ask li[data-a]')], US = window.UNITS, box = H('div', { class: 'card' }); u.stage.append(box); let R = {}; try { R = JSON.parse(localStorage.getItem('notes-'+KEY+'-ask')) || {} } catch { } let pile = [], cur = null; const save = () => { try { localStorage.setItem('notes-'+KEY+'-ask', JSON.stringify(R)) } catch { } }, pool = () => all.filter(q => (UU.value === 'all' || US[+UU.value][1].includes(q.closest('article.ch').id)) && (FF.value === 'all' || (FF.value === 'new' ? R[q.dataset.a] === undefined : R[q.dataset.a] < 2)));
+  const stat = () => { const S = all.filter(q => UU.value === 'all' || US[+UU.value][1].includes(q.closest('article.ch').id)), n = k => S.filter(q => R[q.dataset.a] === k).length; u.say(`${S.length} questions in this selection: <b>${n(2)}</b> known, <b>${n(1)}</b> partly, <b>${n(0)}</b> missed, ${S.length - n(0) - n(1) - n(2)} not rated yet.`) };
+  const next = () => { pile = pile.filter(q => q !== cur && pool().includes(q)); if (!pile.length) pile = shuffle(pool().filter(q => q !== cur || pool().length === 1)); cur = pile.pop() || null; if (!cur) { box.replaceChildren(H('p', {}, FF.value === 'low' ? 'Nothing left to repeat in this selection.' : 'No question left in this selection. Choose another filter.')); stat(); return } const c = chap(cur), ans = H('div', { class: 'a', hidden: '' }, copy([...cur.querySelector('.a').childNodes])), rate = H('div', { class: 'rate', hidden: '' }, H('span', {}, 'How was your answer?'), [['Knew it', 2], ['Partly', 1], ['Missed', 0]].map(([t, k]) => H('button', { type: 'button', onclick: () => { R[cur.dataset.a] = k; save(); next(); box.querySelector('button')?.focus({ preventScroll: true }) } }, t))), show = H('button', { type: 'button', class: 'p', onclick: () => { ans.hidden = rate.hidden = false; show.hidden = true; rate.querySelector('button').focus({ preventScroll: true }) } }, 'Show the model answer'); box.replaceChildren(H('p', { class: 'src' }, H('a', { href: '#' + c[0] }, `Chapter ${c[2]}: ${c[1]}`)), H('div', { class: 'q' }, copy([...cur.querySelector('.q').childNodes])), H('label', { class: 'mine' }, 'Your answer (optional, not stored)', H('textarea', { rows: 4 })), show, ans, rate); stat() };
+  const UU = u.select('Unit', [['all', 'All units'], ...US.map((x, i) => [i, x[0]])], () => { pile = []; next() }), FF = u.select('Which questions', [['all', 'All'], ['new', 'Not rated yet'], ['low', 'Missed or partly known']], () => { pile = []; next() }); u.btn('Another question', next); next()
+};
+
+// ---------- shared drawing helpers (copied into each page at build time) ----------
+const f1 = x => minus(fx(x, 1)), f2 = x => minus(fx(x)); // slider labels
+const pl = (u, w, h, X, Y, o) => { if (nr(u)) { w *= .64; h *= .64 } const p = u.plane(w, h, X, Y, o); p.W = w; p.H = h; p.dx = X[1] - X[0]; p.dy = Y[1] - Y[0]; p.lab = (x, y, t, c = 'ink', a = {}) => p.text(x, y, t, { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle', style: `fill:var(--${c});paint-order:stroke;stroke:var(--bg);stroke-width:5px`, ...a }); p.hand = (x, y, c = 'ink') => p.dot(x, y, { r: 9, fill: 'var(--bg)', stroke: `var(--${c})`, 'stroke-width': 3 }); return p };
+// drag any of several points of a plane; nearest one within reach is taken
+const grab = (p, pts, set, miss) => { let k = -1; dragOn(p.s, (e, first) => { const q = p.inv(e); if (first) { const r = p.s.getBoundingClientRect(); let best = 40; k = -1; pts().forEach((a, i) => { if (!a) return; const d = Math.hypot((a[0] - q[0]) * r.width / p.dx, (a[1] - q[1]) * r.height / p.dy); if (d < best) { best = d; k = i } }); if (k < 0) return miss && miss(q) } if (k >= 0) set(k, q) }) };
+const snap = (x, m, s = .1) => Math.round(clamp(x, -m, m) / s) * s, duo = u => { const d = H('div', { class: 'duo' }); u.stage.append(d); return d };
+const pct = (x, d = 1) => fx(100 * x, d) + '%', big = n => Math.round(n).toLocaleString('en').replace(/,/g, '\u202f');
+const lgam = z => { if (z < .5) return Math.log(PI / Math.sin(PI * z)) - lgam(1 - z); z--; const C = [.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7]; let x = C[0]; for (let i = 1; i < 9; i++) x += C[i] / (z + i); const t = z + 7.5; return .5 * Math.log(2 * PI) + (z + .5) * Math.log(t) - t + Math.log(x) }, lch = (n, k) => k < 0 || k > n ? -Infinity : lgam(n + 1) - lgam(k + 1) - lgam(n - k + 1);
+// bars on a common base line. slots: per slot a list of {v, c, t}
+const bars = (s, box, slots, max, lab, o = {}) => { const [x, y, w, h] = box, bw = w / slots.length; s.append(G('line', { x1: x, x2: x + w, y1: y + h, y2: y + h, stroke: 'var(--ink)', 'stroke-width': 1.5 })); slots.forEach((L, i) => { const k = L.length, g = bw * (o.gap ?? .16), one = (bw - g) / k; L.forEach((b, j) => { const hh = Math.max(0, Math.min(1.02, b.v / max)) * h; s.append(G('rect', { x: x + i * bw + g / 2 + j * one, y: y + h - hh, width: Math.max(.6, one - (k > 1 ? 1 : 0)), height: hh, fill: `var(--${b.c || 'a'})`, opacity: b.o ?? 1 })); if (b.t) s.append(txt(x + i * bw + g / 2 + (j + .5) * one, y + h - hh - 6, b.t, { 'font-size': 14 })) }); const t = lab && lab(i); if (t != null && t !== '') s.append(txt(x + (i + .5) * bw, y + h + 19, t, { 'font-size': 14, style: 'fill:var(--soft)' })) }) };
+const lab2 = (s, x, y, t, a = {}) => { const e = txt(x, y, t, { 'font-size': 15, ...a }); s.append(e); return e }, box2 = (s, x, y, w, h, a = {}) => { const e = G('rect', { x, y, width: w, height: h, rx: 5, fill: 'var(--bg)', stroke: 'var(--ink)', 'stroke-width': 1.5, ...a }); s.append(e); return e };
+// a cell with text; kind: '' plain, a b c coloured, t tinted, o outline only
+const cell = (s, x, y, w, h, t, kind = '', a = {}) => { const on = 'abc'.includes(kind) && kind; box2(s, x, y, w, h, { fill: on ? `var(--${kind})` : kind === 't' ? 'var(--tint2)' : 'var(--bg)', stroke: kind === 'o' ? 'var(--line)' : 'var(--ink)' }); if (t !== '' && t != null) lab2(s, x + w / 2, y + h / 2 + (a.size || 15) * .36, t, { 'font-size': a.size || 15, 'font-weight': a.bold ? 700 : 500, style: `fill:var(--${on ? 'on' + (kind === 'a' ? '' : kind) : 'ink'})${a.mono ? ';font-family:var(--mono)' : ''}` }) };
+const HUES = [205, 32, 130, 330, 265, 55, 178, 8, 95, 290], hue = (i, l = 0) => `light-dark(hsl(${HUES[i % 10]} 62% ${40 - l}%),hsl(${HUES[i % 10]} 58% ${70 + l}%))`, onhue = 'light-dark(#fff,#0d1512)';
+const clickable = (e, fn, label) => { e.style.cursor = 'pointer'; e.setAttribute('tabindex', 0); e.setAttribute('role', 'button'); if (label) e.setAttribute('aria-label', label); e.addEventListener('click', fn); e.addEventListener('keydown', q => { if (q.key === 'Enter' || q.key === ' ') { q.preventDefault(); fn(q) } }); return e };
+// ---------- opening: 32 bits, many meanings ----------
+const f32 = v => { const d = new DataView(new ArrayBuffer(4)); d.setUint32(0, v); return d.getFloat32(0) }, u32 = f => { const d = new DataView(new ArrayBuffer(4)); d.setFloat32(0, f); return d.getUint32(0) }, hex = (v, n = 8) => '0x' + (v >>> 0).toString(16).padStart(n, '0'), chr = b => b > 31 && b < 127 ? String.fromCharCode(b) : '·';
+const bitgrid = (get, set, label) => { const g = H('div', { class: 'bits' }), B = []; for (let r = 0; r < 4; r++) { const row = H('div', { class: 'byte' }); for (let c = 0; c < 8; c++) { const k = 31 - (r * 8 + c), b = H('button', { type: 'button', 'aria-label': `bit ${k}`, onclick: () => set(k) }); B[k] = b; row.append(b) } const t = H('span'); row.append(t); B['t' + (3 - r)] = t; g.append(row) } const draw = cls => { const v = get(); for (let k = 0; k < 32; k++) { const on = v >>> k & 1; B[k].textContent = on; B[k].className = (on ? 'on ' : '') + (cls ? cls(k) : ''); B[k].setAttribute('aria-pressed', on ? 'true' : 'false') } for (let r = 0; r < 4; r++) B['t' + r].textContent = label ? label(r, v >>> 8 * r & 255) : '' }; return [g, draw] };
+W.hero = u => {
+  let v = 0x78696e55, name = ''; const [g, draw0] = bitgrid(() => v, k => { v = (v ^ (1 << k)) >>> 0; draw() }, (r, b) => `${b.toString(16).padStart(2, '0')}  ${chr(b)}`), t = H('div', { class: 'means' }); u.stage.append(g, t);
+  const draw = () => { draw0(); const f = f32(v), s = v | 0; t.replaceChildren(...[['as text', [0, 1, 2, 3].map(i => chr(v >>> 8 * i & 255)).join('')], ['as an unsigned number', big(v)], ['as a signed number', minus(big(s))], ['as a float', Number.isNaN(f) ? 'not a number' : !isFinite(f) ? (f < 0 ? '−' : '') + 'infinity' : minus(Math.abs(f) >= 1e6 || (f && Math.abs(f) < 1e-3) ? f.toExponential(4).replace('e+', '·10^').replace('e', '·10^') : +f.toPrecision(7))], ['as an address', hex(v)]].map(([a, b]) => H('p', {}, H('span', {}, a), H('b', {}, b)))) };
+  const X = [['“Unix”', 0x78696e55], ['π', u32(Math.PI)], ['−1', 0xffffffff], ['The first page', 0x1000]]; for (const [n, x] of X) u.btn(n, () => { v = x >>> 0; draw() }); u.btn('Random bits', () => { v = Math.floor(Math.random() * 2 ** 32) >>> 0; draw() }); u.say('Click a bit to flip it. Memory does not know which of the readings is meant. The program does.'); draw()
+};
+W.bits = u => {
+  let v = 0x12345; const [g, draw0] = bitgrid(() => v, k => { v = (v ^ (1 << k)) >>> 0; draw() }, (r, b) => b.toString(16).padStart(2, '0')); u.stage.append(g);
+  const draw = () => { const k = K.v; draw0(i => i < k ? 'lo' : 'hi'); const sz = 2 ** k, nm = k >= 20 ? 2 ** (k - 20) + ' MiB' : k >= 10 ? 2 ** (k - 10) + ' KiB' : sz + ' bytes', pn = Math.floor(v / sz), of = v % sz; u.say(`<p>Hexadecimal <b>${hex(v)}</b>, unsigned <b>${big(v)}</b>, signed <b>${minus(big(v | 0))}</b></p><p>Pages of ${nm}: page <b>${hex(pn, 1)}</b> = ${big(pn)}, offset <b>${hex(of, 1)}</b> = ${big(of)}. The marked bits are the offset.</p>`) };
+  const K = u.slider('Page size', 4, 22, 1, 12, () => draw(), x => '2^' + x); u.btn('Add 1', () => { v = v + 1 >>> 0; draw() }); u.btn('Negate', () => { v = -v >>> 0; draw() }); u.btn('Shift right', () => { v >>>= 1; draw() }); u.btn('Clear the offset', () => { v = Math.floor(v / 2 ** K.v) * 2 ** K.v; draw() }); u.btn('Example 0x12345', () => { v = 0x12345; draw() }); draw()
+};
+W.latency = u => {
+  const E = [['one simple instruction', .3], ['first-level cache', 1], ['main memory', 100], ['system call', 300], ['context switch', 3000], ['4 KiB from an SSD', 80e3], ['4 KiB from a rotating disk', 8e6], ['time slice', 10e6], ['a network round trip India to USA', 250e6], ['a person types one key', 200e6]].sort((a, b) => a[1] - b[1]), w = 640, h = 34 * E.length + 10, nw = nr(u), s = u.svg(nw ? 400 : w, h), W0 = nw ? 400 : w; const U = [['second', 1], ['minute', 60], ['hour', 3600], ['day', 86400], ['month', 2.63e6], ['year', 3.156e7]], hum = t => { if (t < 1) return fx(t, 1) + ' seconds'; let k = 0; while (k < U.length - 1 && t >= U[k + 1][1] * 1.5) k++; const x = t / U[k][1]; return (x < 10 ? fx(x, 1).replace('.0', '') : big(x)) + ' ' + U[k][0] + (Math.abs(x - 1) < .05 ? '' : 's') };
+  const draw = () => { const f = 10 ** F.v / .3; s.replaceChildren(); const x0 = nw ? 176 : 270, m = Math.log10(E[E.length - 1][1] / .3); E.forEach(([n, t], i) => { const y = 8 + i * 34, l = Math.log10(t / .3) / m * (W0 - x0 - (nw ? 82 : 110)); lab2(s, x0 - 10, y + 17, nw ? n.replace(' from an ', ', ').replace(' from a ', ', ').replace('a network round trip India to USA', 'India to USA and back').replace('rotating ', '') : n, { 'text-anchor': 'end', 'font-size': nw ? 13 : 15 }); s.append(G('rect', { x: x0, y, width: Math.max(3, l), height: 22, fill: i ? 'var(--a)' : 'var(--b)' })); lab2(s, x0 + Math.max(3, l) + 8, y + 17, hum(t * f), { 'text-anchor': 'start', 'font-size': nw ? 13 : 15, 'font-weight': 600 }) }); u.say(`The bars are logarithmic: each step of the same length is the same factor. If one instruction took ${hum(10 ** F.v)}, reading a block from a rotating disk would take <b>${hum(8e6 * f)}</b>.`) };
+  const F = u.slider('One instruction takes', -1, 2, .05, 0, () => draw(), x => hum(10 ** x)); draw()
+};
+
+// ---------- C and its memory ----------
+W.memview = u => {
+  const C = ['int x = 5;', 'int y = 7;', 'int *p = &x;', '*p = 9;', 'p = &y;', 'int a[3] = {1, 2, 3};', 'p = a + 1;', '*p = 20;', 'int **q = &p;', '*(*q + 1) = 30;'], V = [['x', 0x1000], ['y', 0x1004], ['a[0]', 0x1008], ['a[1]', 0x100c], ['a[2]', 0x1010], ['p', 0x1018], ['q', 0x1020]], T0 = ['Four bytes are reserved for x and the value 5 is stored.', 'The next four bytes belong to y.', 'p gets the address of x. A pointer needs eight bytes.', 'Follow the pointer and write 9 there. This changes x.', 'Now p points to y. x and y keep their values.', 'Three numbers in a row. The array has no hidden length.', 'a + 1 is the address of a[1]: 0x1008 + 1 · 4.', 'Write through the pointer.', 'q contains the address of p.', '*q is p, so *q + 1 is the address of a[2].'];
+  const run = k => { const m = {}; const S = [() => m.x = 5, () => m.y = 7, () => m.p = 'x', () => m.x = 9, () => m.p = 'y', () => { m['a[0]'] = 1; m['a[1]'] = 2; m['a[2]'] = 3 }, () => m.p = 'a[1]', () => m['a[1]'] = 20, () => m.q = 'p', () => m['a[2]'] = 30]; for (let i = 0; i < k; i++) S[i](); return m };
+  const box = H('div', { class: 'duo' }), code = H('ol', { class: 'src' }); u.stage.append(box); const s = u.svg(380, 330); s.classList.remove('wide'); box.append(code, s);
+  const draw = (f, k) => { const m = run(k), old = k ? run(k - 1) : {}; code.replaceChildren(...C.map((c, i) => H('li', { class: i === k - 1 ? 'now' : i < k ? 'was' : '' }, c))); s.replaceChildren(); const Y = i => 14 + i * 44; V.forEach(([n, a], i) => { const v = m[n], ptr = typeof v === 'string', ch = v !== old[n]; lab2(s, 60, Y(i) + 23, hex(a, 4), { 'font-size': 14, style: 'fill:var(--soft);font-family:var(--mono)', 'text-anchor': 'end' }); cell(s, 76, Y(i), 118, 34, v === undefined ? '?' : ptr ? hex(V.find(q => q[0] === v)[1], 4) : v, v === undefined ? 'o' : ch ? 'a' : ptr ? 't' : '', { mono: 1, bold: ch }); lab2(s, 204, Y(i) + 23, n, { 'text-anchor': 'start', 'font-weight': 600 }) });['p', 'q'].forEach((n, j) => { const v = m[n]; if (!v) return; const i = V.findIndex(q => q[0] === n), t = V.findIndex(q => q[0] === v), x = 250, r = 50 + j * 34 + Math.abs(i - t) * 6; s.append(G('path', { d: `M${x - 20} ${Y(i) + 17}C${x + r} ${Y(i) + 17} ${x + r} ${Y(t) + 17} ${x + 6} ${Y(t) + 17}`, fill: 'none', stroke: `var(--${j ? 'c' : 'b'})`, 'stroke-width': 3 }), arrow(x + 12, Y(t) + 17, x - 8, Y(t) + 17, `var(--${j ? 'c' : 'b'})`, 3)) }); u.say(k ? T0[k - 1] : 'Nothing has been executed yet. The question marks are bytes with unknown contents.') };
+  u.steps(Array.from({ length: C.length + 1 }, (_, i) => i), draw, 1700)
+};
+W.frames = u => {
+  const src = { rec: ['int sum(int n) {', '    if (n == 0) return 0;', '    int r = sum(n - 1);', '    return n + r;', '}', 'int main(void) {', '    int s = sum(3);', '}'], heap: ['int *make(int n) {', '    int *p = malloc(4 * n);', '    p[0] = n;', '    return p;', '}', 'int main(void) {', '    int *a = make(3);', '    int *b = make(5);', '    free(a);', '    a = b;', '}'] }; let k = 'rec';
+  const F = { rec: () => { const L = [], st = [['main', { s: '?' }]], add = (l, t) => L.push({ l, t, st: st.map(([n, v]) => [n, { ...v }]), hp: [] }); add(6, 'main calls sum(3).'); const go = n => { st.push([`sum, n = ${n}`, { n, r: '?' }]); add(1, `A new frame for sum with n = ${n}.`); let v = 0; if (n) { add(2, `n is not 0. Call sum(${n - 1}).`); const r = go(n - 1); st[st.length - 1][1].r = r; add(2, `Back in the frame with n = ${n}. r = ${r}.`); v = n + r } add(n ? 3 : 1, `Return ${v}. The frame disappears.`); st.pop(); return v }; const v = go(3); st[0][1].s = v; add(6, `s = ${v}. Only the frame of main is left.`); return L }, heap: () => { const L = [], st = [['main', { a: '?', b: '?' }]], hp = [], add = (l, t) => L.push({ l, t, st: st.map(([n, v]) => [n, { ...v }]), hp: hp.map(x => ({ ...x })) }); add(6, 'main calls make(3).'); st.push(['make, n = 3', { n: 3, p: '?' }]); add(0, 'Frame for make.'); hp.push({ n: 'block A, 12 bytes', on: 1 }); st[1][1].p = '→ A'; add(1, 'malloc reserves 12 bytes on the heap.'); add(3, 'Return the address. The frame disappears, the block stays.'); st.pop(); st[0][1].a = '→ A'; add(6, 'a points to block A.'); st.push(['make, n = 5', { n: 5, p: '→ B' }]); hp.push({ n: 'block B, 20 bytes', on: 1 }); add(1, 'A second block.'); st.pop(); st[0][1].b = '→ B'; add(7, 'b points to block B.'); hp[0].on = 0; add(8, 'free releases block A. The variable a still contains the old address: a dangling pointer.'); st[0][1].a = '→ B'; add(9, 'Now both point to B.'); st.pop(); add(10, 'main returns. Nobody has freed block B: a <b>leak</b>. (The kernel takes all memory back when the process ends.)'); return L } };
+  const box = H('div', { class: 'duo' }), code = H('ol', { class: 'src' }); u.stage.append(box); const s = u.svg(380, 330); s.classList.remove('wide'); box.append(code, s);
+  const draw = f => { code.replaceChildren(...src[k].map((c, i) => H('li', { class: i === f.l ? 'now' : '' }, c))); s.replaceChildren(); lab2(s, 100, 20, 'Stack', { 'font-weight': 700 }); f.st.forEach(([n, v], i) => { const top = i === f.st.length - 1; box2(s, 8, 32 + i * 58, 190, 52, { fill: top ? 'var(--tint2)' : 'var(--bg)' }); lab2(s, 18, 52 + i * 58, n, { 'text-anchor': 'start', 'font-weight': 700, 'font-size': 14 }); lab2(s, 18, 74 + i * 58, Object.entries(v).map(([a, b]) => `${a} = ${b}`).join(',  '), { 'text-anchor': 'start', 'font-size': 14, style: 'font-family:var(--mono);fill:var(--ink)' }) }); if (k === 'heap') { lab2(s, 292, 20, 'Heap', { 'font-weight': 700 }); f.hp.forEach((b, i) => cell(s, 214, 32 + i * 58, 158, 52, b.n, b.on ? 'c' : 'o', { size: 14 })) } else lab2(s, 292, 60, 'grows with each call', { 'font-size': 14, style: 'fill:var(--soft)' }); u.say(f.t) };
+  u.select('Program', [['rec', 'Recursion'], ['heap', 'Stack and heap']], v => { k = v; st.load(F[v]()) }); const st = u.steps(F.rec(), draw, 1400); st.go(7)
+};
+
+// ---------- data structures ----------
+W.ring = u => {
+  const N = 8, w = 420, h = 330, s = u.svg(w, h); s.style.maxWidth = '480px'; let head = 0, tail = 0, buf = Array(N).fill(''), n = 0; const draw = m => { s.replaceChildren(); for (let i = 0; i < N; i++) { const a = i / N * 2 * PI - PI / 2, a2 = (i + 1) / N * 2 * PI - PI / 2, P = (r, t) => pol(w / 2, h / 2, r, t).map(v => v.toFixed(1)).join(' '), full = tail - head > ((i - head % N + N) % N), am = (a + a2) / 2; s.append(G('path', { d: `M${P(138, a)}A138 138 0 0 1 ${P(138, a2)}L${P(76, a2)}A76 76 0 0 0 ${P(76, a)}Z`, fill: full ? 'var(--a)' : 'var(--bg)', stroke: 'var(--ink)', 'stroke-width': 2 })); const [x, y] = pol(w / 2, h / 2, 107, am); lab2(s, x, y + 6, full ? buf[i] : '', { 'font-size': 20, 'font-weight': 700, style: 'fill:var(--on)' }); const [x2, y2] = pol(w / 2, h / 2, 60, am); lab2(s, x2, y2 + 5, i, { 'font-size': 14, style: 'fill:var(--soft)' }) } const ptr = (v, t, c, r) => { const am = (v % N + .5) / N * 2 * PI - PI / 2, [x, y] = pol(w / 2, h / 2, r, am), [x1, y1] = pol(w / 2, h / 2, 142, am); s.append(arrow(x, y, x1, y1, `var(--${c})`, 3)); const [tx, ty] = pol(w / 2, h / 2, r + 14, am); lab2(s, tx, ty + 5, t, { 'font-weight': 700, style: `fill:var(--${c})`, 'text-anchor': Math.cos(am) > .3 ? 'start' : Math.cos(am) < -.3 ? 'end' : 'middle' }) }; const same = head % N === tail % N; ptr(head, same ? 'head, tail' : 'head', 'b', 158); if (!same) ptr(tail, 'tail', 'c', 158); u.say(`<p>head = <b>${head}</b>, tail = <b>${tail}</b>, elements: tail − head = <b>${tail - head}</b> of ${N}${tail === head ? ', empty' : tail - head === N ? ', full' : ''}.</p><p>${m || 'Next insertion at place ' + tail + ' mod 8 = ' + tail % N + '.'}</p>`) };
+  const put = () => { if (tail - head === N) return '<b>Full.</b> put returns false. A producer would have to wait.'; n++; buf[tail % N] = n; tail++; return `put(${n}) at place ${(tail - 1) % N}.` }, get = () => { if (head === tail) return '<b>Empty.</b> get returns false. A consumer would have to wait.'; const v = buf[head % N]; head++; return `get gives ${v}, the oldest element.` }; u.btn('put', () => draw(put()), 'p'); u.btn('get', () => draw(get())); u.btn('Six times put, four times get', () => { let m; for (let i = 0; i < 6; i++) m = put(); for (let i = 0; i < 4; i++) m = get(); draw(m) }); u.btn('Empty it', () => { head = tail = n = 0; draw() }); for (let i = 0; i < 6; i++) put(); for (let i = 0; i < 3; i++) get(); draw()
+};
+W.bheap = u => {
+  const w = nr(u) ? 400 : 640, h = 330, s = u.svg(w, h); let A = [3, 8, 5, 12, 9, 7, 6], mark = [], msg = ''; const draw = () => { s.replaceChildren(); const n = A.length, pos = i => { const d = Math.floor(Math.log2(i + 1)), k = i + 1 - 2 ** d; return [(k + .5) / 2 ** d * w, 34 + d * 62] }; for (let i = 1; i < n; i++) { const [x1, y1] = pos(i), [x2, y2] = pos((i - 1) >> 1); s.append(G('line', { x1, y1, x2, y2, stroke: 'var(--soft)', 'stroke-width': 2 })) } A.forEach((v, i) => { const [x, y] = pos(i), on = mark.includes(i); s.append(G('circle', { cx: x, cy: y, r: w < 500 && i > 6 ? 17 : 20, fill: on ? 'var(--a)' : 'var(--bg)', stroke: 'var(--ink)', 'stroke-width': 2 })); lab2(s, x, y + 6, v, { 'font-size': 17, 'font-weight': 700, style: `fill:var(--${on ? 'on' : 'ink'})` }) }); const c = Math.min(42, (w - 10) / 15); for (let i = 0; i < 15; i++) { cell(s, 5 + i * c, 268, c - 3, 34, A[i] ?? '', i < n ? (mark.includes(i) ? 'a' : '') : 'o', { size: c < 30 ? 13 : 16, bold: 1 }); lab2(s, 5 + i * c + c / 2 - 1, 320, i, { 'font-size': 13, style: 'fill:var(--soft)' }) } u.say(msg || `${n} elements. The smallest, ${A[0] ?? 'none'}, is at place 0. Children of place i: 2i + 1 and 2i + 2.`) };
+  const ins = v => { if (A.length >= 15) { msg = 'The picture has room for 15 elements.'; mark = []; return draw() } A.push(v); let i = A.length - 1, c = 0; mark = [i]; while (i && A[(i - 1) >> 1] > A[i]) { const p = (i - 1) >> 1;[A[i], A[p]] = [A[p], A[i]]; i = p; mark.push(i); c++ } msg = `Inserted ${v} at the end, then ${c ? c + ` exchange${c > 1 ? 's' : ''} with the parent` : 'nothing to do: the parent is not larger'}.`; draw() }, pop = () => { if (!A.length) return; const m = A[0], l = A.pop(); mark = []; let c = 0; if (A.length) { A[0] = l; let i = 0; mark = [0]; for (; ;) { let k = 2 * i + 1; if (k >= A.length) break; if (k + 1 < A.length && A[k + 1] < A[k]) k++; if (A[k] >= A[i]) break;[A[i], A[k]] = [A[k], A[i]]; i = k; mark.push(i); c++ } } msg = `Removed ${m}. ${A.length ? `The last element moved to place 0, then ${c} exchange${c === 1 ? '' : 's'} with the smaller child.` : 'The heap is empty.'}`; draw() };
+  const I = u.text('Number', '4', () => { }, 'number'); u.btn('Insert', () => { const v = Math.round(+I.value); if (!isFinite(v) || Math.abs(v) > 999) { msg = 'A whole number between −999 and 999, please.'; mark = []; return draw() } ins(v); I.value = 1 + Math.floor(Math.random() * 30) }, 'p'); u.btn('Remove the smallest', pop); draw()
+};
+
+// ---------- a small processor ----------
+W.cpu = u => {
+  const EX = { add: '0: LOAD 10\n1: ADD 11\n2: STORE 12\n3: HALT\n10: 25\n11: 17', mul: '0: LOAD 10\n1: JZERO 8\n2: SUB 13\n3: STORE 10\n4: LOAD 12\n5: ADD 11\n6: STORE 12\n7: JUMP 0\n8: HALT\n10: 6\n11: 7\n12: 0\n13: 1', loop: '0: LOAD 10\n1: ADD 11\n2: STORE 10\n3: JUMP 0\n10: 0\n11: 1' }, OPS = ['LOAD', 'STORE', 'ADD', 'SUB', 'SET', 'JUMP', 'JZERO', 'HALT']; let M, pc, acc, z, n, halt, last, wr, err;
+  const ta = H('textarea', { rows: 13, 'aria-label': 'Program', spellcheck: 'false' }), box = H('div', { class: 'duo' }), right = H('div'); ta.value = EX.mul; u.stage.append(box); box.append(H('div', { class: 'ed' }, H('p', {}, 'Program and data (edit me)'), ta), right); const s = u.svg(380, 350); s.classList.remove('wide'); right.append(s);
+  const load = () => { M = Array(16).fill(null); err = ''; for (const l of ta.value.split('\n')) { if (!l.trim()) continue; const m = l.trim().match(/^(\d+)\s*:\s*(?:(-?\d+)|([A-Za-z]+)(?:\s+(-?\d+))?)$/); if (!m || +m[1] > 15) { err = `I cannot read the line "${l.trim()}". Write for example "3: ADD 11" or "10: 25", with cells 0 to 15.`; break } if (m[2] !== undefined) M[+m[1]] = clamp(+m[2], -99999, 99999); else { const op = m[3].toUpperCase(); if (!OPS.includes(op) || (op !== 'HALT' && m[4] === undefined) || (op !== 'SET' && op !== 'HALT' && !(+m[4] >= 0 && +m[4] <= 15))) { err = `Unknown instruction in "${l.trim()}".`; break } M[+m[1]] = [op, +(m[4] || 0)] } } pc = 0; acc = 0; z = true; n = 0; halt = !!err; last = -1; wr = -1; draw(err || 'Ready. PC is 0.') };
+  const step = quiet => { if (halt) return; const I = M[pc]; last = pc; wr = -1; if (!Array.isArray(I)) { halt = true; return draw(`Cell ${pc} does not contain an instruction. A real processor would raise an exception.`) } const [op, a] = I, v = Array.isArray(M[a]) ? 0 : M[a] ?? 0; pc = (pc + 1) % 16; let t = ''; if (op === 'LOAD') { acc = v; t = `ACC ← cell ${a} = ${acc}` } if (op === 'ADD') { acc = clamp(acc + v, -99999, 99999); t = `ACC ← ACC + cell ${a} = ${acc}` } if (op === 'SUB') { acc = clamp(acc - v, -99999, 99999); t = `ACC ← ACC − cell ${a} = ${acc}` } if (op === 'SET') { acc = a; t = `ACC ← ${a}` } if (op === 'STORE') { M[a] = acc; wr = a; t = `cell ${a} ← ACC = ${acc}` } if (op === 'JUMP') { pc = a; t = `PC ← ${a}` } if (op === 'JZERO') { t = acc === 0 ? `ACC is 0: PC ← ${a}` : 'ACC is not 0: go on with the next instruction'; if (acc === 0) pc = a } if (op === 'HALT') { halt = true; pc = last; t = 'The processor stops.' } z = acc === 0; n++; if (!quiet || halt) draw(`Step ${n}: <b>${op}${op === 'HALT' ? '' : ' ' + a}</b>. ${minus(t)}`) };
+  const draw = m => { s.replaceChildren();[['PC', pc], ['ACC', acc], ['zero', z ? 'yes' : 'no']].forEach(([t, v], i) => { lab2(s, 8 + i * 124, 18, t, { 'text-anchor': 'start', 'font-weight': 700, 'font-size': 14 }); cell(s, 8 + i * 124, 26, 112, 36, minus(v), 't', { bold: 1, size: 18, mono: 1 }) }); for (let i = 0; i < 16; i++) { const x = 8 + (i >> 3) * 186, y = 82 + (i % 8) * 33, v = M[i], ins = Array.isArray(v); lab2(s, x + 16, y + 20, i, { 'font-size': 14, style: 'fill:var(--soft)', 'text-anchor': 'end' }); cell(s, x + 24, y, 150, 29, v === null ? '' : ins ? v[0] + (v[0] === 'HALT' ? '' : ' ' + v[1]) : minus(v), i === pc && !halt ? 'a' : i === wr ? 'b' : v === null ? 'o' : '', { mono: 1, size: 14, bold: i === pc }) } u.say(m) };
+  ta.addEventListener('input', load); u.select('Program', [['mul', 'Multiply by repeated addition'], ['add', 'Add two numbers'], ['loop', 'An endless loop']], v => { ta.value = EX[v]; load() }); u.btn('Step', () => step(), 'p'); u.btn('Run', () => { let k = 0; while (!halt && k++ < 1000) step(true); if (!halt) draw(`<b>After 1000 steps the timer interrupted the program.</b> PC is ${pc}, ACC is ${acc}. The kernel would save both and choose another process. Press Run to continue.`) }); u.btn('Start again', load); load()
+};
+W.cache = u => {
+  const N = 16, L = 8, w = 460, h = 420, s = u.svg(w, h), c = 25; s.style.maxWidth = '520px'; let ord = 'row', T, cells = [];
+  const seq = () => { const Q = []; if (ord === 'row') for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) Q.push([i, j]); else if (ord === 'col') for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) Q.push([i, j]); else if (ord === 'blk') for (let a = 0; a < N; a += 8) for (let b = 0; b < N; b += 8) for (let j = b; j < b + 8; j++) for (let i = a; i < a + 8; i++) Q.push([i, j]); else { const r = rng(5); for (let k = 0; k < N * N; k++) Q.push([Math.floor(r() * N), Math.floor(r() * N)]) } return Q };
+  const sim = () => { const C = []; let miss = 0; T = [{ C: [], miss: 0, k: 0 }]; seq().forEach(([i, j], k) => { const l = i * 2 + (j >> 3), p = C.indexOf(l), hit = p >= 0; if (hit) C.splice(p, 1); else { miss++; if (C.length >= S.v) C.shift() } C.push(l); T.push({ C: [...C], miss, k: k + 1, at: [i, j], hit }) }) };
+  s.append(...Array.from({ length: N * N }, (_, k) => { const e = G('rect', { x: 24 + (k % N) * c, y: 8 + Math.floor(k / N) * c, width: c - 2, height: c - 2, rx: 3, stroke: 'var(--line)' }); cells.push(e); return e })); for (let i = 0; i < N; i += 1) lab2(s, 14, 26 + i * c, i, { 'font-size': 12, style: 'fill:var(--soft)' });
+  const draw = t => { const q = T[t]; cells.forEach((e, k) => { const i = Math.floor(k / N), j = k % N, l = i * 2 + (j >> 3), on = q.C.includes(l), now = q.at && q.at[0] === i && q.at[1] === j; e.setAttribute('fill', now ? (q.hit ? 'var(--c)' : 'var(--b)') : on ? 'var(--a)' : 'var(--bg)'); e.setAttribute('fill-opacity', now ? 1 : on ? .45 : 1) }); const A = 1 + q.miss / Math.max(1, q.k) * 100; u.say(`<p>${q.k} accesses, <b>${q.miss} misses</b>, hit rate ${pct(q.k ? 1 - q.miss / q.k : 0)}. ${q.at ? `Element (${q.at[0]}, ${q.at[1]}): ${q.hit ? 'hit' : 'miss'}.` : ''}</p><p>With 1 ns for the cache and 100 ns for a miss: <b>${fx(A, 1)} ns</b> per access on average.</p>`) };
+  let t = 0; const P = u.slider('Access number', 0, N * N, 1, N * N, v => { run.stop(); t = v; draw(t) }), S = u.slider('Size of the cache in lines of 8 elements', 1, 32, 1, 8, () => { sim(); draw(P.v) }); u.select('Order', [['row', 'Row by row'], ['col', 'Column by column'], ['blk', 'By columns, in blocks of 8 × 8'], ['rnd', 'At random']], v => { ord = v; sim(); P.v = N * N; draw(N * N) }); const run = u.loop(dt => { t = Math.min(N * N, t + dt / 40); P.v = Math.floor(t); draw(P.v); if (t >= N * N) run.stop() }); u.btn('Play', () => { t = 0; if (calm) { P.v = N * N; draw(N * N) } else run.start() }, 'p'); sim(); draw(N * N)
+};
+W.irq = u => {
+  const nw = nr(u), w = nw ? 400 : 640, h = 250, s = u.svg(w, h); const draw = () => { const d = D.v, c = C.v, poll = M.value === 'poll', st = 1, T = 60, x0 = nw ? 62 : 80, X = t => x0 + t / T * (w - x0 - 8); s.replaceChildren(); let t = 0, useful = 0, over = 0, n = 0; const lane = (y, t0, t1, c2, o = 1) => { if (t0 < T) s.append(G('rect', { x: X(t0), y, width: Math.max(.8, X(Math.min(T, t1)) - X(t0) - .6), height: 42, fill: c2, opacity: o })) }; lab2(s, x0 - 8, 56, 'CPU', { 'text-anchor': 'end', 'font-weight': 700 }); lab2(s, x0 - 8, 136, 'Device', { 'text-anchor': 'end', 'font-weight': 700, 'font-size': 14 }); while (t < T) { const a = t; lane(28, a, a + st, 'var(--b)'); const e = a + st + d; lane(108, a + st, e, 'var(--c)'); n++; if (poll) { lane(28, a + st, e, 'var(--soft)', .5); over += Math.min(T, e) - a; t = e } else { lane(28, a + st, e, 'var(--a)'); lane(28, e, e + c, 'var(--b)'); useful += Math.max(0, Math.min(T, e) - Math.min(T, a + st)); over += st + Math.max(0, Math.min(T, e + c) - Math.min(T, e)); t = e + c } } for (let i = 0; i <= 6; i++) lab2(s, X(i * 10), 176, i * 10, { 'font-size': 13, style: 'fill:var(--soft)' }); lab2(s, (x0 + w) / 2, 196, 'time in µs', { 'font-size': 13, style: 'fill:var(--soft)' });[['a', 'useful work', 1], ['b', 'start and interrupt', 1], ['soft', 'asking “ready?”', .5], ['c', 'device busy', 1]].forEach(([k, l, o], i) => { const x = nw ? (i % 2) * 190 + 10 : 20 + i * 155, y = nw ? 210 + (i >> 1) * 22 : 222; s.append(G('rect', { x, y, width: 16, height: 14, fill: `var(--${k})`, opacity: o })); lab2(s, x + 22, y + 12, l, { 'text-anchor': 'start', 'font-size': 14 }) }); const per = st + d + (poll ? 0 : c), ut = poll ? 0 : d / per; u.say(`<p>One operation every <b>${fx(per, 1)} µs</b>, ${big(1e6 / per)} per second. Useful work for other programs: <b>${pct(ut, 0)}</b> of the time.</p><p>${poll ? (c > d ? 'Here polling is the better choice: an interrupt would cost more than the waiting.' : 'The processor waits all the time. Compare with interrupts.') : c > d ? 'The interrupts cost more time than the waiting would. A fast device should be polled.' : 'While the device works, the processor does something else.'}</p>`) };
+  const M = u.select('Method', [['irq', 'Interrupts'], ['poll', 'Polling']], () => draw()), D = u.slider('The device needs', .5, 30, .5, 10, () => draw(), x => fx(x, 1) + ' µs'), C = u.slider('An interrupt costs', .5, 5, .5, 1.5, () => draw(), x => fx(x, 1) + ' µs'); draw()
+};
+W.callstack = u => {
+  const P = ['mov  eax, 1', 'cmp  rdi, 1', 'jle  .L5', 'push rbx', 'mov  rbx, rdi', 'lea  rdi, -1[rdi]', 'call fact', 'imul rax, rbx', 'pop  rbx', 'ret', '.L5: ret'], TX = ['the result for n ≤ 1', 'compare n with 1', '', 'rbx belongs to the caller: save it', 'keep n', 'argument n − 1', 'push the return address and jump', 'multiply the result with n', 'restore rbx', 'pop the return address and jump there', 'n ≤ 1: return at once'], F = []; let R = { rax: '?', rbx: '?', rdi: 3 }, st = [['back to main', 1]], pc = 0, le = false;
+  F.push({ pc: -1, R: { ...R }, st: st.map(x => [...x]), t: 'main has called fact(3). The argument is in rdi, the return address is on the stack.' }); for (let k = 0; k < 60; k++) { const i = pc; let t = TX[i]; if (i === 0) R.rax = 1; if (i === 1) le = R.rdi <= 1; if (i === 2) { t = le ? `${R.rdi} ≤ 1: jump to .L5` : `${R.rdi} > 1: go on`; pc = le ? 9 : 2 } if (i === 3) st.push([`saved rbx = ${R.rbx}`, 0, R.rbx]); if (i === 4) R.rbx = R.rdi; if (i === 5) R.rdi -= 1; if (i === 6) { st.push(['back to imul', 1]); pc = -1 } if (i === 7) R.rax = R.rax * R.rbx; if (i === 8) R.rbx = st.pop()[2]; let end = false; if (i === 9 || i === 10) { const q = st.pop(); if (q[0] === 'back to main') end = true; pc = 6 } pc++; F.push({ pc: i, R: { ...R }, st: st.map(x => [...x]), t: P[i].replace('.L5: ', '') + ': ' + t }); if (end) { F[F.length - 1].t += '. <b>Back in main with rax = 6.</b>'; break } }
+  const box = H('div', { class: 'duo' }), code = H('ol', { class: 'src' }); u.stage.append(box); const s = u.svg(380, 330); s.classList.remove('wide'); box.append(code, s);
+  const draw = f => { code.replaceChildren(...P.map((c, i) => H('li', { class: i === f.pc ? 'now' : '' }, c))); s.replaceChildren();['rdi', 'rbx', 'rax'].forEach((r, i) => { lab2(s, 10 + i * 122, 18, r, { 'text-anchor': 'start', 'font-weight': 700, 'font-size': 14 }); cell(s, 10 + i * 122, 26, 112, 34, f.R[r], 't', { bold: 1, mono: 1, size: 17 }) }); lab2(s, 10, 90, 'Stack (grows downwards)', { 'text-anchor': 'start', 'font-size': 14, 'font-weight': 700 }); f.st.forEach(([t, a], i) => cell(s, 10, 100 + i * 34, 210, 30, t, a ? 'a' : '', { size: 14, mono: 1 })); if (f.st.length) { const y = 115 + (f.st.length - 1) * 34; s.append(arrow(290, y, 226, y, 'var(--b)', 3)); lab2(s, 296, y + 5, 'rsp', { 'text-anchor': 'start', 'font-weight': 700, style: 'fill:var(--b)' }) } u.say(f.t) };
+  u.steps(F, draw, 900).go(13)
+};
+W.pipe = u => {
+  const IN = { fruit: ['pear', 'apple', 'fig', 'apple', 'plum', 'fig', 'apple', 'date', 'kiwi', 'fig'], log: ['10:01 ok  /home', '10:01 error /pay', '10:02 ok  /home', '10:03 error /cart', '10:03 ok  /help', '10:04 error /pay', '10:05 ok  /cart', '10:06 error /pay'], num: ['10', '9', '100', '33', '7', '9', '250', '10'] }, F = { none: ['(nothing)', x => x], sort: ['sort', x => [...x].sort()], sortn: ['sort -n', x => [...x].sort((a, b) => (parseFloat(a) || 0) - (parseFloat(b) || 0) || (a < b ? -1 : 1))], sortr: ['sort -rn', x => [...x].sort((a, b) => (parseFloat(b) || 0) - (parseFloat(a) || 0) || (a < b ? 1 : -1))], uniq: ['uniq', x => x.filter((v, i) => v !== x[i - 1])], uniqc: ['uniq -c', x => { const o = []; for (const v of x) o.length && o[o.length - 1][1] === v ? o[o.length - 1][0]++ : o.push([1, v]); return o.map(([n, v]) => n + ' ' + v) }], grep: ['grep error', x => x.filter(v => v.includes('error'))], grepa: ['grep a', x => x.filter(v => v.includes('a'))], cut: ["awk '{print $3}'", x => x.map(v => v.trim().split(/\s+/)[2] || '')], head: ['head -n 3', x => x.slice(0, 3)], tail: ['tail -n 2', x => x.slice(-2)], wc: ['wc -l', x => [String(x.length)]], tr: ['tr a-z A-Z', x => x.map(v => v.toUpperCase())] }; let inp = 'fruit', St = ['sort', 'uniqc', 'sortr', 'none']; const box = H('div', { class: 'pipes' }); u.stage.append(box);
+  const draw = () => { let x = IN[inp]; const C = [H('div', {}, H('p', {}, 'input'), H('pre', {}, x.join('\n')))]; for (const k of St) { if (k === 'none') continue; x = F[k][1](x); C.push(H('div', {}, H('p', {}, '| ' + F[k][0]), H('pre', {}, x.join('\n') || '(no line)'))) } box.replaceChildren(...C); u.say(`<code>${esc(`cat ${inp}.txt` + St.filter(k => k !== 'none').map(k => ' | ' + F[k][0]).join(''))}</code>`) }, S = []; const I = u.select('Input', [['fruit', 'fruit.txt'], ['log', 'log.txt'], ['num', 'num.txt']], v => { inp = v; draw() }); for (let i = 0; i < 4; i++) { const e = u.select('Program ' + (i + 1), Object.entries(F).map(([k, v]) => [k, v[0]]), v => { St[i] = v; draw() }); e.value = St[i]; S.push(e) } const set = (a, L) => { inp = a; I.value = a; St = L; S.forEach((e, i) => e.value = L[i]); draw() }; u.btn('Most frequent fruit', () => set('fruit', ['sort', 'uniqc', 'sortr', 'head'])); u.btn('Which page has most errors?', () => set('log', ['grep', 'cut', 'sort', 'uniqc'])); u.btn('Forgetting to sort', () => set('fruit', ['uniqc', 'none', 'none', 'none'])); draw()
+};
+W.expavg = u => {
+  const K = { change: [6, 4, 6, 4, 13, 13, 13, 12, 14, 13, 5, 4, 5, 6], calm: [8, 7, 8, 9, 8, 8, 7, 9, 8, 8, 7, 8, 9, 8], spike: [4, 5, 4, 4, 18, 4, 5, 4, 4, 5, 4, 17, 4, 4], ramp: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }; let k = 'change'; const nw = nr(u), w = nw ? 400 : 640, h = 290, s = u.svg(w, h); const draw = () => { const T = K[k], a = A.v, P = [I.v]; T.forEach((t, i) => P.push(a * t + (1 - a) * P[i])); s.replaceChildren(); const m = 20; bars(s, [16, 10, w - 32, h - 46], T.map(v => [{ v, c: 'a', o: .8 }]), m, i => i + 1); const bw = (w - 32) / T.length, Y = v => 10 + (h - 46) * (1 - v / m); s.append(G('path', { d: T.map((_, i) => `${i ? 'L' : 'M'}${16 + i * bw + 3} ${Y(P[i])}L${16 + (i + 1) * bw - 3} ${Y(P[i])}`).join(''), fill: 'none', stroke: 'var(--b)', 'stroke-width': 4 })); lab2(s, w / 2, h - 2, 'number of the burst', { 'font-size': 13, style: 'fill:var(--soft)' }); const e = T.reduce((q, t, i) => q + Math.abs(t - P[i]), 0) / T.length; u.say(`Bars: measured. Red: the prediction made before. Next prediction ${T0(P[T.length])}, average error <b>${fx(e)}</b> ms. Weights of the last values: ${[0, 1, 2, 3].map(i => fx(a * (1 - a) ** i, 3)).join(', ')}, …`) }, T0 = x => `<b>${fx(x, 1)}</b> ms`;
+  u.select('Process', [['change', 'Changes its behaviour'], ['calm', 'Steady'], ['spike', 'Rare long bursts'], ['ramp', 'Gets slower and slower']], v => { k = v; draw() }); const A = u.slider('α', 0, 1, .05, .5, () => draw(), x => fx(x)), I = u.slider('First guess', 0, 20, .5, 10, () => draw(), x => fx(x, 1)); u.btn('Best α for these data', () => { let b = 0, m = 1e9; for (let q = 0; q <= 20; q++) { let p = I.v, e = 0; for (const t of K[k]) { e += Math.abs(t - p); p = q / 20 * t + (1 - q / 20) * p } if (e < m - 1e-12) { m = e; b = q / 20 } } A.v = b; draw() }, 'p'); draw()
+};
+
+}</script>
+<script>window.UNITS=[["Bits and C",["units","cbasics","pointers","heap","structs"]],["The machine",["machine","memory","devices","asm"]],["Tools and calculations",["shell","averages","ready"]]];boot("ospre");if(location.protocol==='file:')document.querySelectorAll('a[data-dir]').forEach(a=>a.href+='index.html')</script>
+</body></html>
