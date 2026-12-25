@@ -176,7 +176,7 @@ for n in (2, 3, 4):
     names = "ABCD"[:n]; t = {x: 10 ** i for i, x in enumerate(names)}; O = set(permutations(names * 2)); good = sum(run(o, t, 10000) == 10000 - sum(t.values()) for o in O)
     print("n =", n, ":", good, "of", len(O), "orders are right; formula", factorial(n), "of", factorial(2 * n) // 2 ** n)</code></pre></div>
 <aside class="trap"><h3>&quot;The account is protected by the program&quot;</h3><p>Each of the two programs is right. The mistake lies between them, and no test of a single program can find it. This is why the database itself has to take care of it.</p>
-</aside><aside class="use"><h3>Where you meet this again</h3><p>The remedy, transactions, needs nine chapters. Before that comes the question how data are described well, and how a question about millions of rows is answered in a blink.</p>
+</aside><aside class="use"><h3>Where you meet this again</h3><p>The remedy, transactions, has six chapters of its own. Before that comes the question how data are described well, and how a question about millions of rows is answered in a blink.</p>
 </aside><h2 id="intro-5">Problems</h2>
 <div class="prob"><h3>Problem 1.1</h3><p>Name for each trouble of the table the part of a DBMS that removes it.</p>
 <details><summary>Show solution</summary><p>Same fact twice: design with normal forms, and constraints. New programs: query language and optimiser. Several users: transaction manager. Stop in the middle: log and recovery. Everybody sees everything: rights and views.</p>
@@ -214,7 +214,7 @@ for n in (2, 3, 4):
 <header><p class="n">Chapter 2 of 32</p><h1>Relations and their algebra</h1>
 <nav class="secs scroll" aria-label="Sections"><a href="#relation-1">Tables as sets</a><a href="#relation-2">Six operations</a><a href="#relation-3">Division</a><a href="#relation-4">What cannot be done without difference</a><a href="#relation-5">Algebra and logic</a><a href="#relation-6">Problems</a><a href="#relation-7">Quiz</a><a href="#relation-8">Questionnaire</a></nav></header>
 <blockquote>
-<p>Six small operations on tables, put together like Lego, answer every question of ordinary SQL. This is not an accident but a theorem.</p>
+<p>Six small operations on tables, put together like building blocks, answer every question that can be asked with &quot;and&quot;, &quot;or&quot;, &quot;not&quot;, &quot;there is&quot; and &quot;for all&quot;. This is not an accident but a theorem.</p>
 </blockquote>
 <h2 id="relation-1">Tables as sets</h2>
 <section class="box def"><h3>Definition 2.1 <span>Relation</span></h3><p>A <strong>schema</strong> <span class="m">R(A_1,\dots,A_k)</span> names the <strong>attributes</strong> with their domains. A <strong>relation</strong> <span class="m">r</span> over <span class="m">R</span> is a finite <em>set</em> of tuples. <span class="m">t[X]</span> is the part of the tuple <span class="m">t</span> on the attributes <span class="nw"><span class="m">X</span>.</span></p>
@@ -630,7 +630,7 @@ C("create table vehicle(id integer primary key, wheels int, kind text, gears int
 kinds = ["bike"] * 700 + ["truck"] * 300; db.executemany("insert into vehicle values(?,?,?,?,?,?)", [(i, 2, k, 7, None, None) if k == "bike" else (i, 6, k, None, 9, 200) for i, k in enumerate(kinds)])
 empty = C("select avg((gears is null) + (load is null) + (motor is null)) from vehicle").fetchone()[0]; print("empty fields per row: %.2f, formula %.2f" % (empty, 3 - .7 * 1 - .3 * 2))
 try: C("insert into vehicle values(5000, 2, 'bike', 7, 3, null)")
-except sqlite3.IntegrityError as e: print("a bicycle with a load is refused")</code></pre></div>
+except sqlite3.IntegrityError: print("a bicycle with a load is refused")</code></pre></div>
 <aside class="trap"><h3>Numbers that mean something</h3><p>A key like the registration number of a car changes when the car is sold into another state. Then all references must be changed. Use a number without meaning (a surrogate key) as identity, and give the meaningful one a <code>unique</code> condition.</p>
 </aside><aside class="use"><h3>Where you meet this again</h3><p>Documents (JSON) are the grandchildren of the object idea: one nested value for one thing. They are fast if the thing is always needed as a whole, and awkward if a question goes across many things.</p>
 </aside><h2 id="eer-5">Problems</h2>
@@ -1263,7 +1263,7 @@ print("levels for 10^9 keys with F = 580 and 69 %% filling: %.2f" % (math.log(1e
 </section><section class="box thm"><h3>Theorem 12.7 <span>False alarms</span></h3><p>After <span class="m">n</span> insertions a foreign key passes with probability about <span class="nw"><span class="m">\big(1-e^{-kn/m}\big)^k</span>.</span> The best choice is <span class="nw"><span class="m">k=\frac mn\ln2</span>,</span> and then it is <span class="nw"><span class="m">2^{-k}=0.6185^{\,m/n}</span>.</span></p>
 </section><details class="proof"><summary>Proof</summary><p>A given bit stays 0 through <span class="m">kn</span> random choices with probability <span class="m">(1-\frac1m)^{kn}\approx e^{-kn/m}=:q</span>. A foreign key passes if its <span class="m">k</span> bits are all 1: about <span class="nw"><span class="m">(1-q)^k</span>.</span> With <span class="m">k=-\frac mn\ln q</span> the logarithm is <span class="nw"><span class="m">-\frac mn\ln q\ln(1-q)</span>.</span> The product <span class="m">\ln q\ln(1-q)</span> is symmetric in <span class="m">q</span> and <span class="m">1-q</span> and largest at <span class="nw"><span class="m">q=\frac12</span>.</span> So <span class="nw"><span class="m">k=\frac mn\ln2</span>,</span> and the probability is <span class="nw"><span class="m">2^{-k}</span>.</span></p>
 <p class="qed" aria-label="End of proof">∎</p></details><p>With 10 bits per key: <span class="m">k=7</span> and 0.8 %. For any size of the keys!</p>
-<div class="code"><button class="copy">Copy</button><pre><code>import random, math, hashlib
+<div class="code"><button class="copy">Copy</button><pre><code>import math, hashlib
 def bloom(n, bits, k, tests=20000):
     m = n * bits; A = bytearray(m); H = lambda x: [int.from_bytes(hashlib.blake2b(b"%d" % x, digest_size=8, salt=b"%d" % i).digest(), "big") % m for i in range(k)]
     for x in range(n):
@@ -1335,7 +1335,7 @@ for T in (4, 10):
 </section><details class="proof"><summary>Proof</summary><p>After pass 0 there are <span class="m">\lceil N/B\rceil</span> runs. Each merge pass divides their number by <span class="m">B-1</span> (rounded up). It ends when one run is left: after the smallest <span class="m">j</span> with <span class="m">(B-1)^j\ge\lceil N/B\rceil</span> passes.</p>
 <p class="qed" aria-label="End of proof">∎</p></details><section class="box prop"><h3>Proposition 13.3 <span>Two passes are nearly always enough</span></h3><p>With <span class="m">B</span> pages one sorts a table of up to about <span class="m">B^2</span> pages in two passes.</p>
 </section><details class="proof"><summary>Proof</summary><p><span class="m">\lceil N/B\rceil\le B-1</span> means <span class="nw"><span class="m">N\le B(B-1)</span>.</span></p>
-<p class="qed" aria-label="End of proof">∎</p></details><p>With 1 GB of memory and pages of 8 KiB, <span class="nw"><span class="m">B=131\,072</span>:</span> up to 137 TB in two passes. (In practice one reads several pages of each run at once, which lowers this number, but it stays huge.)</p>
+<p class="qed" aria-label="End of proof">∎</p></details><p>With 1 GiB of memory and pages of 8 KiB, <span class="nw"><span class="m">B=131\,072</span>:</span> up to about 140 TB in two passes. (In practice one reads several pages of each run at once, which lowers this number, but it stays huge.)</p>
 <h2 id="ops-2">Joining</h2>
 <p>Tables <span class="m">R</span> with <span class="m">M</span> pages and <span class="m">S</span> with <span class="m">N</span> pages, <span class="nw"><span class="m">M\le N</span>.</span> Costs in page reads and writes, without writing the result:</p>
 <div class="scroll"><table>
@@ -1388,7 +1388,7 @@ for T in (4, 10):
 <h2 id="ops-4">The machine that runs the plan</h2>
 <section class="box def"><h3>Definition 13.6 <span>Iterator model</span></h3><p>Each operator offers <code>next()</code> and returns one row. The upper operator calls the lower ones. So rows flow through the plan without being stored: <strong>pipelining</strong>.</p>
 </section><p>Sorting and the building phase of a hash join must read all their input before they give the first row: they <strong>break</strong> the pipeline. Everything between two breaks runs through in one go.</p>
-<p><code>next()</code> for a billion rows means a billion calls. Two remedies: <strong>vectorised</strong> execution returns a block of about 1000 values per call, and <strong>compiled</strong> execution translates the plan into a program with simple loops. Both are ten to a hundred times faster on data in memory.</p>
+<p><code>next()</code> for a billion rows means a billion calls. Two remedies: <strong>vectorised</strong> execution returns a block of about 1000 values per call, and <strong>compiled</strong> execution translates the plan into a program with simple loops. On data in memory both are often ten times faster or more.</p>
 <div class="code"><button class="copy">Copy</button><pre><code>import heapq, math, random
 def sort_ext(data, page, B):                                               # memory: B pages; counts page transfers
     io = [0]; n = math.ceil(len(data) / page); runs = [sorted(data[i:i + page * B]) for i in range(0, len(data), page * B)]; passes = 1; io[0] += 2 * n
@@ -1645,7 +1645,7 @@ for name, f in rules.items(): bad = sum(not f(bag(8, 2, 4), bag(8, 2, 4)) for _ 
 </section><details class="proof"><summary>Proof</summary><p>The estimates are multiplied, and so are their errors. They need not cancel: with correlated columns they usually all point in the same direction (too small).</p>
 <p class="qed" aria-label="End of proof">∎</p></details><p>With <span class="m">q=2</span> and seven joins this is a factor of 128. An optimiser that believes &quot;3 rows&quot; chooses nested loops, and then 400 000 rows arrive.</p>
 <p><strong>Remedies</strong>: statistics on pairs of columns, samples of the data on which conditions are tried out, plans that check the numbers while running and change their mind (adaptive execution), and learning from earlier queries.</p>
-<div class="code"><button class="copy">Copy</button><pre><code>import math, random, hashlib, bisect
+<div class="code"><button class="copy">Copy</button><pre><code>import random, hashlib, bisect
 random.seed(2); n = 50000; col = sorted(min(int(random.paretovariate(1.1) * 10), 10 ** 6) for _ in range(n)); lo, hi = col[0], col[-1]
 def width(b, c):
     w = (hi - lo) / b; H = [0] * b
@@ -1723,7 +1723,7 @@ cars = [("Honda", "Civic")] * 10 + [("Honda", "City")] * 40 + [("Other", "x%d" %
 <p><strong>Products.</strong> Sets that are not connected by a condition only give products. Most systems leave them out. This saves time and is nearly always right. (Two tiny tables that are both joined with a huge one are the exception.)</p>
 <p><strong>Left-deep trees</strong> need only <span class="m">n2^{n-1}</span> steps, and every join has a base table on one side. But bushy trees can be much better if several joins make the data small.</p>
 <section class="box thm"><h3>Theorem 16.5 <span>Ibaraki and Kameda</span></h3><p>To find the cheapest join order is NP-hard in general.</p>
-</section><p>For special shapes it is easy: if the conditions form a tree and one looks for left-deep trees without products, there is an algorithm with <span class="m">O(n\log n)</span> steps (IKKBZ). For the general case with many tables one uses <strong>greedy</strong> methods (always join the pair with the smallest result), random walks through the plans, or genetic algorithms.</p>
+</section><p>For special shapes it is easy: if the conditions form a tree and one looks for left-deep trees without products, there is an algorithm with <span class="m">O(n^2)</span> steps (IKKBZ). For the general case with many tables one uses <strong>greedy</strong> methods (always join the pair with the smallest result), random walks through the plans, or genetic algorithms.</p>
 <div class="code"><button class="copy">Copy</button><pre><code>import math, random
 from itertools import permutations
 def make(n, rng):
@@ -1798,7 +1798,7 @@ print("trees for n = 10: %d, pairs at most %d" % (math.factorial(18) // math.fac
 </blockquote>
 <h2 id="cq-1">Conjunctive queries</h2>
 <section class="box def"><h3>Definition 17.1 <span>Conjunctive query</span></h3><p><span class="m">q(\bar x)\leftarrow R_1(\bar y_1),\dots,R_k(\bar y_k)</span>: selections with &quot;=&quot;, joins and projection. All variables that are not in the head are under &quot;there is&quot;.</p>
-</section><p><code>q(x) ← loan(x, b, y), book(b, t, 'logic')</code>: readers who have borrowed some book on logic. More than nine tenths of all queries of applications have such a core.</p>
+</section><p><code>q(x) ← loan(x, b, y), book(b, t, 'logic')</code>: readers who have borrowed some book on logic. Most queries of ordinary applications have such a core.</p>
 <section class="box def"><h3>Definition 17.2 <span>Containment</span></h3><p><span class="m">q_1\subseteq q_2</span> if <span class="m">q_1(D)\subseteq q_2(D)</span> for every database <span class="nw"><span class="m">D</span>.</span> <strong>Equivalent</strong>: both directions.</p>
 </section><section class="box def"><h3>Definition 17.3 <span>Homomorphism</span></h3><p>A map <span class="m">h</span> from the variables of <span class="m">q_2</span> to the variables and constants of <span class="m">q_1</span> that keeps constants and the head, and maps every atom of <span class="m">q_2</span> to an atom of <span class="nw"><span class="m">q_1</span>.</span></p>
 </section><section class="box thm"><h3>Theorem 17.4 <span>Chandra and Merlin, 1977</span></h3><p><span class="m">q_1\subseteq q_2</span> if and only if there is a homomorphism from <span class="m">q_2</span> to <span class="nw"><span class="m">q_1</span>.</span></p>
@@ -1827,7 +1827,7 @@ print("trees for n = 10: %d, pairs at most %d" % (math.factorial(18) // math.fac
 </section><p>A question can be answered from a view if the view contains the needed rows (containment), the needed columns, and groups that are fine enough: from sums per day one gets sums per month, but not the other way round.</p>
 <section class="box prop"><h3>Proposition 17.11 <span>Maintenance of a join</span></h3><p>For <span class="m">V=R\bowtie S</span> and new rows <span class="nw"><span class="m">\Delta R</span>:</span> <span class="m">V_{\text{new}}=V\cup(\Delta R\bowtie S)</span>.</p>
 </section><details class="proof"><summary>Proof</summary><p><span class="m">(R\cup\Delta R)\bowtie S=(R\bowtie S)\cup(\Delta R\bowtie S)</span>: a pair has its first part in <span class="m">R</span> or in <span class="nw"><span class="m">\Delta R</span>.</span></p>
-<p class="qed" aria-label="End of proof">∎</p></details><div class="code"><button class="copy">Copy</button><pre><code>from itertools import product, combinations
+<p class="qed" aria-label="End of proof">∎</p></details><div class="code"><button class="copy">Copy</button><pre><code>from itertools import product
 import random
 var = lambda t: isinstance(t, str) and t.islower()
 def hom(q2, q1):                                                             # q = (head, atoms); atoms: (relation, term, ...); variables are lower case
@@ -1923,7 +1923,7 @@ print("300 random pairs, contradictions between theorem and data:", bad)</code><
 </section><section class="box thm"><h3>Theorem 18.9</h3><p>For the triangle this takes <span class="m">O\big(\lvert R\rvert+\sqrt{\lvert R\rvert\lvert S\rvert\lvert T\rvert}\big)</span> steps, after the indexes have been built.</p>
 </section><details class="proof"><summary>Proof</summary><p>The work for a pair <span class="m">(a,b)\in R</span> is <span class="m">\min(\deg_S(b),\deg_T(a))\le\sqrt{\deg_S(b)\deg_T(a)}</span>. The sum over all pairs is the one in the proof of the bound.</p>
 <p class="qed" aria-label="End of proof">∎</p></details><figure class="w" data-w="trifig"><figcaption><h3>Two ways to find triangles</h3><p>Choose a graph. The bars compare the rows of a pairwise plan with the steps of the method that takes one variable at a time.</p>
-</figcaption></figure><div class="code"><button class="copy">Copy</button><pre><code>import math, random
+</figcaption></figure><div class="code"><button class="copy">Copy</button><pre><code>import random
 def index(R):
     D = {}
     for x, y in R: D.setdefault(x, set()).add(y)
@@ -1964,7 +1964,7 @@ print("path of four tables, intermediate results:", sizes(P), "after reducing:",
 </details></div><div class="prob"><h3>Problem 18.3</h3><p>Compute <span class="m">r\ltimes s</span> for <span class="m">r=\{(1,a),(2,b),(3,a)\}</span> and <span class="nw"><span class="m">s=\{(a,x),(a,y)\}</span>.</span></p>
 <details><summary>Show solution</summary><p><span class="nw"><span class="m">\{(1,a),(3,a)\}</span>:</span> each tuple once, however many partners it has.</p>
 </details></div><div class="prob"><h3>Problem 18.4</h3><p>Give a bound for the square <span class="m">R(a,b),S(b,c),T(c,d),U(d,a)</span> with <span class="m">N</span> rows each.</p>
-<details><summary>Show solution</summary><p><span class="nw"><span class="m">N^2</span>:</span> choose <span class="m">R</span> and <span class="nw"><span class="m">T</span>,</span> they cover all four variables. (Weights 1, 0, 1, 0.) The complete bipartite case reaches it.</p>
+<details><summary>Show solution</summary><p><span class="nw"><span class="m">N^2</span>:</span> choose <span class="m">R</span> and <span class="nw"><span class="m">T</span>,</span> they cover all four variables. (Weights 1, 0, 1, 0.) It is reached with a single value for <span class="m">a</span> and for <span class="m">c</span> and <span class="m">N</span> values each for <span class="m">b</span> and <span class="nw"><span class="m">d</span>.</span></p>
 </details></div><div class="prob"><h3>Problem 18.5</h3><p>Why does the reduction by semijoins not help for the triangle?</p>
 <details><summary>Show solution</summary><p>In the star with a loop each row takes part in some pair with both neighbours, so nothing is removed, and yet hardly any triangles exist. There is no join tree that would guarantee more.</p>
 </details></div><h2 id="wcoj-4">Quiz</h2>
@@ -2337,7 +2337,6 @@ for name, T in (("two updates of x", [[r("x"), w("x")]] * 2), ("transfer and sum
 <section class="box def"><h3>Definition 21.8 <span>Next-key lock</span></h3><p>Lock in the <strong>index</strong> the entries that were read <em>and the gaps between them</em>. Whoever wants to insert into a gap has to wait.</p>
 </section><p>For trees there is a trick for readers and writers of the index itself: <strong>lock coupling</strong>. Hold the lock on the parent only until the child is locked, and for insertions until the child is known not to split. The schedule is right, although it is not 2PL, because nobody can overtake anybody on the way down.</p>
 <div class="code"><button class="copy">Copy</button><pre><code>import random
-from collections import Counter
 def run(T, rng, policy):
     n = len(T); pos, age, S, X, hist, aborts, commit, dead, rest, now = [0] * n, list(range(n)), {}, {}, [], 0, [], 0, [0] * n, 0
     def release(i):
@@ -2449,8 +2448,8 @@ for policy in ("detect", "wait-die", "wound-wait"):
 <div class="code"><button class="copy">Copy</button><pre><code>import random
 from itertools import permutations
 def run(T, rng, safe):
-    n = len(T); base, comm, start, end, ver, clock = {}, {}, [None] * n, [None] * n, {}, 0; pos, buf, reads, state = [0] * n, [{} for _ in T], [{} for _ in T], ["run"] * n
-    val = {x: [(0, 1, None)] for x in "xy"}; edges = set()                                   # versions: (commit time, value, writer)
+    n = len(T); start, end, clock = [None] * n, [None] * n, 0; pos, buf, reads, state = [0] * n, [{} for _ in T], [{} for _ in T], ["run"] * n
+    val = {x: [(0, 1, None)] for x in "xy"}                                                  # versions: (commit time, value, writer)
     while "run" in state:
         i = rng.choice([k for k in range(n) if state[k] == "run"]); clock += 1
         if start[i] is None: start[i] = clock
@@ -2561,7 +2560,7 @@ for safe in (False, True):
 <p><strong>Copies.</strong> A log protects against a crash, not against a broken disk or a fire. With a copy of the database from Sunday and all logs since then one can restore the state of any moment, also &quot;one minute before somebody deleted the table&quot;.</p>
 <div class="code"><button class="copy">Copy</button><pre><code>import random
 def workload(rng, steps=14):                                                  # strict: a page belongs to one running transaction at a time
-    log, mem, owner, last, live, t = [], {p: 0 for p in "ABCD"}, {}, {}, [], 0; committed = dict(mem); pend = {}; states = [({}, set())]
+    log, mem, owner, live, t, pend = [], {p: 0 for p in "ABCD"}, {}, [], 0, {}
     while len(log) &lt; steps:
         if len(live) &lt; 2 or rng.random() &lt; .2: t += 1; live.append(t); pend[t] = {}
         i = rng.choice(live)
@@ -2880,7 +2879,7 @@ print("join piece by piece finds", local, "of", len(O), "orders")</code></pre></
 <p>The slowest one decides. If 30 % of all rows have the key &quot;unknown&quot;, then with an exchange one of 100 computers gets at least 30 % of the rows.</p>
 <section class="box prop"><h3>Proposition 26.7</h3><p>With <span class="m">N</span> rows, <span class="m">p</span> computers and a most frequent key with <span class="m">m</span> rows the time is at least <span class="m">\max\big(\frac Np,m\big)</span> row steps. So the speed-up is at most <span class="nw"><span class="m">\frac Nm</span>.</span></p>
 </section><p><strong>Remedy</strong>: treat the few frequent keys separately. Their rows of <span class="m">S</span> stay where they are, and the partners in <span class="m">R</span> are sent to all computers. The rest is exchanged as usual.</p>
-<div class="code"><button class="copy">Copy</button><pre><code>import hashlib, math, random
+<div class="code"><button class="copy">Copy</button><pre><code>import hashlib, random
 random.seed(3); H = lambda x, i=0: int.from_bytes(hashlib.blake2b(b"%d/%d" % (x, i), digest_size=8).digest(), "big")
 R = {random.randrange(200000) for _ in range(5000)}; S = [random.randrange(200000) for _ in range(100000)]; k, s = 8, 100; rho = sum(x in R for x in S) / len(S)
 m = 10 * len(R); bits = bytearray(m)
@@ -3075,7 +3074,7 @@ print("probe comes back:", {t: probe(t) for t in wait})</code></pre></div>
 </tr>
 </tbody>
 </table></div>
-<section class="box prop"><h3>Proposition 28.2 <span>Everybody writes everywhere, synchronously: a bad idea</span></h3><p>If each transaction locks its <span class="m">k</span> rows at all <span class="m">N</span> copies, both the length of a transaction and the number of running ones grow with <span class="nw"><span class="m">N</span>.</span> The rate of deadlocks in the whole system grows like <span class="m">N^3</span> to <span class="m">N^5</span> (Gray and others, 1996), depending on what is counted.</p>
+<section class="box prop"><h3>Proposition 28.2 <span>Everybody writes everywhere, synchronously: a bad idea</span></h3><p>If each transaction locks its <span class="m">k</span> rows at all <span class="m">N</span> copies, both the length of a transaction and the number of running ones grow with <span class="nw"><span class="m">N</span>.</span> In the model of Gray and others (1996) the rate of deadlocks in the whole system grows like <span class="nw"><span class="m">N^3</span>:</span> ten times as many copies, a thousand times as many deadlocks.</p>
 </section><p>The usual form is: one leader, one synchronous follower, further asynchronous ones.</p>
 <h2 id="replica-2">Majorities</h2>
 <section class="box def"><h3>Definition 28.3 <span>Quorum</span></h3><p>There are <span class="m">N</span> copies with version numbers. A write goes to <span class="m">W</span> copies, a read asks <span class="m">R</span> copies and takes the value with the highest version.</p>
@@ -3097,7 +3096,7 @@ print("probe comes back:", {t: probe(t) for t in wait})</code></pre></div>
 </section><details class="proof"><summary>Proof</summary><p><span class="m">\sqcup</span> is commutative, associative and idempotent. So the state of a copy is the join of all changes that have reached it, however often and in whatever order. If all have reached it, it is the join of all changes, the same everywhere.</p>
 <p class="qed" aria-label="End of proof">∎</p></details><section class="box ex"><h3>Example 28.11 <span>A counter for likes</span></h3><p>Each copy <span class="m">i</span> has its own number <span class="m">c_i</span> and only increases this one. The state is the vector; <span class="m">\sqcup</span> is the maximum in each place; the value is the sum. Nothing is counted twice. For decreasing take a second vector.</p>
 </section><div class="code"><button class="copy">Copy</button><pre><code>import random
-from itertools import product, combinations
+from itertools import combinations
 from math import comb
 def possible(N, q, p): return sum(comb(N, i) * p ** i * (1 - p) ** (N - i) for i in range(q, N + 1))
 for N, R, W in ((1, 1, 1), (3, 2, 2), (3, 1, 3), (5, 3, 3)): print("N=%d R=%d W=%d: read %.4f %%, write %.4f %%, sets always meet: %s" % (N, R, W, 100 * possible(N, R, .99), 100 * possible(N, W, .99), all(set(a) &amp; set(b) for a in combinations(range(N), R) for b in combinations(range(N), W))))
@@ -3108,7 +3107,7 @@ def stale(N, R, W, runs=20000):
     return 100 * old / runs
 print("old value read with N=3, R=1, W=1: %.0f %%; R=1, W=2: %.0f %%; R=2, W=2: %.0f %%" % (stale(3, 1, 1), stale(3, 1, 2), stale(3, 2, 2)))
 def gossip(n, changes):
-    S = [[0] * n for _ in range(n)]; last = [0] * n
+    S = [[0] * n for _ in range(n)]
     for _ in range(changes): i = rng.randrange(n); S[i][i] += 1; a, b = rng.sample(range(n), 2); S[b] = [max(x, y) for x, y in zip(S[a], S[b])] if rng.random() &lt; .6 else S[b]
     before = sorted({sum(s) for s in S})
     for _ in range(3 * n * n): a, b = rng.sample(range(n), 2); S[b] = [max(x, y) for x, y in zip(S[a], S[b])]
