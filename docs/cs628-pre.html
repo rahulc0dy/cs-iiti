@@ -58,14 +58,14 @@ button,select,input{font:500 16px/1.2 var(--head);color:var(--ink)}
 .w{margin:28px 0;padding:18px 20px 20px;border:1.5px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
 .w h3{font-size:19px}.w figcaption p{margin:6px 0 12px;font-size:15.5px;line-height:1.5;color:var(--soft)}
 .hw{margin:0;border:0;padding:16px}
-.stage{overflow-x:auto}.stage svg,.stage canvas{display:block;width:100%;height:auto;touch-action:pan-y}.stage .drag{cursor:grab;touch-action:none}
+.stage{overflow-x:auto;overflow-y:hidden;padding-bottom:6px;margin-bottom:-6px}.stage svg,.stage canvas{display:block;width:100%;height:auto;touch-action:pan-y}.stage .drag{cursor:grab;touch-action:none}
 .stage .katex svg{height:inherit}.stage svg text{font-family:var(--head);fill:var(--ink)}
 .ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:12px}
 .ctl label{display:grid;gap:4px;font:500 14px/1.3 var(--head);color:var(--soft);flex:1 1 150px;max-width:280px}.ctl label b{color:var(--ink);font-weight:600}.ctl label.t{max-width:none;flex-basis:240px}
 .ctl select,.ctl input[type=text],.ctl input[type=number]{min-height:44px;padding:8px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);width:100%}
 input[type=range]{accent-color:var(--a);width:100%;height:32px;margin:0}
 .steps{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}.steps span{font:500 14px var(--head);color:var(--soft);font-variant-numeric:tabular-nums}
-.out{margin-top:12px;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-x:auto}.out p{margin:4px 0}.out:empty{display:none}
+.out{margin-top:12px;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-x:auto;overflow-y:hidden;padding-bottom:6px;margin-bottom:-6px}.out p{margin:4px 0}.out:empty{display:none}
 .cells{display:flex;flex-wrap:wrap;gap:4px}.cells>*{min-width:32px;min-height:32px;padding:4px;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;font:500 15px/1 var(--mono);background:var(--bg);color:var(--ink)}
 .cells .h{background:var(--a);color:var(--on);border-color:var(--a)}.cells .g{background:var(--c);color:var(--onc);border-color:var(--c)}.cells .r{background:var(--b);color:var(--onb);border-color:var(--b)}
 .w .cells button{min-height:36px;padding:4px}
